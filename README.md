@@ -24,6 +24,7 @@ assets/logo/                ← logo vetorial (claro/escuro), símbolo "jd" e lo
 | O quê | Procure por |
 |---|---|
 | Preço dos produtos (hoje todos R$ 5,55) | `const PRICE` |
+| Linhas do catálogo (12 categorias) | `const CAT=` e `const CAT_IMG=` |
 | Lista de produtos (nome, categoria, descrição, selo) | `const P=[` |
 | Número do WhatsApp | `const WA` |
 | Link de pagamento no site (Nuvemshop, Mercado Pago…) | `const CHECKOUT_URL` |
@@ -33,6 +34,11 @@ assets/logo/                ← logo vetorial (claro/escuro), símbolo "jd" e lo
 | Cores do tema claro / escuro | `:root{` e `[data-theme="dark"]{` |
 | Perguntas frequentes | `id="faq"` |
 
+## Site no ar
+
+Publicado pelo GitHub Pages: **https://leohamil31.github.io/dj/**
+Cada envio para o branch `main` atualiza o site automaticamente em 1–2 minutos.
+
 ## Pendências
 
 - [ ] Trocar o link do **Mercado Livre** e da **Shopee** pelos endereços oficiais das lojas.
@@ -40,6 +46,7 @@ assets/logo/                ← logo vetorial (claro/escuro), símbolo "jd" e lo
 - [ ] Confirmar as **transportadoras** usadas, as **formas de pagamento** e o texto das **Perguntas Frequentes**.
 - [ ] Ajustar os **preços reais** (hoje todos em R$ 5,55).
 - [ ] Trocar as logos redesenhadas (Correios, Jadlog, Loggi, J&T, Shopee) pelos arquivos oficiais.
+- [ ] Trocar as imagens dos lançamentos (tiradas de prints) e as garrafas de essência desenhadas pelas fotos originais.
 - [ ] Se tiver o arquivo original da logo DJ Morch em vetor, substituir `assets/logo/logo_*.svg`.
 
 ## Recursos do site
