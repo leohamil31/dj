@@ -4,7 +4,7 @@ Uso:  python3 build.py
 import json, re, base64, pathlib
 ROOT = pathlib.Path(__file__).parent
 t = (ROOT / "src/template.html").read_text(encoding="utf-8")
-imgs = json.loads((ROOT / "assets/images/produtos.json").read_text())
+imgs = json.loads((ROOT / "assets/images/imagens.json").read_text())
 svg = lambda f: "data:image/svg+xml;base64," + base64.b64encode((ROOT / f).read_bytes()).decode()
 t = t.replace("{{LOGO_D}}", svg("assets/logo/logo_dark.svg")).replace("{{LOGO_L}}", svg("assets/logo/logo_light.svg"))
 mark = svg("assets/logo/mark_dark.svg")

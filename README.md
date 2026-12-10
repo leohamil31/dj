@@ -60,3 +60,9 @@ Cada envio para o branch `main` atualiza o site automaticamente em 1–2 minutos
 - Seção de transportadoras, perguntas frequentes em sanfona e botão de voltar ao topo com anel de progresso
 - Barra de abas no celular e botão flutuante do WhatsApp
 - Respeita a opção "reduzir movimento" do sistema
+
+## Imagens (v12)
+- As fotos ficam em `assets/img/*.webp` (alta qualidade, carregamento sob demanda) e o mapa chave → arquivo está em `assets/images/imagens.json`.
+- Para trocar uma foto: substitua o `.webp` com o mesmo nome (de preferência quadrado, 720 px ou mais) e rode `python3 build.py`.
+- As garrafas de essência e a caixa de embalagens são renderizadas por `tools/garrafas_realistas.py` (gera SVG) + `tools/rasterizar_svg.py` (gera PNG pelo Chrome). Quando tiver as fotos reais, é só substituir os arquivos `e_*.webp`.
+- Abertura do site: aparece completa na primeira visita da sessão e rápida nas seguintes.
