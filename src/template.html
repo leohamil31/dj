@@ -1012,6 +1012,19 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 .mm-foot .btn.glass.tint svg{background:none;box-shadow:none;padding:0;width:20px;height:20px;margin:0;color:#1a1307}
 @media (hover:none){.icon-btn:hover,.icon-btn.glass.tint:hover,#cartBtn:hover{transform:none}.icon-btn:not(.tint):not(#cartBtn):hover{background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 18%,transparent)}.icon-btn.glass.tint:hover,#cartBtn:hover{background:var(--coin);color:#1a1307}.btn:hover{transform:none;letter-spacing:.12em}.btn:hover::before{transform:scaleX(0)}.btn.glass.tint:hover{color:#F6EFE0}[data-theme="dark"] .btn.glass.tint:hover{color:#1a1307}.btn.glass.tint:hover svg{background:var(--coin);color:#1a1307}.mm-foot .btn.glass.tint:hover{color:#1a1307}}
 .tabbar{border-radius:8px!important}.tab-ind{border-radius:5px!important}.tabbar a,.tabbar button{border-radius:5px}
+/* ================= v14 — sem efeito de vidro: tudo sólido ================= */
+:root{--g-bg:#FFFDF8}
+[data-theme="dark"]{--g-bg:#1C1A17}
+.glass,.scrim,.glass.tint,.glass.on-photo,.glass.dark{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.glass{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+[data-theme="dark"] .glass{box-shadow:none}
+.scrim{background:rgba(10,9,7,.55)}
+.glass.on-photo{background:#141210;color:#F6EFE0;border:1px solid #141210;box-shadow:0 4px 12px -4px rgba(0,0,0,.45)}
+:is(a,button).glass.on-photo:hover{background:var(--coin);color:#1a1307;border-color:#B77F14}
+.card-media .icon-btn.on-photo{background:#FFFDF8;color:#141210;border-color:rgba(0,0,0,.08)}
+.card-media .icon-btn.on-photo:hover{background:#141210;color:#F3CF6E;border-color:#141210}
+.glass.dark{background:#141210}
+.nav.glass,.tabbar.glass,.drawer,.modal-card,.toast{background:var(--g-bg)!important}
 </style>
 </head>
 <body class="intro-on">
