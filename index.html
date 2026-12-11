@@ -1697,7 +1697,7 @@ a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-fan,.arc-s
  .chip{min-height:40px}
  .ks-x{width:30px;height:30px}
 }
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;max-width:100%}
 img,svg,video,canvas{max-width:100%}
 .vit-b img,.arc-card img{max-width:none}
 
@@ -1737,6 +1737,37 @@ img,svg,video,canvas{max-width:100%}
 .li-x{min-width:38px;min-height:38px}
 #closeModal{min-width:44px;min-height:44px;display:grid;place-items:center}
 #mAdd{min-height:46px}
+
+/* ================= v26 — barra de navegação modelo 2: bordô com linha dourada ================= */
+header .nav,header .nav.glass,[data-theme="dark"] header .nav.glass{background:linear-gradient(180deg,#5C2420,#3A1513)!important;border:1px solid #2E0F0D!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px -16px rgba(74,28,26,.85)!important;color:var(--cream)}
+header .logo .l-dark{display:none!important}
+header .logo .l-light{display:block!important}
+header .menu a{color:rgba(246,242,234,.72)!important;transition:color .3s}
+header .menu a:hover{color:#fff!important}
+header .menu a.on,[data-theme="dark"] header .menu a.on{color:#fff!important}
+header .menu a::after{display:none!important}
+header .menu-ind,[data-theme="dark"] header .menu-ind{top:auto;bottom:3px;height:2px;margin:0;border-radius:2px;background:linear-gradient(90deg,#E9C76B,#FFF1C2 50%,#C9952A);box-shadow:0 0 10px rgba(233,199,107,.55)}
+header .icon-btn,[data-theme="dark"] header .icon-btn{background:rgba(255,255,255,.08)!important;color:var(--cream)!important;border:1.5px solid rgba(246,242,234,.22)!important}
+header .icon-btn:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(233,199,107,.6)!important}
+header #cartBtn,[data-theme="dark"] header #cartBtn{background:linear-gradient(135deg,#8A6414,#E9C76B 35%,#FFF1C2 50%,#C9952A 70%,#7A560E)!important;color:#3A1513!important;border-color:#B07D18!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)!important}
+header #cartBtn .badge,header #cartCount{background:#F6F2EA!important;color:#4A1C1A!important}
+header .tswitch{box-shadow:inset 0 0 0 1.5px rgba(246,242,234,.25)}
+header .soc .brand,header .brand{box-shadow:0 0 0 1.5px rgba(246,242,234,.25)}
+@media (max-width:900px){
+ .sec-now{background:#FFFDF8;color:#4A1C1A}
+ [data-theme="dark"] .sec-now{background:#2A1210;color:#E9C76B;border-color:rgba(233,199,107,.3)}
+}
+
+/* v26b — sticky de volta: overflow-x clip (hidden quebrava as seções fixadas) */
+html,body{overflow-x:clip!important;overflow-y:visible}
+html{overflow-y:auto}
+
+/* v26c — fita sem fade precoce (deixava faixa vazia) */
+.rib-sticky{opacity:1!important}
+
+/* v26d — brilho da moeda do carrinho preso dentro do círculo */
+#cartBtn::after{inset:0;clip-path:circle(50% at 50% 50%);background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:300% 100%;transform:none!important;animation:coinSheen 5s ease-in-out 2s infinite!important}
+@keyframes coinSheen{0%,70%{background-position:130% 0}100%{background-position:-130% 0}}
 </style>
 </head>
 <body class="intro-on">
