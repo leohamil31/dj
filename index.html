@@ -1025,6 +1025,36 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 .card-media .icon-btn.on-photo:hover{background:#141210;color:#F3CF6E;border-color:#141210}
 .glass.dark{background:#141210}
 .nav.glass,.tabbar.glass,.drawer,.modal-card,.toast{background:var(--g-bg)!important}
+/* ================= v15 — meio-termo: cantos suaves (nem redondo, nem quadrado) ================= */
+:root{--r-btn:12px;--r-ico:12px;--r-card:16px}
+.btn{border-radius:12px}
+.icon-btn,.icon-btn.glass.tint,#cartBtn,.mobile-menu .mm-close{border-radius:12px}
+.card-media .icon-btn{border-radius:10px}
+.icon-btn .badge,#cartCount{border-radius:8px}
+.nav{border-radius:18px}
+.tabbar{border-radius:18px!important}.tab-ind,.tabbar a,.tabbar button{border-radius:12px!important}
+.card-media,.ct,.lc,.carrier,.hero-photo,.about-photo,.hero-chip,.sc,.kpi,.pm{border-radius:16px}
+.ct .th{border-radius:12px}.carrier .lgbox{border-radius:10px}
+.drawer,.modal-card{border-radius:20px}
+.chip,.seg-pill{border-radius:10px}.seg{border-radius:13px}
+.search{border-radius:12px}.qty{border-radius:10px}.qty button{border-radius:8px}.copy,.mcount{border-radius:8px}
+.card-media .tag,.hero-photo .tagline,.sc .tagline{border-radius:8px}
+.toast{border-radius:14px}
+.slide-pay{border-radius:14px}.sp-fill{border-radius:14px}.sp-knob{border-radius:10px}
+.tswitch{border-radius:12px}.tswitch .knob,.tswitch i{border-radius:9px}
+.wa-float{border-radius:16px}.to-top{border-radius:12px}
+.wrap .pay-seg,.pay-seg,.pay-opt,.pm-opt{border-radius:12px}
+/* rótulos: sem aba bege, volta ao sobretítulo leve */
+.label{background:none;padding:0;border-radius:0;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--brand-ink)}
+[data-theme="dark"] .label{color:var(--brand-ink)}
+.label::before{width:22px;background:currentColor}
+/* textos de chips e etiquetas mais leves */
+.chip{letter-spacing:.05em;font-size:12px}
+.card-media .tag{letter-spacing:.08em;font-size:9.5px;padding:5px 9px}
+.btn{letter-spacing:.1em}.btn:hover{letter-spacing:.13em}
+@media (max-width:600px){.btn{letter-spacing:.08em}.btn:hover{letter-spacing:.08em}.chip{font-size:11px}}
+@media (max-width:900px){.mm-list a em{border-radius:50%}}
+.pay-seg{border-radius:14px}.pay-pill{border-radius:10px}.method{border-radius:14px}.modal-box{border-radius:20px}.quote{border-radius:14px}.ask{border-radius:12px}.pay-wa-info{border-radius:14px}.brand,.ch .brand{border-radius:12px!important}
 </style>
 </head>
 <body class="intro-on">
