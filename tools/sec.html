@@ -1,71 +1,22 @@
 
-<!-- SWATCH BAR -->
-<section class="sw-sec" id="paleta" aria-label="Paleta de essências">
-  <div class="wrap">
-    <div class="sec-head reveal"><div><span class="label">Paleta de essências</span><h2>Cada aroma, <mark class="mk">uma cor</mark>.</h2></div><p style="color:var(--ink-soft);max-width:42ch">Toque num card para sentir a nota. As Premium rendem três vezes mais: use 1% na receita no lugar dos 3% habituais.</p></div>
-  </div>
-  <div class="swbar" id="swbar"></div>
-</section>
-
-<!-- MONTE SEU KIT -->
-<section class="kit-sec" id="kit" aria-label="Monte seu kit">
-  <div class="wrap kit-grid">
-    <div class="kit-copy reveal">
-      <span class="label">Monte seu kit</span>
-      <h2>Escolha <mark class="mk">3 essências</mark>.</h2>
-      <p>Toque nas essências para colocar na caixa. Completou, é só adicionar o kit ao pedido.</p>
-      <div class="kit-pick" id="kitPick"></div>
-    </div>
-    <div class="kit-box reveal" style="--d:.1s">
-      <div class="kit-tray" id="kitTray">
-        <div class="kit-slot" data-s="0"><span>1</span></div><div class="kit-slot" data-s="1"><span>2</span></div><div class="kit-slot" data-s="2"><span>3</span></div>
-      </div>
-      <div class="kit-lid">Kit DJ Morch · <b id="kitCount">0</b>/3</div>
-      <div class="kit-dots" id="kitDots"><i></i><i></i><i></i></div>
-      <div class="kit-foot"><span class="kit-total" id="kitTotal">R$ 0,00</span><button class="btn glass tint" id="kitAdd" disabled>Adicionar kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="kit-clear" id="kitClear">Limpar</button></div>
-    </div>
+<!-- REDEMOINHO DE FITA -->
+<section class="rib" id="fita" aria-label="Da fórmula ao frasco">
+  <div class="rib-sticky">
+    <svg class="rib-svg" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><linearGradient id="ribG" x1="0" x2="1"><stop offset="0" stop-color="#9A6E0E"/><stop offset=".35" stop-color="#F7D57E"/><stop offset=".55" stop-color="#E8B23A"/><stop offset=".8" stop-color="#FFF1C2"/><stop offset="1" stop-color="#B07D18"/></linearGradient></defs>
+      <path id="ribPath" class="rib-p" d="M120 -20C520 80 560 280 300 360S40 640 300 720 520 900 480 1040" pathLength="1"/>
+      <path class="rib-h" d="M120 -20C520 80 560 280 300 360S40 640 300 720 520 900 480 1040" pathLength="1"/>
+    </svg>
+    <div class="rib-petals" id="ribPetals" aria-hidden="true"></div>
+    <img class="rib-bottle" id="ribBottle" src="{{IMG:b_laya}}" alt="" aria-hidden="true">
+    <div class="rib-copy"><span class="label">Da fórmula ao frasco</span><h2>Feito para <mark class="mk">durar</mark>.</h2><p>Essência, cera, pavio e vidro: tudo o que você precisa para criar sai do mesmo lugar.</p></div>
   </div>
 </section>
 
-<!-- ENCONTRE SUA FRAGRÂNCIA -->
-<section class="sf-sec" id="fragrancia" aria-label="Encontre sua fragrância">
-  <div class="wrap sf-grid">
-    <div class="sf-vis reveal" aria-hidden="true">
-      <svg viewBox="0 0 400 460" id="sfSvg">
-        <defs>
-          <radialGradient id="sfG" cx=".42" cy=".62" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="var(--sc)" stop-opacity=".55"/><stop offset="1" stop-color="var(--sk)"/></radialGradient>
-          <clipPath id="sfClip"><path d="M200 20C250 110 330 190 330 290a130 130 0 0 1-260 0C70 190 150 110 200 20z"/></clipPath>
-          <filter id="sfBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
-        </defs>
-        <ellipse cx="200" cy="300" rx="150" ry="140" fill="var(--sc)" opacity=".45" filter="url(#sfBlur)" class="sf-glow"/>
-        <path d="M200 20C250 110 330 190 330 290a130 130 0 0 1-260 0C70 190 150 110 200 20z" fill="url(#sfG)"/>
-        <g clip-path="url(#sfClip)">
-          <rect class="sf-l l3" x="0" y="330" width="400" height="140"/>
-          <rect class="sf-l l2" x="0" y="230" width="400" height="100"/>
-          <rect class="sf-l l1" x="0" y="20" width="400" height="210"/>
-          <path class="sf-wave" d="M0 330q50-14 100 0t100 0 100 0 100 0v6H0z"/><path class="sf-wave" d="M0 230q50-14 100 0t100 0 100 0 100 0v6H0z"/>
-        </g>
-        <path d="M200 20C250 110 330 190 330 290a130 130 0 0 1-260 0C70 190 150 110 200 20z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
-        <ellipse cx="150" cy="250" rx="16" ry="48" fill="#fff" opacity=".45" transform="rotate(18 150 250)"/>
-        <g class="sf-tags" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">
-          <text x="345" y="150" id="sfT1">SAÍDA</text><text x="345" y="285" id="sfT2">CORPO</text><text x="345" y="395" id="sfT3">FUNDO</text>
-        </g>
-      </svg>
-      <div class="sf-strip" id="sfStrip"><span>fita olfativa</span><b id="sfStripName">Laya</b></div>
-    </div>
-    <div class="sf-info reveal" style="--d:.1s">
-      <span class="label">Encontre sua fragrância</span>
-      <h2 id="sfName">Laya</h2>
-      <p class="sf-fam" id="sfFam">Floral almiscarado</p>
-      <dl class="sf-notes">
-        <div><dt>Saída</dt><dd id="sfN1"></dd></div>
-        <div><dt>Corpo</dt><dd id="sfN2"></dd></div>
-        <div><dt>Fundo</dt><dd id="sfN3"></dd></div>
-      </dl>
-      <div class="sf-apps" id="sfApps" role="group" aria-label="Aplicação"></div>
-      <p class="sf-dose" id="sfDose"></p>
-      <div class="sf-pills" id="sfPills" role="tablist" aria-label="Essências"></div>
-      <div class="sf-cta"><span class="sf-price">R$ 5,55</span><button class="btn glass tint" id="sfAdd">Adicionar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="btn glass" id="sfSee">Ver na vitrine</button></div>
-    </div>
-  </div>
+<!-- ARCO DE CRIAÇÕES -->
+<section class="arc-sec" id="criacoes" aria-label="Criações com DJ Morch">
+  <div class="wrap"><div class="sec-head reveal"><div><span class="label">Criações</span><h2>O que dá para <mark class="mk">criar</mark>.</h2></div><p style="color:var(--ink-soft);max-width:40ch">Arraste o arco. Cada ideia já vem com a essência certa.</p></div></div>
+  <div class="arc-stage" id="arcStage"><div class="arc-ring" id="arcRing"></div></div>
+  <div class="arc-loop" aria-hidden="true"><div class="arc-track" id="arcTrack"></div></div>
+  <div class="arc-ctas"><a class="btn glass tint" href="#paleta">Ver todas as essências <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass" href="#fragrancia">Encontrar sua fragrância</a></div>
 </section>
