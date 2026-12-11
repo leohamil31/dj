@@ -1179,6 +1179,91 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 .vit-seal text{font-size:11px;letter-spacing:.18em}
 .vit-pill{width:auto;padding:0 18px;margin:-24px 0 0 -70px;white-space:nowrap}
 @media (max-width:760px){.vit-word{top:22%}}
+
+/* ================= v17 — tudo arredondado e vivo também no toque ================= */
+:root{--r-btn:999px;--r-ico:50%;--r-card:22px}
+/* ---------- formas: pílula e círculo, um sistema só ---------- */
+.btn,.chip,.seg,.seg-pill,.search,.qty,.copy,.mcount,.card-media .tag,.hero-photo .tagline,.sc .tagline,.slide-pay,.sp-fill,.tswitch,.vit-dots button,.pay-seg,.pay-pill,.toast{border-radius:999px!important}
+.icon-btn,.icon-btn.glass.tint,#cartBtn,.mobile-menu .mm-close,.card-media .icon-btn,.wa-float,.to-top,.sp-knob,.qty button,.tswitch .knob,.tswitch i,.brand,.ch .brand,.vit-arrow{border-radius:50%!important}
+.nav{border-radius:24px}.tabbar{border-radius:28px!important}.tab-ind,.tabbar a,.tabbar button{border-radius:20px!important}
+.card-media,.ct,.lc,.carrier,.hero-photo,.about-photo,.sc,.kpi,.pm,.method,.quote,.ask,.pay-wa-info,.modal-box{border-radius:24px!important}
+.ct .th{border-radius:16px!important}.carrier .lgbox{border-radius:16px!important}
+.drawer,.modal-card{border-radius:28px!important}
+.hero-chip{border-radius:20px!important}
+.icon-btn .badge,#cartCount{border-radius:999px!important}
+
+/* ---------- botões: pílula com brilho que passa sozinho ---------- */
+.btn{letter-spacing:.06em;font-size:13px;height:52px;padding:0 26px;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .45s var(--spring),box-shadow .35s,background .3s,color .3s,border-color .3s}
+.btn:hover{letter-spacing:.08em}
+.btn svg{margin-right:-14px}
+.btn:active{transform:scale(.94)!important;transition-duration:.12s}
+.btn.glass.tint{background:linear-gradient(180deg,#F7D06A,#E8B23A 50%,#CF9420);color:#1a1307;border:1px solid #C48C1C;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px -10px rgba(201,138,0,.75)}
+.btn.glass.tint::before{background:#141210}
+.btn.glass.tint:hover{color:#F6EFE0}
+.btn.glass.tint svg{background:#141210;color:#F3CF6E}
+.btn.glass.tint:hover svg{background:var(--coin);color:#1a1307}
+.btn.glass.tint::after{display:block!important;content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 48%,rgba(255,255,255,.15) 54%,transparent 66%);transform:translateX(-130%);animation:sheen2 3.8s ease-in-out 1.5s infinite!important}
+@keyframes sheen2{0%{transform:translateX(-130%)}28%,100%{transform:translateX(130%)}}
+.btn.glass.tint svg{animation:nudge 3.8s ease-in-out 1.5s infinite}
+@keyframes nudge{0%,20%,100%{transform:none}8%{transform:translateX(5px)}14%{transform:translateX(-1px)}}
+.btn.glass.tint:hover svg{animation:none;transform:rotate(360deg)}
+[data-theme="dark"] .btn.glass.tint{background:linear-gradient(180deg,#F7D06A,#E8B23A 50%,#CF9420);color:#1a1307;border-color:#C48C1C}
+[data-theme="dark"] .btn.glass.tint::before{background:#F6EFE0}
+[data-theme="dark"] .btn.glass.tint:hover{color:#1a1307}
+[data-theme="dark"] .btn.glass.tint svg{background:#141210;color:#F3CF6E}
+.btn.glass:not(.tint)::before{border-radius:999px}
+.vit .btn.glass.tint{background:var(--k);color:#fff;border-color:var(--k)}
+.vit .btn.glass.tint svg{background:#fff;color:var(--k)}
+
+/* ---------- ondinha (ripple) em qualquer toque ---------- */
+.rip{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:currentColor;opacity:.28;transform:scale(0);animation:rip .65s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.icon-btn,.chip,.ct,.card-media .add,.tabbar a,.tabbar button,.vit-arrow,.carrier,.ch{position:relative;overflow:hidden}
+.icon-btn:active,.vit-arrow:active,.card-media .add:active,.chip:active{transform:scale(.88)!important;transition:transform .12s}
+.ct:active,.carrier:active,.card-media:active{transform:scale(.97);transition:transform .15s}
+
+/* ---------- ícones: moedas que giram sozinhas de vez em quando ---------- */
+.ico{animation:coinIdle 7s ease-in-out infinite;animation-delay:calc(var(--d,0s)*20 + 1s)}
+.trust-item:nth-child(2) .ico,.value:nth-child(2) .ico{animation-delay:2.6s}
+.trust-item:nth-child(3) .ico,.value:nth-child(3) .ico{animation-delay:4.2s}
+.trust-item:nth-child(4) .ico,.value:nth-child(4) .ico{animation-delay:5.8s}
+@keyframes coinIdle{0%,82%,100%{transform:rotateY(0)}92%{transform:rotateY(180deg) translateY(-3px)}}
+.ico::after{animation:coinShine 7s ease-in-out infinite;animation-delay:inherit}
+@keyframes coinShine{0%,84%{background-position:120% 0}96%,100%{background-position:-20% 0}}
+.icon-btn{transition:transform .45s var(--spring),background .25s,color .25s,border-color .25s}
+#cartBtn,.icon-btn.glass.tint{overflow:hidden}
+#cartBtn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);transform:translateX(-120%);animation:sheen2 5s ease-in-out 2s infinite;pointer-events:none}
+
+/* ---------- WhatsApp: círculo com pulso ---------- */
+.wa-float{width:56px;height:56px;box-shadow:0 10px 24px -8px rgba(37,211,102,.7)!important}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waPulse 2.4s ease-out infinite}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.wa-float svg{animation:waWig 4s ease-in-out 2s infinite}
+@keyframes waWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}94%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}
+
+/* ---------- títulos sem o ponto pulando de linha ---------- */
+h2 .w:last-child:has(> span:only-child){margin-left:-.06em}
+
+/* ---------- celular: mais enxuto ---------- */
+@media (max-width:760px){
+ .sec{padding:72px 0}
+ .diag{padding-top:84px!important;padding-bottom:84px}
+ .hero .stack,.hero .stack-dots,.hero .hero-grid>div:nth-child(2){display:none}
+ .vit+.hero{padding-top:56px}
+ .hero h1{font-size:clamp(38px,11vw,52px)}
+ .trust{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+ .trust-item{flex-direction:row;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+ .trust-item .ico{width:38px;height:38px;flex:none}.trust-item .ico svg{width:18px;height:18px}
+ .trust-item b{font-size:13px}.trust-item span,.trust-item small{font-size:11.5px}
+ .wa-float{width:52px;height:52px;right:14px;bottom:96px}
+ .to-top{right:18px;bottom:160px}
+ footer{padding-bottom:120px}
+ .foot-grid{grid-template-columns:1fr 1fr!important;gap:22px 16px}
+ .foot-grid>*:first-child{grid-column:1/-1}
+ .foot-giant{margin-bottom:0;font-size:24vw}
+}
+
+@media (max-width:760px){.trust-item{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}.trust-item b{font-size:13.5px;line-height:1.25}}
 </style>
 </head>
 <body class="intro-on">
@@ -1831,7 +1916,7 @@ $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,open=!q.class
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* letter rise nos títulos */
 $$('main h2').forEach(h=>{let i=0;const wrapNode=n=>{const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);w.append(s);return [w,s]};
-  [...h.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(tk=>{if(!tk)return;if(/^\s+$/.test(tk)){f.append(' ');return}const [w,s]=wrapNode();s.textContent=tk;f.append(w)});n.replaceWith(f)}else{const [w,s]=wrapNode();n.replaceWith(w);s.append(n)}});
+  [...h.childNodes].forEach(n=>{if(n.nodeType===3){const pm=n.textContent.match(/^[.,!?;:]+/),pv=n.previousSibling;if(pm&&pv&&pv.classList&&pv.classList.contains('w')){pv.firstChild.append(pm[0]);n.textContent=n.textContent.slice(pm[0].length);if(!n.textContent){n.remove();return}}const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(tk=>{if(!tk)return;if(/^\s+$/.test(tk)){f.append(' ');return}const [w,s]=wrapNode();s.textContent=tk;f.append(w)});n.replaceWith(f)}else{const [w,s]=wrapNode();n.replaceWith(w);s.append(n)}});
   h.classList.add('rise')});
 /* ripple a partir do ponto tocado */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;const s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
@@ -2060,6 +2145,15 @@ if(!RM&&matchMedia('(pointer:fine) and (min-width:901px)').matches){
 }
 /* ---------- menu mobile: fecha ao escolher ---------- */
 const mm=$('#mobileMenu');if(mm){mm.addEventListener('click',e=>{if(e.target.closest('a'))mm.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')mm.classList.remove('on')})}
+})();
+</script>
+<script>
+/* --- v17: ondinha no toque + efeito em tudo que é tocável --- */
+(()=>{const SEL='.btn,.icon-btn,.chip,.ct,.card-media .add,.tabbar a,.tabbar button,.vit-arrow,.carrier,.ch,.mm-list a';
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest(SEL);if(!el)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+  const s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  if(getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(s);setTimeout(()=>s.remove(),700);
+  if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches){try{navigator.vibrate(8)}catch(_){}}},{passive:true});
 })();
 </script>
 </body>
