@@ -1672,6 +1672,71 @@ a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-fan,.arc-s
  html.cur-c input,html.cur-c textarea,html.cur-c select,html.cur-c [contenteditable]{cursor:text!important}
 }
 @media (pointer:coarse),(max-width:900px),(prefers-reduced-motion:reduce){.ctrail,.cdot{display:none!important}}
+
+/* ================= v24 — paridade PC/celular ================= */
+@media (pointer:coarse),(max-width:900px){
+ .ctrail{display:block!important}
+ .cdot{display:none!important}
+}
+/* toque = "hover": botões enchem, cards reagem */
+.btn.pressed::before{transform:scaleX(1);transform-origin:left}
+.btn.glass.tint.pressed svg{transform:rotate(360deg)}
+.btn.glass:not(.tint).pressed{color:var(--cream);border-color:var(--ox)}
+[data-theme="dark"] .btn.glass:not(.tint).pressed{color:var(--ox)}
+.card.tapped .card-media img{transform:scale(1.06)}
+.swc.tapped{transform:rotate(0) translateY(-8px) scale(1.02)!important}
+.swc.tapped .swc-note{transform:rotate(-12deg) translate(-6px,-26px) scale(1.15);z-index:2}
+.arc-card.tapped .ac-img img{transform:scale(1.06)}
+.ct.tapped .th img{transform:scale(1.06)}
+/* alvos de toque confortáveis */
+@media (pointer:coarse){
+ .icon-btn{min-width:44px;min-height:44px}
+ .vit-dots button{height:10px;min-width:10px}
+ .vit-dots{gap:10px}
+ .sf-apps button,.sf-pills button{min-height:40px}
+ .chip{min-height:40px}
+ .ks-x{width:30px;height:30px}
+}
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+.vit-b img,.arc-card img{max-width:none}
+
+/* v24b — ajustes do teste em aparelhos */
+.toolbar{flex-wrap:wrap;gap:10px}
+.toolbar>div{min-width:0;flex:1 1 260px}
+.search{width:100%;max-width:480px;min-width:0}
+.search input{min-width:0;flex:1}
+@media (max-width:420px){.search{max-width:100%}.search .btn{padding:0 14px}}
+.kit-clear{min-height:40px;padding:0 10px}
+.ped-add{width:40px;height:40px}
+@media (pointer:coarse){button,a.btn,.icon-btn{min-height:36px}.vit-dots button,.ks-x,.ped-add,.st-nav,.kp,.chip,.tab-ind{min-height:auto}.qty button{min-width:36px;min-height:36px}}
+
+/* v25 — correções do celular (vídeo do usuário) */
+@media (max-width:900px){
+ .sec-now{left:50%;top:calc(100% + 8px);transform:translateX(-50%);height:26px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ox) 18%,transparent);box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+ [data-theme="dark"] .sec-now{background:#1C1A17;border-color:rgba(233,199,107,.25)}
+}
+/* curadoria: no toque só abre com .show (nada de hover preso) e cards não cortam nas bordas */
+@media (hover:none){
+ .ped:hover img{transform:none}
+ .ped:hover .ped-card{opacity:0;pointer-events:none}
+ .ped.show img{transform:translateY(-2cqh) rotate(-3deg)}
+ .ped.show .ped-card{opacity:1;pointer-events:auto}
+}
+.ped[data-p="0"] .ped-card,.ped[data-p="1"] .ped-card{left:0;transform:translate(0,10px) scale(.92)}
+.ped[data-p="0"]:is(:hover,.show,:focus-visible) .ped-card,.ped[data-p="1"]:is(:hover,.show,:focus-visible) .ped-card{transform:none}
+.ped[data-p="3"] .ped-card,.ped[data-p="4"] .ped-card{left:auto;right:0;transform:translate(0,10px) scale(.92)}
+.ped[data-p="3"]:is(:hover,.show,:focus-visible) .ped-card,.ped[data-p="4"]:is(:hover,.show,:focus-visible) .ped-card{transform:none}
+@media (max-width:760px){.ped-card{width:min(190px,48cqw)}}
+/* fita: frasco com altura fixa, acima do título no celular */
+.rib-bottle{width:auto;height:min(34vh,300px)}
+@media (max-width:760px){.rib-bottle{height:min(26vh,210px);top:36%}.rib-copy{bottom:110px}}
+
+.ped.show,.ped:hover,.ped:focus-visible{z-index:20}
+
+.li-x{min-width:38px;min-height:38px}
+#closeModal{min-width:44px;min-height:44px;display:grid;place-items:center}
+#mAdd{min-height:46px}
 </style>
 </head>
 <body class="intro-on">
@@ -2619,8 +2684,8 @@ $$('.reveal,h2.rise').forEach(el=>io.observe(el));
  /* 4. curadoria em pedestais */
  const ed=$('#editStage');if(ed){const pick=['e_ladymiss','e_laya','e_prohibited','e_girlblush','e_wild'],H=[30,44,54,40,28];
   const PYR={e_laya:'Bergamota · flor de laranjeira · baunilha',e_ariana:'Framboesa · rosa · amêndoa',e_prohibited:'Pera · jasmim · vetiver',e_ladymiss:'Tangerina · peônia · almíscar',e_girlblush:'Bergamota · peônia · baunilha',e_wild:'Pimenta · lavanda · cedro',e_lina:'Lichia · rosa · baunilha'};
-  ed.insertAdjacentHTML('beforeend',pick.map((id,i)=>{const e=byId(id);return `<div class="ped" style="--x:${10+i*20}%;--h:${H[i]}cqh;--c:${e.c};--k:${e.k};--d:${i*.08}s" tabindex="0"><img src="${IMG[e.b]}" alt="Essência ${e.n}"><div class="ped-col"></div><div class="ped-card"><small>DJM-${String(E.indexOf(e)+1).padStart(3,'0')} · ${FAM[id]||''}</small><b>${e.n}</b><p>${PYR[id]}</p><div><span>R$ 5,55</span><button class="ped-add" data-a="${id}" aria-label="Adicionar ${e.n}">+</button></div></div></div>`}).join(''));
-  ed.addEventListener('click',e=>{const b=e.target.closest('.ped-add');if(b){add(b.dataset.a);return}const p=e.target.closest('.ped');if(p){const on=p.classList.contains('show');$$('#editStage .ped').forEach(x=>x.classList.remove('show'));if(!on)p.classList.add('show')}})}
+  ed.insertAdjacentHTML('beforeend',pick.map((id,i)=>{const e=byId(id);return `<div class="ped" data-p="${i}" style="--x:${10+i*20}%;--h:${H[i]}cqh;--c:${e.c};--k:${e.k};--d:${i*.08}s" tabindex="0"><img src="${IMG[e.b]}" alt="Essência ${e.n}"><div class="ped-col"></div><div class="ped-card"><small>DJM-${String(E.indexOf(e)+1).padStart(3,'0')} · ${FAM[id]||''}</small><b>${e.n}</b><p>${PYR[id]}</p><div><span>R$ 5,55</span><button class="ped-add" data-a="${id}" aria-label="Adicionar ${e.n}">+</button></div></div></div>`}).join(''));
+  document.addEventListener('click',e=>{if(!e.target.closest('#editStage'))$$('#editStage .ped').forEach(x=>x.classList.remove('show'))});ed.addEventListener('click',e=>{const b=e.target.closest('.ped-add');if(b){add(b.dataset.a);return}const p=e.target.closest('.ped');if(p){const on=p.classList.contains('show');$$('#editStage .ped').forEach(x=>x.classList.remove('show'));if(!on)p.classList.add('show')}})}
 })();
 
 /* --- v18: paleta, monte seu kit, encontre sua fragrância --- */
@@ -2814,6 +2879,27 @@ const mm=$('#mobileMenu');if(mm){mm.addEventListener('click',e=>{if(e.target.clo
  document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-b');dot.classList.toggle('big',!!t)});
  document.addEventListener('mouseleave',()=>{dot.classList.remove('on');lx=ly=null});
  addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<14;i++){const a=i/14*6.283;P.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*2.4,vy:Math.sin(a)*2.4-1,r:2+Math.random()*1.5,l:1,d:.03,c:COL[i%4]})}if(!run){run=true;requestAnimationFrame(loop)}});
+})();
+</script>
+<script>
+/* --- v24: efeitos de toque equivalentes ao PC --- */
+(()=>{const coarse=matchMedia('(pointer:coarse)').matches||innerWidth<=900;if(!coarse)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // brilho dourado ao tocar e ao arrastar (equivalente ao rastro do cursor)
+ let cv=document.querySelector('.ctrail');if(!cv){cv=document.createElement('canvas');cv.className='ctrail';document.body.appendChild(cv)}
+ const c=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1),P=[],run=false,lx=null,ly=null,dragging=false;
+ const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+ const COL=['#FFF1C2','#E9C76B','#C9952A','#B07D18'];
+ const loop=()=>{c.clearRect(0,0,W,H);P=P.filter(p=>(p.l-=p.d)>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;c.globalAlpha=Math.min(1,p.l*1.3);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r*p.l+.4,0,6.283);c.fill()}c.globalAlpha=1;if(P.length)requestAnimationFrame(loop);else run=false};
+ const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+ const DRAG='.vit-fan,.arc-stage,.reels,.swbar,.st-frame';
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;dragging=!!(e.target.closest&&e.target.closest(DRAG));lx=e.clientX;ly=e.clientY;
+  for(let i=0;i<12;i++){const a=i/12*6.283;P.push({x:lx,y:ly,vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2-.8,r:1.8+Math.random()*1.6,l:1,d:.035,c:COL[i%4]})}go();
+  const el=e.target.closest&&e.target.closest('.btn,.card,.swc,.arc-card,.ct');if(el){const cls=el.classList.contains('btn')?'pressed':'tapped';el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),el.classList.contains('btn')?420:900)}},{passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||!dragging)return;const x=e.clientX,y=e.clientY,d=Math.hypot(x-lx,y-ly),n=Math.min(4,1+Math.floor(d/12));
+  for(let i=0;i<n;i++){const k=i/n;P.push({x:lx+(x-lx)*k,y:ly+(y-ly)*k,vx:(Math.random()-.5)*1.1,vy:(Math.random()-.2)*.9,r:1.4+Math.random()*2,l:1,d:.022+Math.random()*.02,c:COL[(Math.random()*4)|0]})}
+  if(P.length>220)P.splice(0,P.length-220);lx=x;ly=y;go()},{passive:true});
+ addEventListener('pointerup',()=>dragging=false,{passive:true});addEventListener('pointercancel',()=>dragging=false,{passive:true});
 })();
 </script>
 </body>
