@@ -1594,21 +1594,82 @@ mark.mk::after{background:linear-gradient(90deg,#E9C76B,#F3D98F);opacity:.6}
 .tabbar .on svg,.tabbar [aria-current] svg{animation:tabHop .5s var(--spring)}
 @keyframes tabHop{40%{transform:translateY(-6px) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.rv,.card.rvc{clip-path:none!important;transform:none!important;opacity:1!important}}
+/* ================= v21 — abertura "gota de essência", seção ativa no menu, correções ================= */
+/* ---------- abertura nova: uma gota cai, faz ondas e abre o site ---------- */
+.in2{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#FBF8F1,#F3ECDF 70%,#EADFCB);display:grid;place-items:center;overflow:hidden}
+.in2-drop{position:absolute;left:50%;top:-12%;width:26px;height:36px;margin-left:-13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 38% 34%,#FFF1C2,#E9C76B 35%,#B07D18 75%,#7A560E);box-shadow:0 10px 18px -6px rgba(122,86,14,.5);animation:dropFall .95s cubic-bezier(.55,0,.9,.4) .2s forwards}
+.in2-drop::before{content:"";position:absolute;left:50%;top:-14px;width:12px;height:22px;margin-left:-6px;border-radius:50% 50% 0 0;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes dropFall{0%{transform:translateY(0) scaleY(1.3)}85%{transform:translateY(calc(50vh + 12vh - 18px)) scaleY(1.45) scaleX(.85);opacity:1}100%{transform:translateY(calc(50vh + 12vh - 6px)) scaleY(.2) scaleX(2.4);opacity:0}}
+.in2-rip{position:absolute;left:50%;top:50%;width:0;height:0}
+.in2-rip i{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;border:2px solid #C9952A;opacity:0;transform:scale(0) scaleY(.42);animation:rip2 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+.in2-rip i:nth-child(1){animation-delay:1.12s}.in2-rip i:nth-child(2){animation-delay:1.28s;border-color:#6B2824}.in2-rip i:nth-child(3){animation-delay:1.46s}.in2-rip i:nth-child(4){animation-delay:1.66s;border-color:#6B2824;border-width:1px}
+@keyframes rip2{0%{opacity:.9;transform:scale(0) scaleY(.42)}100%{opacity:0;transform:scale(3.4) scaleY(.42)}}
+.in2-logo{position:relative;z-index:2;opacity:0;transform:translateY(16px) scale(.94);filter:blur(10px);animation:logoIn 1s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+.in2-logo img{width:clamp(180px,26vw,300px);height:auto}
+@keyframes logoIn{to{opacity:1;transform:none;filter:none}}
+.in2-tag{position:absolute;top:calc(50% + clamp(56px,7vw,86px));left:0;right:0;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#6B2824;opacity:0;animation:fadeIn .8s ease 1.6s forwards}
+.in2-count{position:absolute;right:clamp(18px,4vw,44px);bottom:clamp(14px,3vh,30px);display:grid;justify-items:end;gap:4px;color:#4A1C1A}
+.in2-count span{font-family:var(--serif);font-weight:700;font-size:clamp(48px,8vw,96px);line-height:1;letter-spacing:-.03em}
+.in2-count small{font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.intro.fast .in2-drop,.intro.fast .in2-rip,.intro.fast .in2-tag,.intro.fast .in2-count{display:none}
+.intro.fast .in2-logo{animation-duration:.3s;animation-delay:0s}
+.intro.open .in2-logo,.intro.open .in2-tag,.intro.open .in2-count{opacity:0!important;transition:opacity .35s}
+/* o furo que revela o site nasce exatamente no ponto da gota */
+.intro{-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px))}
+
+/* ---------- menu: seção ativa com pílula que desliza ---------- */
+.menu{position:relative}
+.menu-ind{position:absolute;top:50%;height:36px;margin-top:-18px;left:0;width:0;border-radius:999px;background:var(--ox);box-shadow:0 6px 16px -8px rgba(74,28,26,.7);transition:transform .55s cubic-bezier(.34,1.3,.5,1),width .45s cubic-bezier(.34,1.3,.5,1),opacity .3s;opacity:0;z-index:0;pointer-events:none}
+.menu a{z-index:1;transition:color .35s}
+.menu a.on{color:var(--cream)!important}
+.menu a.on::after{transform:scaleX(0)!important}
+[data-theme="dark"] .menu-ind{background:var(--cream)}
+[data-theme="dark"] .menu a.on{color:var(--ox)!important}
+/* celular: nome da seção atual no topo */
+.sec-now{display:none}
+@media (max-width:900px){
+ .sec-now{display:grid;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:30px;padding:0 12px;border-radius:999px;align-items:center;background:color-mix(in srgb,var(--ox) 10%,transparent);color:var(--ox);font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s}
+ .sec-now.show{opacity:1}
+ .sec-now span{display:block;animation:secRoll .45s cubic-bezier(.2,.8,.2,1)}
+ [data-theme="dark"] .sec-now{color:#E9C76B;background:rgba(233,199,107,.12)}
+ .nav{position:relative}
+}
+@keyframes secRoll{from{transform:translateY(110%);opacity:0}}
+@media (max-width:420px){.sec-now{left:56%}}
+/* barra de progresso da página ganha a cor da marca */
+.sprog{background:linear-gradient(90deg,#4A1C1A,#C9952A 50%,#E9C76B)}
+
+/* ---------- curadoria: frascos assentados nos pedestais ---------- */
+.ped img{margin-bottom:-.6cqh;width:9.5cqw}
+.ped:hover img,.ped.show img,.ped:focus-visible img{transform:translateY(-2cqh) rotate(-3deg)}
+.ped-card{bottom:calc(var(--h) - 2cqh);left:50%}
+@media (max-width:760px){.ped img{width:15cqw}}
+
+/* ================= v22 — botões estáveis e cursor normal ================= */
+.mag{translate:none!important}
+.cur,.cur-r{display:none!important}
+a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-fan,.arc-stage,.reels,.swbar{cursor:pointer!important}
+.vit-fan,.arc-stage,.reels,.swbar{cursor:grab!important}
+.vit-pill{display:grid!important}
+.btn,.btn:hover,.btn:focus-visible{letter-spacing:.06em!important}
+.btn{white-space:nowrap;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.96)!important}
+.hero-ctas,.orb-ctas,.arc-ctas,.sf-cta,.kit-foot{align-items:center}
+@media (hover:none){.btn:hover{transform:none}}
 </style>
 </head>
 <body class="intro-on">
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="in-panel a"><i class="in-glow"></i></div><div class="in-panel b"><i class="in-glow"></i></div>
-  <canvas class="in-dust" id="inDust"></canvas>
-  <div class="in-core">
-    <svg class="in-mark" viewBox="-6 12.5 50 50"><defs><linearGradient id="inGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".35" stop-color="#F0C35C"/><stop offset=".7" stop-color="#C98A1C"/><stop offset="1" stop-color="#F7D57E"/></linearGradient></defs>
-      <circle class="d1" cx="22" cy="40" r="11.2" pathLength="1"/><path class="d2" d="M33.4 18v35" pathLength="1"/><path class="j1" d="M15.8 25.5V52.5c0 4.3-3.2 6.8-7.2 6.8H3.2" pathLength="1"/><rect class="j2" x="14.05" y="17.6" width="3.5" height="4.6" rx="1.75"/></svg>
-    <div class="in-word" aria-label="Grupo DJ Morch"><span class="g">GRUPO</span><b>D</b><b>J</b><i></i><b>M</b><b>O</b><b>R</b><b>C</b><b>H</b></div>
-    <div class="in-tag">Velas · Saboaria · Aromatização</div>
-    <div class="in-count"><span id="inNum">0</span><small>%</small><em><i id="inBar"></i></em></div>
+  <div class="in2">
+    <div class="in2-drop"></div>
+    <div class="in2-rip"><i></i><i></i><i></i><i></i></div>
+    <div class="in2-logo"><img id="in2Logo" alt=""></div>
+    <div class="in2-tag">Essências · Insumos · Alta perfumaria</div>
+    <div class="in2-count"><span id="inNum">0</span><small>Curitiba · desde sempre criando</small></div>
   </div>
-  <div class="in-seam"></div>
 </div>
+
 
 <header id="top">
   <div class="wrap">
@@ -1787,42 +1848,10 @@ mark.mk::after{background:linear-gradient(90deg,#E9C76B,#F3D98F);opacity:.6}
             <clipPath id="xclip"><rect x="150" y="372" width="220" height="330" rx="22"/></clipPath>
           </defs>
           <ellipse id="xpShadow" cx="260" cy="706" rx="160" ry="20" fill="url(#xsh)"/>
-          <g id="xpTube"><path d="M255 300h10v372c0 6-3 10-5 10s-5-4-5-10z" fill="url(#xt)" stroke="#9aa0a5" stroke-opacity=".6" stroke-width=".8"/><rect x="257" y="304" width="2" height="368" fill="#fff" opacity=".9"/></g>
-          <g id="xpBottle">
-            <rect x="212" y="336" width="96" height="44" rx="6" fill="url(#xb)"/>
-            <rect x="214" y="340" width="92" height="3" fill="#fff" opacity=".18"/>
-            <rect x="150" y="372" width="220" height="330" rx="22" fill="url(#xb)"/>
-            <g clip-path="url(#xclip)">
-              <rect x="150" y="372" width="220" height="330" fill="url(#xbv)"/>
-              <rect x="164" y="388" width="26" height="300" rx="13" fill="url(#xhl)" opacity=".55" filter="url(#xbl)"/>
-              <rect x="196" y="392" width="3" height="292" fill="#fff" opacity=".35" filter="url(#xbl1)"/>
-              <rect x="350" y="392" width="7" height="292" fill="#fff" opacity=".22" filter="url(#xbl)"/>
-              <rect x="228" y="392" width="34" height="292" fill="#fff" opacity=".04"/>
-              <rect x="268" y="392" width="12" height="292" fill="#fff" opacity=".035"/>
-              <ellipse cx="230" cy="382" rx="70" ry="7" fill="#fff" opacity=".22" filter="url(#xbl)"/>
-              <rect x="150" y="684" width="220" height="18" fill="#fff" opacity=".06"/>
-            </g>
-            <rect x="196" y="508" width="128" height="112" rx="3" fill="url(#xlab)"/>
-            <rect x="202" y="514" width="116" height="100" rx="2" fill="none" stroke="#B08A3A" stroke-opacity=".6" stroke-width=".8"/>
-            <text x="260" y="546" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#17150F" letter-spacing="3">DJ MORCH</text>
-            <line x1="238" y1="556" x2="282" y2="556" stroke="#B08A3A" stroke-width=".8"/>
-            <text x="260" y="580" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-style="italic" fill="#2b241b">Sabonete líquido</text>
-            <text x="260" y="600" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.5" fill="#9A6E0E">250 ML</text>
-            <rect x="196" y="508" width="128" height="112" fill="url(#xhl)" opacity=".12"/>
-          </g>
-          <g id="xpCollar"><rect x="200" y="296" width="120" height="48" rx="5" fill="url(#xg)"/><rect x="204" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="211" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="218" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="225" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="232" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="239" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="246" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="253" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="260" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="267" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="274" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="281" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="288" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="295" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="302" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="309" y="300" width="3.2" height="40" fill="url(#xrib)"/><rect x="200" y="296" width="120" height="5" rx="2.5" fill="url(#xgv)" opacity=".8"/><rect x="200" y="338" width="120" height="6" rx="3" fill="#3e2b06" opacity=".45"/></g>
-          <g id="xpHead">
-            <rect x="245" y="214" width="30" height="86" rx="3" fill="url(#xg)"/>
-            <rect x="252" y="216" width="4" height="82" fill="#fff" opacity=".55" filter="url(#xbl1)"/>
-            <rect x="240" y="286" width="40" height="10" rx="2" fill="url(#xg)"/>
-            <path d="M196 170h120a12 12 0 0 1 12 12v26a10 10 0 0 1-10 10H196a14 14 0 0 1-14-14v-22a12 12 0 0 1 14-12z" fill="url(#xg)"/>
-            <path d="M326 184h72a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8h-72z" fill="url(#xg)"/>
-            <ellipse cx="404" cy="194" rx="2.4" ry="5.5" fill="#2a1d04"/>
-            <path d="M196 172h118a10 10 0 0 1 10 8H186a12 12 0 0 1 10-8z" fill="url(#xgv)" opacity=".9"/>
-            <rect x="200" y="182" width="108" height="3" rx="1.5" fill="#fff" opacity=".7" filter="url(#xbl1)"/>
-            <rect x="330" y="186" width="66" height="2" rx="1" fill="#fff" opacity=".6"/>
-            <rect x="184" y="210" width="144" height="8" rx="4" fill="#3e2b06" opacity=".3"/>
-          </g>
+          <g id="xpTube"><image href="assets/img/kit_tube.webp" x="255.0" y="300" width="10.0" height="380.7" preserveAspectRatio="none"/></g>
+          <g id="xpBottle"><image href="assets/img/kit_bottle.webp" x="150.0" y="334" width="220.0" height="388.3" preserveAspectRatio="none"/></g>
+          <g id="xpCollar"><image href="assets/img/kit_collar.webp" x="200.0" y="296" width="120.0" height="66.0" preserveAspectRatio="none"/></g>
+          <g id="xpHead"><image href="assets/img/kit_head.webp" x="183.0" y="170" width="222.0" height="138.7" preserveAspectRatio="none"/></g>
           <g class="xv-labels" font-family="Poppins,Arial,sans-serif" font-size="15" font-weight="600">
             <g id="xl1"><line x1="80" y1="0" x2="176" y2="0" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="176" cy="0" r="4" fill="currentColor"/><text x="0" y="5" fill="currentColor">Atuador</text></g>
             <g id="xl2"><line x1="80" y1="0" x2="196" y2="0" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="196" cy="0" r="4" fill="currentColor"/><text x="0" y="5" fill="currentColor">Rosca 28</text></g>
@@ -2106,7 +2135,7 @@ mark.mk::after{background:linear-gradient(90deg,#E9C76B,#F3D98F);opacity:.6}
 <script>
 (function(){
 const PRICE=5.55, WA='554191197378';
-const IMG={"ret30": "assets/img/ret30.webp", "cubo50": "assets/img/cubo50.webp", "diam100": "assets/img/diam100.webp", "cuboazul": "assets/img/cuboazul.webp", "cil120": "assets/img/cil120.webp", "cubopreto150": "assets/img/cubopreto150.webp", "sqfosco": "assets/img/sqfosco.webp", "sqpreto": "assets/img/sqpreto.webp", "sqbrilho": "assets/img/sqbrilho.webp", "cortica": "assets/img/cortica.webp", "vela150": "assets/img/vela150.webp", "velapreto": "assets/img/velapreto.webp", "poterosca": "assets/img/poterosca.webp", "latinha": "assets/img/latinha.webp", "cupcake": "assets/img/cupcake.webp", "coracao": "assets/img/coracao.webp", "varmadeira": "assets/img/varmadeira.webp", "varfibra": "assets/img/varfibra.webp", "difpolimero": "assets/img/difpolimero.webp", "difcores": "assets/img/difcores.webp", "basebranca": "assets/img/basebranca.webp", "basetransp": "assets/img/basetransp.webp", "espatula": "assets/img/espatula.webp", "caneca": "assets/img/caneca.webp", "coco": "assets/img/coco.webp", "cocoeco": "assets/img/cocoeco.webp", "palma": "assets/img/palma.webp", "parafina": "assets/img/parafina.webp", "lentilhada": "assets/img/lentilhada.webp", "gel": "assets/img/gel.webp", "body": "assets/img/body.webp", "rosa": "assets/img/rosa.webp", "t_sabvidro": "assets/img/t_sabvidro.webp", "t_sabpet": "assets/img/t_sabpet.webp", "t_difusor": "assets/img/t_difusor.webp", "t_spray": "assets/img/t_spray.webp", "t_luxo": "assets/img/t_luxo.webp", "t_lacre": "assets/img/t_lacre.webp", "t_gatilho": "assets/img/t_gatilho.webp", "t_flip": "assets/img/t_flip.webp", "lauril": "assets/img/lauril.webp", "renex": "assets/img/renex.webp", "pet30": "assets/img/pet30.webp", "pet60": "assets/img/pet60.webp", "pet120": "assets/img/pet120.webp", "pet200": "assets/img/pet200.webp", "e_laya": "assets/img/e_laya.webp", "e_ariana": "assets/img/e_ariana.webp", "e_prohibited": "assets/img/e_prohibited.webp", "e_ladymiss": "assets/img/e_ladymiss.webp", "e_girlblush": "assets/img/e_girlblush.webp", "e_wild": "assets/img/e_wild.webp", "e_lina": "assets/img/e_lina.webp", "embalagem": "assets/img/embalagem.webp", "e_rosa": "assets/img/e_rosa.webp", "cat_essencias": "assets/img/cat_essencias.webp", "cat_perfumaria": "assets/img/cat_perfumaria.webp", "cat_aromas": "assets/img/cat_aromas.webp", "cat_citric": "assets/img/cat_citric.webp", "b_wild": "assets/img/b_wild.webp", "b_girlblush": "assets/img/b_girlblush.webp", "b_laya": "assets/img/b_laya.webp", "b_ladymiss": "assets/img/b_ladymiss.webp", "b_prohibited": "assets/img/b_prohibited.webp", "b_ariana": "assets/img/b_ariana.webp", "b_lina": "assets/img/b_lina.webp"};
+const IMG={"ret30": "assets/img/ret30.webp", "cubo50": "assets/img/cubo50.webp", "diam100": "assets/img/diam100.webp", "cuboazul": "assets/img/cuboazul.webp", "cil120": "assets/img/cil120.webp", "cubopreto150": "assets/img/cubopreto150.webp", "sqfosco": "assets/img/sqfosco.webp", "sqpreto": "assets/img/sqpreto.webp", "sqbrilho": "assets/img/sqbrilho.webp", "cortica": "assets/img/cortica.webp", "vela150": "assets/img/vela150.webp", "velapreto": "assets/img/velapreto.webp", "poterosca": "assets/img/poterosca.webp", "latinha": "assets/img/latinha.webp", "cupcake": "assets/img/cupcake.webp", "coracao": "assets/img/coracao.webp", "varmadeira": "assets/img/varmadeira.webp", "varfibra": "assets/img/varfibra.webp", "difpolimero": "assets/img/difpolimero.webp", "difcores": "assets/img/difcores.webp", "basebranca": "assets/img/basebranca.webp", "basetransp": "assets/img/basetransp.webp", "espatula": "assets/img/espatula.webp", "caneca": "assets/img/caneca.webp", "coco": "assets/img/coco.webp", "cocoeco": "assets/img/cocoeco.webp", "palma": "assets/img/palma.webp", "parafina": "assets/img/parafina.webp", "lentilhada": "assets/img/lentilhada.webp", "gel": "assets/img/gel.webp", "body": "assets/img/body.webp", "rosa": "assets/img/rosa.webp", "t_sabvidro": "assets/img/t_sabvidro.webp", "t_sabpet": "assets/img/t_sabpet.webp", "t_difusor": "assets/img/t_difusor.webp", "t_spray": "assets/img/t_spray.webp", "t_luxo": "assets/img/t_luxo.webp", "t_lacre": "assets/img/t_lacre.webp", "t_gatilho": "assets/img/t_gatilho.webp", "t_flip": "assets/img/t_flip.webp", "lauril": "assets/img/lauril.webp", "renex": "assets/img/renex.webp", "pet30": "assets/img/pet30.webp", "pet60": "assets/img/pet60.webp", "pet120": "assets/img/pet120.webp", "pet200": "assets/img/pet200.webp", "e_laya": "assets/img/e_laya.webp", "e_ariana": "assets/img/e_ariana.webp", "e_prohibited": "assets/img/e_prohibited.webp", "e_ladymiss": "assets/img/e_ladymiss.webp", "e_girlblush": "assets/img/e_girlblush.webp", "e_wild": "assets/img/e_wild.webp", "e_lina": "assets/img/e_lina.webp", "embalagem": "assets/img/embalagem.webp", "e_rosa": "assets/img/e_rosa.webp", "cat_essencias": "assets/img/cat_essencias.webp", "cat_perfumaria": "assets/img/cat_perfumaria.webp", "cat_aromas": "assets/img/cat_aromas.webp", "cat_citric": "assets/img/cat_citric.webp", "b_wild": "assets/img/b_wild.webp", "b_girlblush": "assets/img/b_girlblush.webp", "b_laya": "assets/img/b_laya.webp", "b_ladymiss": "assets/img/b_ladymiss.webp", "b_prohibited": "assets/img/b_prohibited.webp", "b_ariana": "assets/img/b_ariana.webp", "b_lina": "assets/img/b_lina.webp", "kit_bottle": "assets/img/kit_bottle.webp", "kit_collar": "assets/img/kit_collar.webp", "kit_head": "assets/img/kit_head.webp", "kit_tube": "assets/img/kit_tube.webp"};
 const CAT={velas:'Insumos para Vela',sabonete:'Insumos para Sabonete',vidros:'Frascos de Vidro',fvelas:'Frascos para Velas',pet:'Frascos PET',valvulas:'Válvulas e Tampas',perfumaria:'Perfumaria',essencias:'Essências',extratos:'Extratos Glicólicos',lauril:'Lauril e Renex',outros:'Outros itens para artesão',embalagens:'Embalagens'};
 const CAT_IMG={velas:'coco',sabonete:'basetransp',vidros:'sqfosco',fvelas:'vela150',pet:'pet120',valvulas:'t_sabvidro',perfumaria:'cat_perfumaria',essencias:'cat_citric',extratos:'e_rosa',lauril:'lauril',outros:'caneca',embalagens:'embalagem'};
 const P=[
@@ -2366,7 +2395,7 @@ $$('main h2').forEach(h=>{let i=0;const wrapNode=n=>{const w=document.createElem
 /* ripple a partir do ponto tocado */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;const s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
 /* botões magnéticos */
-if(fine&&!reduce){$$('.btn.tint:not(.sm),.wa-float,#cartBtn').forEach(b=>{b.classList.add('mag');
+if(false){$$('.btn.tint:not(.sm),.wa-float,#cartBtn').forEach(b=>{b.classList.add('mag');
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.3}px`});
   b.addEventListener('pointerleave',()=>b.style.translate='')})}
 /* tilt nos cards de lançamento e catálogo */
@@ -2588,7 +2617,7 @@ $$('.reveal,h2.rise').forEach(el=>io.observe(el));
   fr.addEventListener('pointermove',e=>{if(sy!==null){const dy=Math.max(0,e.clientY-sy);fr.style.transform=`translateY(${dy}px) scale(${1-dy/2000})`}});
   const rel=e=>{clearTimeout(ht);hold=false;if(sy===null)return;const dy=e.clientY-sy;sy=null;fr.style.transform='';if(dy>110)close()};fr.addEventListener('pointerup',rel);fr.addEventListener('pointercancel',rel)}
  /* 4. curadoria em pedestais */
- const ed=$('#editStage');if(ed){const pick=['e_ladymiss','e_laya','e_prohibited','e_girlblush','e_wild'],H=[38,58,74,52,34];
+ const ed=$('#editStage');if(ed){const pick=['e_ladymiss','e_laya','e_prohibited','e_girlblush','e_wild'],H=[30,44,54,40,28];
   const PYR={e_laya:'Bergamota · flor de laranjeira · baunilha',e_ariana:'Framboesa · rosa · amêndoa',e_prohibited:'Pera · jasmim · vetiver',e_ladymiss:'Tangerina · peônia · almíscar',e_girlblush:'Bergamota · peônia · baunilha',e_wild:'Pimenta · lavanda · cedro',e_lina:'Lichia · rosa · baunilha'};
   ed.insertAdjacentHTML('beforeend',pick.map((id,i)=>{const e=byId(id);return `<div class="ped" style="--x:${10+i*20}%;--h:${H[i]}cqh;--c:${e.c};--k:${e.k};--d:${i*.08}s" tabindex="0"><img src="${IMG[e.b]}" alt="Essência ${e.n}"><div class="ped-col"></div><div class="ped-card"><small>DJM-${String(E.indexOf(e)+1).padStart(3,'0')} · ${FAM[id]||''}</small><b>${e.n}</b><p>${PYR[id]}</p><div><span>R$ 5,55</span><button class="ped-add" data-a="${id}" aria-label="Adicionar ${e.n}">+</button></div></div></div>`}).join(''));
   ed.addEventListener('click',e=>{const b=e.target.closest('.ped-add');if(b){add(b.dataset.a);return}const p=e.target.closest('.ped');if(p){const on=p.classList.contains('show');$$('#editStage .ped').forEach(x=>x.classList.remove('show'));if(!on)p.classList.add('show')}})}
@@ -2726,13 +2755,13 @@ const mm=$('#mobileMenu');if(mm){mm.addEventListener('click',e=>{if(e.target.clo
 <script>
 /* --- v20: cursor contextual, botões magnéticos, revelar imagens, parallax, partículas --- */
 (()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine) and (min-width:901px)').matches;
- /* cursor com rótulo e imã */
- if(FINE&&!RM){const r=$('.cur-r'),d=$('.cur');if(r&&d){
-  const L=[['.vit-b.on','Explorar'],['.vit-fan','Arraste'],['.reel','Play'],['.reels,.swbar','Arraste'],['.arc-card .ac-img,.arc-stage','Arraste'],['.card-media,.ct,.lc','Ver'],['.ped','Notas'],['.swc','Sentir']];
-  document.addEventListener('pointerover',e=>{const t=e.target;if(!t.closest)return;let lab='';if(!t.closest('button,a')||t.closest('.reel,.ct,.lc')){for(const[s,l]of L){if(t.closest(s)){lab=l;break}}}
+ /* cursor com rótulo e imã (desligado) */
+ if(false){const r=$('.cur-r'),d=$('.cur');if(r&&d){
+  const L=[['.vit-b.on','Explorar'],['.vit-fan','Arraste'],['.reel','Play'],['.reels,.swbar','Arraste'],['.arc-card .ac-img,.arc-stage','Arraste'],['.card-media,.ct,.lc','Ver'],['.swc','Sentir']];
+  document.addEventListener('pointerover',e=>{const t=e.target;if(!t.closest)return;let lab='';if(t.closest('.ped-card,.st-card'))lab='';else if(!t.closest('button,a')||t.closest('.reel,.ct,.lc')){for(const[s,l]of L){if(t.closest(s)){lab=l;break}}}
    r.dataset.l=lab;r.classList.toggle('lbl',!!lab);const snap=!lab&&t.closest('.btn,.icon-btn,.vit-arrow,.chip,.tabbar a');r.classList.toggle('snap',!!snap);r.classList.remove('big')},true)}}
- /* botões magnéticos em tudo */
- if(FINE&&!RM){$$('.btn,.icon-btn,.vit-arrow,.wa-float,.ac-add,.ped-add').forEach(b=>{if(b.classList.contains('mag'))return;b.classList.add('mag');
+ /* botões magnéticos (desligado) */
+ if(false){$$('.btn,.icon-btn,.vit-arrow,.wa-float,.ac-add,.ped-add').forEach(b=>{if(b.classList.contains('mag'))return;b.classList.add('mag');
   b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.translate=`${(e.clientX-q.left-q.width/2)*.25}px ${(e.clientY-q.top-q.height/2)*.3}px`});
   b.addEventListener('pointerleave',()=>{b.style.translate=''})})}
  /* revelar imagens e cards ao rolar */
@@ -2746,6 +2775,25 @@ const mm=$('#mobileMenu');if(mm){mm.addEventListener('click',e=>{if(e.target.clo
  /* partículas ao adicionar / favoritar */
  const burst=(x,y,c)=>{if(RM)return;for(let i=0;i<12;i++){const s=document.createElement('i');s.className='burst';const a=i/12*6.283+Math.random()*.4,r=30+Math.random()*34;s.style.cssText=`left:${x-3}px;top:${y-3}px;--bx:${Math.cos(a)*r}px;--by:${Math.sin(a)*r}px;--bc:${c}`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a],[data-fav],#vitAdd,#sfAdd,#kitAdd,#stAdd,.ac-add,.ped-add');if(!b)return;const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,b.hasAttribute('data-fav')?'#E2557A':(Math.random()<.5?'#E9C76B':'#6B2824'))});
+})();
+</script>
+<script>/* --- v21: logo na abertura, seção ativa no menu, nome da seção no celular --- */
+(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ const lg=$('#in2Logo'),src=$('.logo img.l-dark');if(lg&&src)lg.src=src.src;
+ const menu=$('.menu');if(!menu)return;
+ const ind=document.createElement('span');ind.className='menu-ind';menu.prepend(ind);
+ const links=$$('.menu a[href^="#"]');
+ const NAMES={essencias:'Vitrine',lancamentos:'Lançamentos',anatomia:'Anatomia',fita:'Da fórmula',criacoes:'Criações',paleta:'Paleta',kit:'Monte seu kit',bastidores:'Bastidores',fragrancia:'Fragrância',curadoria:'Curadoria',categorias:'Catálogo',produtos:'Produtos','quem-somos':'Quem somos',canais:'Onde comprar',frete:'Frete',faq:'Dúvidas',comece:'Fale com a gente',contato:'Contato'};
+ const secs=Object.keys(NAMES).map(id=>document.getElementById(id)).filter(Boolean);
+ const now=document.createElement('div');now.className='sec-now';now.setAttribute('aria-hidden','true');const nav=$('.nav');nav&&nav.appendChild(now);
+ let cur='';
+ const upd=()=>{const y=innerHeight*.38;let act=null;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){act=s}}
+  const id=act?act.id:'';if(id===cur)return;cur=id;
+  const l=links.find(a=>a.getAttribute('href')==='#'+id);
+  links.forEach(a=>a.classList.toggle('on',a===l));
+  if(l){const mr=menu.getBoundingClientRect(),r=l.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform=`translateX(${r.left-mr.left}px)`;ind.style.opacity='1'}else ind.style.opacity='0';
+  now.innerHTML=id?`<span>${NAMES[id]}</span>`:'';now.classList.toggle('show',!!id&&scrollY>200)};
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{cur='';upd()});setTimeout(upd,400);
 })();
 </script>
 </body>

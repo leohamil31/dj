@@ -1,0 +1,50 @@
+/* ================= v21 — abertura "gota de essência", seção ativa no menu, correções ================= */
+/* ---------- abertura nova: uma gota cai, faz ondas e abre o site ---------- */
+.in2{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#FBF8F1,#F3ECDF 70%,#EADFCB);display:grid;place-items:center;overflow:hidden}
+.in2-drop{position:absolute;left:50%;top:-12%;width:26px;height:36px;margin-left:-13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 38% 34%,#FFF1C2,#E9C76B 35%,#B07D18 75%,#7A560E);box-shadow:0 10px 18px -6px rgba(122,86,14,.5);animation:dropFall .95s cubic-bezier(.55,0,.9,.4) .2s forwards}
+.in2-drop::before{content:"";position:absolute;left:50%;top:-14px;width:12px;height:22px;margin-left:-6px;border-radius:50% 50% 0 0;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes dropFall{0%{transform:translateY(0) scaleY(1.3)}85%{transform:translateY(calc(50vh + 12vh - 18px)) scaleY(1.45) scaleX(.85);opacity:1}100%{transform:translateY(calc(50vh + 12vh - 6px)) scaleY(.2) scaleX(2.4);opacity:0}}
+.in2-rip{position:absolute;left:50%;top:50%;width:0;height:0}
+.in2-rip i{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;border:2px solid #C9952A;opacity:0;transform:scale(0) scaleY(.42);animation:rip2 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+.in2-rip i:nth-child(1){animation-delay:1.12s}.in2-rip i:nth-child(2){animation-delay:1.28s;border-color:#6B2824}.in2-rip i:nth-child(3){animation-delay:1.46s}.in2-rip i:nth-child(4){animation-delay:1.66s;border-color:#6B2824;border-width:1px}
+@keyframes rip2{0%{opacity:.9;transform:scale(0) scaleY(.42)}100%{opacity:0;transform:scale(3.4) scaleY(.42)}}
+.in2-logo{position:relative;z-index:2;opacity:0;transform:translateY(16px) scale(.94);filter:blur(10px);animation:logoIn 1s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+.in2-logo img{width:clamp(180px,26vw,300px);height:auto}
+@keyframes logoIn{to{opacity:1;transform:none;filter:none}}
+.in2-tag{position:absolute;top:calc(50% + clamp(56px,7vw,86px));left:0;right:0;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#6B2824;opacity:0;animation:fadeIn .8s ease 1.6s forwards}
+.in2-count{position:absolute;right:clamp(18px,4vw,44px);bottom:clamp(14px,3vh,30px);display:grid;justify-items:end;gap:4px;color:#4A1C1A}
+.in2-count span{font-family:var(--serif);font-weight:700;font-size:clamp(48px,8vw,96px);line-height:1;letter-spacing:-.03em}
+.in2-count small{font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.intro.fast .in2-drop,.intro.fast .in2-rip,.intro.fast .in2-tag,.intro.fast .in2-count{display:none}
+.intro.fast .in2-logo{animation-duration:.3s;animation-delay:0s}
+.intro.open .in2-logo,.intro.open .in2-tag,.intro.open .in2-count{opacity:0!important;transition:opacity .35s}
+/* o furo que revela o site nasce exatamente no ponto da gota */
+.intro{-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px))}
+
+/* ---------- menu: seção ativa com pílula que desliza ---------- */
+.menu{position:relative}
+.menu-ind{position:absolute;top:50%;height:36px;margin-top:-18px;left:0;width:0;border-radius:999px;background:var(--ox);box-shadow:0 6px 16px -8px rgba(74,28,26,.7);transition:transform .55s cubic-bezier(.34,1.3,.5,1),width .45s cubic-bezier(.34,1.3,.5,1),opacity .3s;opacity:0;z-index:0;pointer-events:none}
+.menu a{z-index:1;transition:color .35s}
+.menu a.on{color:var(--cream)!important}
+.menu a.on::after{transform:scaleX(0)!important}
+[data-theme="dark"] .menu-ind{background:var(--cream)}
+[data-theme="dark"] .menu a.on{color:var(--ox)!important}
+/* celular: nome da seção atual no topo */
+.sec-now{display:none}
+@media (max-width:900px){
+ .sec-now{display:grid;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:30px;padding:0 12px;border-radius:999px;align-items:center;background:color-mix(in srgb,var(--ox) 10%,transparent);color:var(--ox);font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s}
+ .sec-now.show{opacity:1}
+ .sec-now span{display:block;animation:secRoll .45s cubic-bezier(.2,.8,.2,1)}
+ [data-theme="dark"] .sec-now{color:#E9C76B;background:rgba(233,199,107,.12)}
+ .nav{position:relative}
+}
+@keyframes secRoll{from{transform:translateY(110%);opacity:0}}
+@media (max-width:420px){.sec-now{left:56%}}
+/* barra de progresso da página ganha a cor da marca */
+.sprog{background:linear-gradient(90deg,#4A1C1A,#C9952A 50%,#E9C76B)}
+
+/* ---------- curadoria: frascos assentados nos pedestais ---------- */
+.ped img{margin-bottom:-.6cqh;width:9.5cqw}
+.ped:hover img,.ped.show img,.ped:focus-visible img{transform:translateY(-2cqh) rotate(-3deg)}
+.ped-card{bottom:calc(var(--h) - 2cqh);left:50%}
+@media (max-width:760px){.ped img{width:15cqw}}
