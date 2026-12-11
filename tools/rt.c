@@ -112,6 +112,12 @@ static v3 shadeCap(v3 p,v3 rd){
   for(int i=0;i<6;i++){float a=i*1.047f;v3 rj=nrm(add(r,add(mul(t1,.04f*cosf(a)),mul(t2,.04f*sinf(a)))));v3 e=env(rj);float lum=(e.x+e.y+e.z)/3;acc=add(acc,mul(e,smoothstep(.9f,1.6f,lum)*1.4f+.25f));}
   acc=mul(acc,1.f/6);
   float dif=fmaxf(0,dot(n,KEY))*softShadow(add(p,mul(n,.01f)),KEY,8);
+  if(getenv("CAPW")){ // tampa branca de PP, fosca-acetinada
+    float ao=.55f+.45f*smoothstep(-1.2f,1.0f,p.y-10.1f);
+    float sky=.5f+.5f*n.y;
+    v3 base=mul(V(.93f,.92f,.90f),(.30f+.55f*dif+.25f*sky)*ao);
+    return add(base,mul(acc,F*.9f));
+  }
   return add(V(.006f+.012f*dif,.0055f+.011f*dif,.005f+.01f*dif),mul(acc,F*1.25f));
 }
 static v3 traceAir(v3 ro,v3 rd,int depth){
@@ -155,7 +161,7 @@ int main(int argc,char**argv){
   int W=argc>5?atoi(argv[5]):660,H=argc>6?atoi(argv[6]):1020;
   if(argc>7)LEVEL=atof(argv[7]);
   SIG=V(.34f,1.05f,2.3f);if(argc>13){SIG=V(atof(argv[8]),atof(argv[9]),atof(argv[10]));THIN=V(atof(argv[11]),atof(argv[12]),atof(argv[13]));}
-  KEY=nrm(V(-.65f,.55f,.55f));
+  KEY=nrm(V(-.65f,.55f,.55f));int NOF=getenv("NOFLOOR")!=0;
   v3 ro=V(0,7.4f,33),ta=V(0,5.35f,0);v3 fw=nrm(sub(ta,ro)),rt=nrm(cross(fw,V(0,1,0))),up=cross(rt,fw);
   float fov=tanf(11.5f*3.14159f/180);float asp=(float)W/H;
   unsigned char*out=malloc(W*H*4);
@@ -169,7 +175,7 @@ int main(int argc,char**argv){
       // primeiro: atinge o frasco?
       float t=.01f;int id;int hit=0;for(int i=0;i<200&&t<70;i++){float h=scene(add(ro,mul(rd,t)),&id);if(h<.001f){hit=1;break;}t+=h*.9f;}
       if(hit){acc=add(acc,traceAir(ro,rd,0));al+=1;}
-      else if(rd.y<0){ // chão: sombra suave + AO + cáustica âmbar
+      else if(rd.y<0&&!NOF){ // chão: sombra suave + AO + cáustica âmbar
         float tp=-ro.y/rd.y;v3 p=add(ro,mul(rd,tp));
         float s1=softShadow(p,LSH,7);int i2;float dd=scene(p,&i2);float ao=clampf(dd/1.4f,0,1);
         float a=(1-s1)*.42f+(1-ao)*(1-ao)*.5f;

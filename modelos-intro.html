@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos de abertura · DJ Morch</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ox:#4A1C1A;--ox2:#6B2824;--cream:#F6F2EA;--gold:linear-gradient(135deg,#8A6414,#E9C76B 30%,#FFF1C2 46%,#C9952A 62%,#7A560E)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#1A1817;padding:28px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(32px,6vw,54px);font-weight:600;letter-spacing:-.02em;line-height:1}
+h1 em{color:var(--ox2)}
+p.s{color:#5c4a36;margin:10px 0 26px;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+.m h2{display:flex;align-items:baseline;gap:10px;font-family:"Bodoni Moda",serif;font-size:22px;font-weight:600}
+.m h2 b{color:var(--ox2)}
+.m small{display:block;color:#6a5640;font-size:13px;margin:2px 0 10px;min-height:34px}
+.st{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:url(assets/img/site_shot.webp) center/cover;box-shadow:0 18px 40px -22px rgba(74,28,26,.6);border:1px solid rgba(74,28,26,.12);container-type:inline-size}
+.rp{margin-top:10px;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 14px Inter;letter-spacing:.06em;color:var(--cream);background:linear-gradient(180deg,#6B2824,#4A1C1A);padding:10px 10px 10px 18px;border-radius:999px}
+.rp i{width:28px;height:28px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#3A1513;font-style:normal}
+.L{position:absolute;inset:0;pointer-events:none}
+.logo{position:absolute;left:50%;top:50%;width:46cqw;translate:-50% -50%}
+/* ---------- 1 gota dourada (atual) ---------- */
+.m1 .L{background:var(--cream);transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 50%);-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--h,0px),#000 calc(var(--h,0px) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--h,0px),#000 calc(var(--h,0px) + 1px))}
+.m1 .drop{position:absolute;left:50%;top:-8%;width:3.4cqw;aspect-ratio:.72;translate:-50% 0;background:var(--gold);border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+.m1 .rip{position:absolute;left:50%;top:50%;width:6cqw;aspect-ratio:1;translate:-50% -50%;border:2px solid #C9952A;border-radius:50%;opacity:0}
+.m1 .logo{opacity:0}
+.m1.go .drop{animation:dr .7s cubic-bezier(.55,0,1,.45) forwards}
+@keyframes dr{to{top:47%;opacity:0;scale:.4}}
+.m1.go .rip{animation:rp 1.2s .65s ease-out forwards}.m1.go .rip+.rip{animation-delay:.85s}
+@keyframes rp{0%{opacity:1;width:2cqw}100%{opacity:0;width:60cqw}}
+.m1.go .logo{animation:lg .7s .8s ease forwards}
+@keyframes lg{from{opacity:0;filter:blur(8px);scale:.92}to{opacity:1;filter:none;scale:1}}
+.m1.go .L{animation:hole 1.1s 2.1s cubic-bezier(.7,0,.2,1) forwards}
+@property --h{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes hole{to{--h:900px}}
+/* ---------- 2 cortinas bordô ---------- */
+.m2 .c{position:absolute;top:-10%;bottom:-10%;width:62%;background:linear-gradient(180deg,#5C2420,#3A1513);transition:none}
+.m2 .c.l{left:-6%;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.m2 .c.r{right:-6%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.m2 .seam{position:absolute;left:50%;top:-10%;bottom:-10%;width:3px;translate:-50% 0;rotate:7deg;background:linear-gradient(180deg,transparent,#E9C76B,#FFF1C2,#C9952A,transparent);scale:1 0}
+.m2 .logo{opacity:0;width:38cqw}
+.m2.go .seam{animation:sm .6s .1s ease-out forwards,fo .3s 1.9s forwards}
+@keyframes sm{to{scale:1 1}}@keyframes fo{to{opacity:0}}
+.m2.go .logo{animation:lg .6s .55s ease forwards,fo .35s 1.85s forwards}
+.m2.go .c.l{animation:cl 1s 2s cubic-bezier(.7,0,.2,1) forwards}.m2.go .c.r{animation:cr 1s 2s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes cl{to{translate:-110% 0}}@keyframes cr{to{translate:110% 0}}
+/* ---------- 3 selo de cera ---------- */
+.m3 .L{background:var(--cream)}
+.m3 .seal{position:absolute;left:50%;top:50%;width:24cqw;aspect-ratio:1;translate:-50% -50%;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 36% 30%,#9A3A34,#6B2824 45%,#3A1513 80%);box-shadow:inset 0 -6px 14px rgba(0,0,0,.45),inset 0 5px 10px rgba(255,255,255,.18),0 12px 24px -8px rgba(58,21,19,.6);display:grid;place-items:center;scale:3;opacity:0}
+.m3 .seal::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(233,199,107,.75);box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+.m3 .seal span{font:700 italic 7.4cqw "Bodoni Moda",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.m3 .ring{position:absolute;left:50%;top:50%;width:24cqw;aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 0 rgba(107,40,36,.35);opacity:0}
+.m3 .tx{position:absolute;left:0;right:0;top:72%;text-align:center;font:600 2.1cqw Inter;letter-spacing:.4em;color:var(--ox2);opacity:0}
+.m3.go .seal{animation:stamp .5s .2s cubic-bezier(.5,0,.6,1.6) forwards}
+@keyframes stamp{0%{scale:3;opacity:0}70%{scale:.94;opacity:1}100%{scale:1;opacity:1}}
+.m3.go .ring{animation:ring .9s .62s ease-out forwards}
+@keyframes ring{0%{opacity:1;box-shadow:0 0 0 0 rgba(107,40,36,.4)}100%{opacity:0;box-shadow:0 0 0 30cqw rgba(107,40,36,0)}}
+.m3.go .tx{animation:lg .6s .9s forwards}
+.m3.go .L{animation:zoomout .9s 2.1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes zoomout{to{clip-path:circle(0% at 50% 50%)}}
+.m3 .L{clip-path:circle(120% at 50% 50%)}
+/* ---------- 4 frasco que enche ---------- */
+.m4 .L{background:linear-gradient(180deg,#5C2420,#3A1513)}
+.m4 svg{position:absolute;left:50%;top:50%;height:66%;translate:-50% -50%;overflow:visible}
+.m4 .liq{transform:translateY(100%);transform-box:fill-box}
+.m4 .capg{transform:translateY(-40px);opacity:0}
+.m4 .nm{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:600 italic 3.6cqw "Bodoni Moda",serif;color:var(--cream);opacity:0}
+.m4.go .liq{animation:fill 1.2s .2s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes fill{to{transform:translateY(0)}}
+.m4.go .capg{animation:cap .45s 1.35s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes cap{to{transform:translateY(0);opacity:1}}
+.m4.go .nm{animation:lg .5s 1.5s forwards}
+.m4.go .L{animation:wipe .9s 2.3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+.m4 .L{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+/* ---------- 5 assinatura em ouro ---------- */
+.m5 .L{background:#16110F}
+.m5 .sig{position:absolute;left:50%;top:46%;translate:-50% -50%;font:600 italic 11cqw/1 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1.2px #E9C76B;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.m5 .sig.f{-webkit-text-stroke:0;background:var(--gold);-webkit-background-clip:text;background-clip:text;opacity:0}
+.m5 .sub{position:absolute;left:0;right:0;top:63%;text-align:center;font:500 1.9cqw Inter;letter-spacing:.5em;color:rgba(246,242,234,.7);opacity:0}
+.m5 .sweep{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,241,194,.9) 50%,transparent 60%);translate:-100% 0}
+.m5.go .sig{animation:write 1.3s .15s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.m5.go .sig.f{animation:write 1.3s .15s cubic-bezier(.6,0,.3,1) forwards,fi .5s 1.3s forwards}
+@keyframes fi{to{opacity:1}}
+.m5.go .sub{animation:lg .5s 1.4s forwards}
+.m5.go .sweep{animation:sw .9s 2.15s ease-in forwards}
+@keyframes sw{to{translate:100% 0}}
+.m5.go .L{animation:diag .8s 2.35s cubic-bezier(.7,0,.2,1) forwards}
+.m5 .L{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+@keyframes diag{to{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+/* ---------- 6 vitrine de frascos ---------- */
+.m6 .L{background:radial-gradient(circle at 50% 40%,#FFF8EC,#EFE3CE)}
+.m6 .b{position:absolute;left:50%;bottom:16%;height:46%;translate:-50% 0;opacity:0;transform-origin:50% 200%}
+.m6 .ln{position:absolute;left:50%;bottom:9%;translate:-50% 0;font:600 2cqw Inter;letter-spacing:.4em;color:var(--ox2);opacity:0;white-space:nowrap}
+.m6.go .b{animation:fan .7s calc(.1s + var(--i)*.09s) cubic-bezier(.3,1.4,.5,1) forwards,away .6s calc(2.1s + var(--i)*.03s) cubic-bezier(.7,0,1,.4) forwards}
+@keyframes fan{from{opacity:0;rotate:0deg;translate:-50% 40%}to{opacity:1;rotate:var(--r);translate:-50% 0}}
+@keyframes away{to{translate:-50% -160%;opacity:0}}
+.m6.go .ln{animation:lg .5s .8s forwards,fo .3s 2s forwards}
+.m6.go .L{animation:fo .5s 2.5s forwards}
+/* ---------- 7 névoa de partículas ---------- */
+.m7 .L{background:#1A1210}
+.m7 canvas{position:absolute;inset:0;width:100%;height:100%}
+.m7.go .L{animation:fo .6s 2.6s forwards}
+.done .L{opacity:0}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Modelos de <em>abertura</em></h1>
+<p class="s">O que aparece quando alguém clica no link e entra no site. Cada quadro roda a animação por cima do site real, e o botão repete. Todas duram cerca de 3 segundos, funcionam no celular e no PC e só aparecem na primeira visita.</p>
+<div class="grid">
+
+<div class="m"><h2><b>1</b> Gota dourada</h2><small>A atual: uma gota de essência cai, faz ondas, o logo surge e o site abre num círculo.</small>
+<div class="st m1"><div class="L"><img class="logo" src="assets/logo/logo_dark.svg" alt=""><i class="rip"></i><i class="rip"></i><i class="drop"></i></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>2</b> Cortinas bordô</h2><small>Tela bordô com um fio dourado na diagonal; o logo aparece e as duas metades se abrem para os lados.</small>
+<div class="st m2"><div class="L"><i class="c l"></i><i class="c r"></i><i class="seam"></i><img class="logo" src="assets/logo/logo_light.svg" alt=""></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>3</b> Selo de cera</h2><small>Um lacre bordô com as iniciais em ouro é carimbado no centro, com uma onda de impacto, e o site abre a partir dele.</small>
+<div class="st m3"><div class="L"><i class="ring"></i><div class="seal"><span>DJ</span></div><div class="tx">GRUPO DJ MORCH</div></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>4</b> Frasco que enche</h2><small>O contorno de um frasco se enche de essência, a tampa branca encaixa e uma cortina sobe revelando o site.</small>
+<div class="st m4"><div class="L">
+<svg viewBox="0 0 120 200"><defs><clipPath id="bt"><path d="M44 38h32v22c0 6 28 10 28 30v92c0 6-4 10-10 10H26c-6 0-10-4-10-10V90c0-20 28-24 28-30z"/></clipPath><linearGradient id="lq" x1="0" x2="1"><stop offset="0" stop-color="#2A1220"/><stop offset=".45" stop-color="#5B2A55"/><stop offset="1" stop-color="#1E0E18"/></linearGradient></defs>
+<g clip-path="url(#bt)"><rect class="liq" x="0" y="34" width="120" height="170" fill="url(#lq)"/></g>
+<path d="M44 38h32v22c0 6 28 10 28 30v92c0 6-4 10-10 10H26c-6 0-10-4-10-10V90c0-20 28-24 28-30z" fill="none" stroke="#E9C76B" stroke-width="2"/>
+<rect x="30" y="112" width="60" height="54" rx="3" fill="#F6F2EA" opacity=".95"/><text x="60" y="140" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="13" fill="#4A1C1A">DJ Morch</text><rect x="44" y="148" width="32" height="2" fill="#C9952A"/>
+<g class="capg"><rect x="40" y="6" width="40" height="32" rx="5" fill="#F4F2EE"/><g stroke="#D9D5CE" stroke-width="1.4"><path d="M46 9v26M51 9v26M56 9v26M61 9v26M66 9v26M71 9v26M76 9v26"/></g></g>
+</svg><div class="nm">Essências que contam histórias</div></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>5</b> Assinatura em ouro</h2><small>"DJ Morch" é escrito à mão em traço dourado, ganha preenchimento metálico, um brilho passa e o site entra na diagonal.</small>
+<div class="st m5"><div class="L"><div class="sig">DJ Morch</div><div class="sig f">DJ Morch</div><div class="sub">ESSÊNCIAS · INSUMOS</div><i class="sweep"></i></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>6</b> Vitrine de frascos</h2><small>Os frascos reais sobem em leque, um depois do outro, e saem voando para cima abrindo o site.</small>
+<div class="st m6"><div class="L">
+<img class="b" style="--i:0;--r:-36deg" src="assets/img/b_lina.webp" alt=""><img class="b" style="--i:1;--r:-24deg" src="assets/img/b_wild.webp" alt=""><img class="b" style="--i:2;--r:-12deg" src="assets/img/b_ariana.webp" alt=""><img class="b" style="--i:6;--r:0deg;z-index:2" src="assets/img/b_laya.webp" alt=""><img class="b" style="--i:3;--r:12deg" src="assets/img/b_prohibited.webp" alt=""><img class="b" style="--i:4;--r:24deg" src="assets/img/b_ladymiss.webp" alt=""><img class="b" style="--i:5;--r:36deg" src="assets/img/b_girlblush.webp" alt="">
+<div class="ln">GRUPO DJ MORCH</div></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+<div class="m"><h2><b>7</b> Névoa dourada</h2><small>Partículas douradas, como uma borrifada de perfume, se juntam formando o logo e depois se espalham.</small>
+<div class="st m7"><div class="L"><canvas></canvas></div></div><button class="rp">Repetir <i>↻</i></button></div>
+
+</div></div>
+<script>
+const run=m=>{m.classList.remove('go','done');void m.offsetWidth;m.classList.add('go');if(m.classList.contains('m7'))mist(m);clearTimeout(m._t);m._t=setTimeout(()=>m.classList.add('done'),3600)};
+document.querySelectorAll('.m').forEach(b=>{const st=b.querySelector('.st');b.querySelector('.rp').onclick=()=>run(st)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._seen){e.target._seen=1;setTimeout(()=>run(e.target),300)}}),{threshold:.5});
+document.querySelectorAll('.st').forEach(s=>io.observe(s));
+function mist(m){
+  const cv=m.querySelector('canvas'),r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const o=document.createElement('canvas');o.width=W;o.height=H;const ox=o.getContext('2d');
+  ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';ox.font=`italic 600 ${W*.13}px "Bodoni Moda",serif`;ox.fillText('DJ Morch',W/2,H*.47);
+  ox.font=`500 ${W*.022}px Inter`;ox.fillText('E S S Ê N C I A S   ·   I N S U M O S',W/2,H*.64);
+  const d=ox.getImageData(0,0,W,H).data,pts=[],st=Math.max(2,Math.round(W/260));
+  for(let yy=0;yy<H;yy+=st)for(let xx=0;xx<W;xx+=st)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);
+  const P=pts.map(([tx,ty])=>({tx,ty,x:W*.5+(Math.random()-.5)*W*.2,y:H*1.05,vx:(Math.random()-.5)*W*.01,vy:-Math.random()*H*.02,s:Math.random()*1.4+.6,h:Math.random()}));
+  const t0=performance.now();cancelAnimationFrame(m._raf);
+  const f=now=>{const t=(now-t0)/1000;x.clearRect(0,0,W,H);
+    for(const p of P){
+      if(t<1.7){const k=Math.min(1,Math.max(0,(t-.15)/1.2)),e=1-Math.pow(1-k,3);p.x+=(p.tx-p.x)*(.04+e*.14)+p.vx*(1-e);p.y+=(p.ty-p.y)*(.04+e*.14)+p.vy*(1-e)}
+      else{p.vx+=(Math.random()-.5)*.6*dpr;p.vy-=.25*dpr;p.x+=p.vx;p.y+=p.vy}
+      x.fillStyle=p.h<.33?'#FFF1C2':p.h<.66?'#E9C76B':'#C9952A';x.globalAlpha=t>1.7?Math.max(0,1-(t-1.7)/1):1;x.fillRect(p.x,p.y,p.s*dpr,p.s*dpr)}
+    if(t<3)m._raf=requestAnimationFrame(f)};
+  m._raf=requestAnimationFrame(f)}
+</script>
+</body>
+</html>
