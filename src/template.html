@@ -914,6 +914,104 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 .hero-photo img{transition:transform 1.8s cubic-bezier(.2,.8,.2,1) .2s}
 @media (prefers-reduced-motion:reduce){.intro,.cur,.cur-r{display:none!important}body.intro-on .hero .reveal{opacity:1!important;transform:none!important}body.intro-on .hero-photo{clip-path:none}.diag::before{transform:skewY(-3deg)}}
 @media (max-width:600px){.diag{padding-top:80px!important;padding-bottom:80px}.diag::before,.diag::after{top:18px;bottom:18px}.mobile-menu .mm-list a{font-size:27px}}
+
+/* ================= v13 — linguagem visual dos catálogos DJ Morch ================= */
+/* catálogo: caixas retas com borda fina, títulos em caixa alta espaçada, ícones em "moeda dourada" sobre preto, bege #EFE6D6 */
+:root{--r-btn:4px;--r-ico:4px;--r-card:6px;--beige:#EFE6D6;--coin:radial-gradient(circle at 32% 26%,#FFF6D2 0%,#F3CF6E 22%,#E2AC35 48%,#B77F14 78%,#8E620C 100%)}
+[data-theme="dark"]{--beige:#2A241B}
+
+/* ---------- botões: retos, caixa alta, moeda dourada na seta ---------- */
+.btn{border-radius:4px;height:52px;padding:0 24px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;gap:14px}
+.btn::after{display:none}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{transform:translateY(-2px);letter-spacing:.17em}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:28px;height:28px;padding:7px;margin-right:-12px;border-radius:50%;flex:none;box-sizing:border-box;transition:transform .7s var(--spring),background .3s,color .3s}
+.btn:hover svg{transform:rotate(360deg)}
+/* primário: preto com moeda dourada (como a barra de contato do catálogo) */
+.btn.glass.tint{background:#141210;color:#F6EFE0;border:1px solid #141210;box-shadow:0 12px 24px -14px rgba(20,18,16,.7)}
+.btn.glass.tint::before{background:var(--coin)}
+.btn.glass.tint:hover{color:#1a1307;background:#141210;border-color:#B77F14;box-shadow:0 16px 30px -14px rgba(183,127,20,.75)}
+.btn.glass.tint svg{background:var(--coin);color:#1a1307;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)}
+.btn.glass.tint:hover svg{background:#141210;color:#F3CF6E}
+.btn.glass.tint::after{display:none;animation:none}
+/* secundário: caixa com borda fina, preenche bege */
+.btn.glass:not(.tint){background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn.glass:not(.tint)::before{background:var(--beige)}
+.btn.glass:not(.tint):hover{border-color:#B77F14;box-shadow:none}
+.btn.glass:not(.tint) svg{background:var(--ink);color:var(--bg)}
+.btn.glass:not(.tint):hover svg{background:var(--coin);color:#1a1307}
+[data-theme="dark"] .btn.glass.tint{background:var(--coin);color:#1a1307;border-color:#B77F14}
+[data-theme="dark"] .btn.glass.tint::before{background:#F6EFE0}
+[data-theme="dark"] .btn.glass.tint svg{background:#141210;color:#F3CF6E}
+[data-theme="dark"] .btn.glass.tint:hover svg{background:var(--coin);color:#1a1307}
+[data-theme="dark"] .btn.glass:not(.tint){border-color:rgba(246,239,224,.28)}
+/* pequenos detalhes */
+.btn.glass.on-photo{background:rgba(20,18,16,.55);color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ---------- ícones decorativos: moedas douradas como no catálogo ---------- */
+.ico{width:48px;height:48px;border-radius:50%!important;background:var(--coin);color:#fff;overflow:visible;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 -4px 8px rgba(110,70,0,.35),inset 0 3px 6px rgba(255,255,255,.35),0 8px 16px -8px rgba(140,95,10,.65);transform-style:preserve-3d}
+.ico::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+.ico::after{inset:0;border-radius:50%;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);overflow:hidden;clip-path:circle(50%)}
+.ico svg{position:relative;z-index:2;filter:drop-shadow(0 1px 0 rgba(110,70,0,.55))}
+:hover>.ico{background:var(--coin);color:#fff;transform:translateY(-3px);animation:coin .9s var(--spring);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 0 -4px 8px rgba(110,70,0,.35),0 14px 22px -10px rgba(140,95,10,.8)}
+@keyframes coin{0%{transform:translateY(0) rotateY(0)}100%{transform:translateY(-3px) rotateY(360deg)}}
+
+/* ---------- botões de ícone: caixas retas com borda fina ---------- */
+.icon-btn{border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--surface);box-shadow:none}
+.icon-btn:hover{background:#141210;color:#F3CF6E;border-color:#141210;transform:translateY(-2px)}
+[data-theme="dark"] .icon-btn:hover{background:var(--coin);color:#1a1307;border-color:#B77F14}
+.icon-btn.glass.tint,#cartBtn{background:var(--coin);color:#1a1307;border-color:#B77F14;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.icon-btn.glass.tint:hover,#cartBtn:hover{background:#141210;color:#F3CF6E;border-color:#141210}
+.card-media .icon-btn{border-radius:4px}
+.card-media .icon-btn.on-photo{background:rgba(255,255,255,.85);color:#141210;border-color:rgba(0,0,0,.08)}
+.card-media .icon-btn.on-photo:hover{background:#141210;color:#F3CF6E}
+.icon-btn .badge,#cartCount{border-radius:4px}
+.nav{border-radius:6px}
+.menu a{border-radius:0;position:relative;background:none!important;text-transform:none}
+.menu a::after{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:1.5px;background:#B77F14;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.menu a:hover::after,.menu a.on::after,.menu a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.tswitch{border-radius:4px}.tswitch .knob,.tswitch i{border-radius:3px}
+.wa-float{border-radius:6px}.to-top{border-radius:4px}
+.chip,.seg,.seg-pill,.search,.qty,.copy,.mcount,.card-media .tag,.hero-photo .tagline,.sc .tagline,.toast,.slide-pay,.sp-fill,.sp-knob{border-radius:4px}
+.qty button{border-radius:3px}
+.chip{text-transform:uppercase;font-size:11.5px;letter-spacing:.1em;font-weight:700}
+.card-media .tag{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;background:#141210;color:#F3CF6E;border:0;backdrop-filter:none}
+
+/* ---------- caixas como no catálogo ---------- */
+.card-media,.ct,.ct .th,.lc,.carrier,.carrier .lgbox,.hero-photo,.about-photo,.hero-chip,.sc,.kpi,.pm,.drawer,.modal-card{border-radius:6px}
+.ct .th{border-radius:3px}
+.carrier .lgbox{border-radius:3px}
+.card-info{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.card-title{font-weight:700;letter-spacing:-.01em}
+.card-cat{text-transform:uppercase;font-size:10.5px;letter-spacing:.12em}
+.price{font-family:var(--serif);font-weight:560}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.2)}
+.sw .k{background:radial-gradient(circle at 35% 30%,#555,#0c0c0c 70%)}
+.sw .p{background:radial-gradient(circle at 35% 30%,#fff,#c9ccd1 45%,#8d9197)}
+.sw .o{background:var(--coin)}
+
+/* rótulos de seção em "aba" bege como nos títulos do catálogo de essências */
+.label{background:var(--beige);color:#3a2e1c;padding:7px 12px 6px;border-radius:2px;font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.2em}
+[data-theme="dark"] .label{color:#F3CF6E}
+.label::before{width:18px;background:#B77F14}
+
+/* menu mobile no mesmo padrão */
+@media (max-width:900px){
+ .mobile-menu .mm-close{border-radius:4px}
+ .mm-list a em{display:grid;place-items:center;width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--coin);color:#1a1307;font-size:10px;letter-spacing:0}
+ .mm-list a{grid-template-columns:40px 1fr auto}
+ .mobile-menu .mm-foot .btn{height:56px}
+}
+@media (max-width:600px){.btn{padding:0 18px;font-size:11.5px;letter-spacing:.12em}.btn:hover{letter-spacing:.12em}}
+.ico::after{transform:none;clip-path:none;overflow:hidden;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:120% 0;transition:none}
+:hover>.ico::after{transform:none;background-position:-20% 0;transition:background-position .9s var(--ease)}
+.mm-foot .btn.glass.tint{background:var(--coin);color:#1a1307;border-color:#B77F14}
+.mm-foot .btn.glass.tint svg{background:none;box-shadow:none;padding:0;width:20px;height:20px;margin:0;color:#1a1307}
+@media (hover:none){.icon-btn:hover,.icon-btn.glass.tint:hover,#cartBtn:hover{transform:none}.icon-btn:not(.tint):not(#cartBtn):hover{background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 18%,transparent)}.icon-btn.glass.tint:hover,#cartBtn:hover{background:var(--coin);color:#1a1307}.btn:hover{transform:none;letter-spacing:.12em}.btn:hover::before{transform:scaleX(0)}.btn.glass.tint:hover{color:#F6EFE0}[data-theme="dark"] .btn.glass.tint:hover{color:#1a1307}.btn.glass.tint:hover svg{background:var(--coin);color:#1a1307}.mm-foot .btn.glass.tint:hover{color:#1a1307}}
+.tabbar{border-radius:8px!important}.tab-ind{border-radius:5px!important}.tabbar a,.tabbar button{border-radius:5px}
 </style>
 </head>
 <body class="intro-on">
@@ -1300,7 +1398,7 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 const PRICE=5.55, WA='554191197378';
 const IMG={{IMGS_JSON}};
 const CAT={velas:'Insumos para Vela',sabonete:'Insumos para Sabonete',vidros:'Frascos de Vidro',fvelas:'Frascos para Velas',pet:'Frascos PET',valvulas:'Válvulas e Tampas',perfumaria:'Perfumaria',essencias:'Essências',extratos:'Extratos Glicólicos',lauril:'Lauril e Renex',outros:'Outros itens para artesão',embalagens:'Embalagens'};
-const CAT_IMG={velas:'coco',sabonete:'basetransp',vidros:'sqfosco',fvelas:'vela150',pet:'pet120',valvulas:'t_sabvidro',perfumaria:'sqbrilho',essencias:'e_laya',extratos:'e_rosa',lauril:'lauril',outros:'caneca',embalagens:'embalagem'};
+const CAT_IMG={velas:'coco',sabonete:'basetransp',vidros:'sqfosco',fvelas:'vela150',pet:'pet120',valvulas:'t_sabvidro',perfumaria:'cat_perfumaria',essencias:'cat_citric',extratos:'e_rosa',lauril:'lauril',outros:'caneca',embalagens:'embalagem'};
 const P=[
  ['e_laya','Essência Laya 100ml','essencias','Linha premium de essências aromáticas inspiradas em fragrâncias famosas. Alta fixação para velas, aromatizadores e home spray.','Lançamento'],
  ['e_ariana','Essência Ariana 100ml','essencias','Linha premium de essências aromáticas inspiradas em fragrâncias famosas. Alta fixação para velas, aromatizadores e home spray.','Lançamento'],
@@ -1388,7 +1486,7 @@ function cardHTML(p,i){return `
         <button class="icon-btn glass on-photo fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${p.name}">${I.heart}</button>
         <button class="icon-btn glass tint add" data-a="${p.id}" aria-label="Adicionar ${p.name}">${I.plus}</button>
       </div>
-      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div></div><span class="price">${brl(PRICE)}</span></div>
+      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div>${(p.cat==='vidros'||p.cat==='valvulas')?'<div class="sw" title="Cores de válvulas em estoque"><i class="k"></i><i class="p"></i><i class="o"></i></div>':''}</div><span class="price">${brl(PRICE)}</span></div>
     </article>`}
 let rt;
 function render(skel){

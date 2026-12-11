@@ -5,7 +5,9 @@ def shade(h,f):
     else: r,g,b=[int(c+(255-c)*(f-1)) for c in (r,g,b)]
     return f'#{r:02x}{g:02x}{b:02x}'
 BODY="M206 168 L254 168 L254 182 C254 196 306 204 310 236 L310 382 C310 394 300 402 288 402 L172 402 C160 402 150 394 150 382 L150 236 C154 204 206 196 206 182 Z"
-def bottle(name,liquid,labelc,amber=False,sub='ESSÊNCIA AROMÁTICA'):
+def bottle(name,liquid,labelc,amber=False,sub='ESSÊNCIA AROMÁTICA',ml='100 ml',acc=None):
+    import random;R=random.Random(name);acc=acc or [liquid]
+    bloom='<g filter="url(#b8)" opacity=".55">'+''.join(f'<circle cx="{R.uniform(110,350):.0f}" cy="{R.uniform(150,370):.0f}" r="{R.uniform(30,70):.0f}" fill="{R.choice(acc)}"/>' for _ in range(7))+'</g>'+''.join(f'<ellipse cx="{R.uniform(80,380):.0f}" cy="{R.uniform(110,390):.0f}" rx="{R.uniform(6,13):.0f}" ry="{R.uniform(3,6):.0f}" transform="rotate({R.uniform(0,180):.0f} 0 0)" fill="{R.choice(acc)}" opacity=".8"/>' for _ in range(0))
     glass='#8A4512' if amber else liquid
     lv=214 if not amber else 200
     L=lambda f:shade(liquid,f); G=lambda f:shade(glass,f)
@@ -31,6 +33,7 @@ def bottle(name,liquid,labelc,amber=False,sub='ESSÊNCIA AROMÁTICA'):
 </defs>
 <rect width="460" height="460" fill="url(#bg)"/>
 <rect y="330" width="460" height="130" fill="url(#floor)"/>
+{bloom}
 <g mask="url(#rm)" opacity=".55"><g transform="translate(0 804) scale(1 -1)"><path d="{BODY}" fill="url(#gl)"/></g></g>
 <ellipse cx="236" cy="404" rx="96" ry="10" fill="#2a1d0c" opacity=".38" filter="url(#b8)"/>
 <ellipse cx="232" cy="402" rx="74" ry="4.5" fill="#1b1206" opacity=".45" filter="url(#b3)"/>
@@ -51,8 +54,8 @@ def bottle(name,liquid,labelc,amber=False,sub='ESSÊNCIA AROMÁTICA'):
 <text x="230" y="276" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="8.5" letter-spacing="3" fill="#5c4a36">DJ MORCH</text>
 <line x1="208" y1="283" x2="252" y2="283" stroke="#a07a2a" stroke-width=".8"/>
 <text x="230" y="{311 if fs>24 else 309}" text-anchor="middle" font-family="Lora" font-weight="600" font-size="{fs}" fill="#231b14">{name}</text>
-<text x="230" y="327" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="6.6" letter-spacing="1.6" fill="#6a5640">{sub}</text>
-<text x="230" y="345" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="7.5" letter-spacing="1" fill="#8a6a2a">100 ml</text>
+<text x="230" y="327" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="{6.6 if len(sub)<20 else 5.4}" letter-spacing="{1.6 if len(sub)<20 else 1.0}" fill="#6a5640">{sub}</text>
+<text x="230" y="345" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="7.5" letter-spacing="1" fill="#8a6a2a">{ml}</text>
 </g>
 <g clip-path="url(#bc)">
 <rect x="160" y="190" width="11" height="200" fill="#fff" opacity=".75" filter="url(#b3)"/>
@@ -91,11 +94,11 @@ def box():
 <path d="M230 190 c-14 -16 -34 -10 -26 2 c6 8 20 4 26 -2 c6 6 20 10 26 2 c8 -12 -12 -18 -26 -2z" fill="none" stroke="#efe3cc" stroke-width="4"/>
 <g transform="translate(286 268) skewY(-24)"><rect x="-34" y="-22" width="68" height="44" rx="4" fill="url(#st)"/><text x="0" y="-2" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" letter-spacing="2" fill="#E8B23A">DJ MORCH</text><text x="0" y="11" text-anchor="middle" font-family="Poppins" font-size="5.5" letter-spacing="1" fill="#d9cbb0">EMBALAGENS</text></g>
 </svg>'''
-E=[('Laya','#7A4BA8','#F4E3D4'),('Ariana','#9B7BD6','#ECE3F8'),('Prohibited','#3F7FC4','#E0ECF8'),('Lady Miss','#D46C93','#F8E2EA')]
-A=[('Girl Blush','#C9472F','#FBF4EA'),('Wild','#A0571F','#FBF4EA'),('Lina','#C98A2B','#FBF4EA')]
+E=[('Laya','#7A4BA8','#F6F0E2',['#C9A3E6','#F2C98A','#E8B7C9']),('Ariana','#9B7BD6','#F6F0E2',['#F4B6C2','#C7B3F0','#FFE0A3']),('Prohibited','#3F7FC4','#F6F0E2',['#F7B7A3','#2C2C2C','#F4D9A6'])]
+A=[('Wild','#A0571F','#F6F0E2',['#9DB7C9','#B9A27E','#6E8FA8']),('Lina','#C98A2B','#F6F0E2',['#F4B6C2','#E7C1CF','#F9D9A8'])]
 out={}
-for n,l,c in E: out['e_'+n.lower().replace(' ','')]=bottle(n,l,c)
-for n,l,c in A: out['e_'+n.lower().replace(' ','')]=bottle(n,l,c,amber=True,sub='ESSÊNCIA OLEOSA')
+for n,l,c,a in E: out['e_'+n.lower().replace(' ','')]=bottle(n,l,c,amber=True,sub='ESSÊNCIA OLEOSA PREMIUM',ml='100 ml',acc=a)
+for n,l,c,a in A: out['e_'+n.lower().replace(' ','')]=bottle(n,l,c,amber=True,sub='ESSÊNCIA OLEOSA',acc=a)
 out['embalagem']=box()
 out['e_rosa']=bottle('Rosa Mosqueta','#B8325A','#FBEFF2',sub='EXTRATO GLICÓLICO')
 for k,v in out.items(): open(k+'.svg','w').write(v)
