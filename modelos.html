@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos de botões e cursor · DJ Morch</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#F6F2EA;color:#1A1817;padding:28px 18px 60px;line-height:1.5}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1}
+h1 em{color:#6B2824}
+h2{font-family:"Bodoni Moda",Georgia,serif;font-size:28px;font-weight:600;margin:40px 0 6px}
+p.s{color:#5c4a36;max-width:60ch;margin-top:8px}
+.wrap{max-width:1100px;margin:0 auto}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.o{background:#FFFDF8;border:1px solid rgba(74,28,26,.12);border-radius:20px;padding:28px 16px 16px;display:grid;justify-items:center;gap:14px;text-align:center}
+.o .n{font-family:"Bodoni Moda",serif;font-size:22px;font-weight:600;color:#4A1C1A}
+.o small{font-size:13px;color:#6a5640;margin-top:-10px}
+.b{font:800 12.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;height:52px;padding:0 24px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,color .35s,background .3s;-webkit-tap-highlight-color:transparent}
+.b:active{transform:scale(.95)}
+.b1{background:linear-gradient(180deg,#5C2420,#3A1513);color:#F6F2EA;border:1px solid #2E0F0D;box-shadow:0 12px 24px -12px rgba(74,28,26,.7)}
+.b1 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8A6414,#E9C76B 35%,#FFF1C2 50%,#C9952A 70%,#7A560E);color:#3A1513;font-style:normal;margin-right:-12px;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.b1:hover i,.b1:active i{transform:rotate(360deg)}
+.b2{background:#17110A;color:#F6F2EA;border:0}
+.b2 .t{display:grid;height:14px;overflow:hidden}.b2 .t span{transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.b2:hover .t span,.b2:active .t span{transform:translateY(-100%)}
+.b2 em{font-style:normal;transition:transform .45s}.b2:hover em{transform:translateX(5px)}
+.b3{background:linear-gradient(135deg,#8A6414,#E9C76B 30%,#FFF1C2 46%,#C9952A 62%,#7A560E);color:#3A1513;border:0;box-shadow:0 12px 24px -12px rgba(150,100,10,.7)}
+.b3::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:sh 2.6s ease-in-out infinite}
+@keyframes sh{40%,100%{transform:translateX(120%)}}
+.b4{background:transparent;color:#4A1C1A;border:1.5px solid #4A1C1A;isolation:isolate}
+.b4::before{content:"";position:absolute;left:-10%;right:-10%;top:100%;height:200%;background:#4A1C1A;border-radius:40%;z-index:-1;transition:top .6s cubic-bezier(.7,0,.2,1)}
+.b4:hover,.b4:active{color:#F6F2EA}.b4:hover::before,.b4:active::before{top:-40%}
+.b5{background:transparent;border:0;color:#4A1C1A;padding:0 0 0 6px;isolation:isolate}
+.b5::before{content:"";position:absolute;right:0;top:0;width:52px;height:52px;border-radius:26px;background:#4A1C1A;z-index:-1;transition:width .55s cubic-bezier(.7,0,.2,1)}
+.b5 i{width:52px;height:52px;display:grid;place-items:center;color:#F6F2EA;font-style:normal}
+.b5:hover,.b5:active{color:#F6F2EA;padding-left:22px}.b5:hover::before,.b5:active::before{width:100%}
+.b6{background:none;border:0;border-radius:0;color:#4A1C1A;padding:0 2px;font:italic 500 22px/1 "Bodoni Moda",Georgia,serif;letter-spacing:0;text-transform:none}
+.b6::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:1.5px;background:#4A1C1A;transform:scaleX(.3);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.b6:hover::after,.b6:active::after{transform:scaleX(1)}.b6 em{font-style:normal;transition:transform .4s}.b6:hover em{transform:translate(4px,-4px)}
+.b7{background:#E9C76B;color:#3A1513;border:1.5px solid #3A1513;box-shadow:0 6px 0 #3A1513;border-radius:16px}
+.b7:hover{transform:translateY(2px);box-shadow:0 4px 0 #3A1513}.b7:active{transform:translateY(6px);box-shadow:0 0 0 #3A1513}
+.b8{background:#2E0F0D;color:#F6F2EA;border:0;isolation:isolate}
+.b8::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#E9C76B,#4A1C1A,#E9C76B,#C9952A,#E9C76B);z-index:-2;animation:rot 3s linear infinite}
+.b8::after{content:"";position:absolute;inset:2px;border-radius:999px;background:#3A1513;z-index:-1}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pick{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(74,28,26,.3);color:#4A1C1A;font-weight:700;font-size:13px;text-decoration:none;background:#fff}
+.cb{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.cb button{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(74,28,26,.25);background:#fff;color:#4A1C1A;font:700 13px Inter,sans-serif;cursor:pointer}
+.cb button.on{background:#4A1C1A;color:#F6F2EA;border-color:#4A1C1A}
+.cur{position:relative;height:300px;border-radius:24px;background:#FFFDF8;border:1px solid rgba(74,28,26,.12);overflow:hidden;cursor:none;touch-action:none}
+.cur p{position:absolute;inset:0;display:grid;place-items:center;color:#8a7a66;font-size:15px;pointer-events:none;text-align:center;padding:20px}
+.cur .tg{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);height:46px;padding:0 22px;border-radius:999px;background:#4A1C1A;color:#F6F2EA;font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;display:grid;place-items:center}
+.note{font-size:13px;color:#6a5640;margin-top:10px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Modelos de <em>botões</em> e cursor</h1>
+<p class="s">Passe o mouse ou toque em cada botão para ver o efeito. Quando escolher, é só me dizer o número no chat (por exemplo: "botão 4 e cursor C").</p>
+
+<h2>Botões</h2>
+<div class="g">
+ <div class="o"><span class="n">1</span><button class="b b1">Ver catálogo <i>→</i></button><small>Bordô com moeda dourada (atual)</small></div>
+ <div class="o"><span class="n">2</span><button class="b b2"><span class="t"><span>Ver catálogo</span><span>Ver catálogo</span></span><em>→</em></button><small>Preto, o texto rola</small></div>
+ <div class="o"><span class="n">3</span><button class="b b3">Ver catálogo</button><small>Dourado metálico com brilho</small></div>
+ <div class="o"><span class="n">4</span><button class="b b4">Ver catálogo</button><small>Contorno que enche como líquido</small></div>
+ <div class="o"><span class="n">5</span><button class="b b5">Ver catálogo <i>→</i></button><small>Círculo que se expande</small></div>
+ <div class="o"><span class="n">6</span><button class="b b6">Ver catálogo <em>↗</em></button><small>Editorial sublinhado</small></div>
+ <div class="o"><span class="n">7</span><button class="b b7">Ver catálogo</button><small>3D que afunda ao clicar</small></div>
+ <div class="o"><span class="n">8</span><button class="b b8">Ver catálogo</button><small>Borda dourada girando</small></div>
+</div>
+
+<h2>Cursor</h2>
+<p class="s">Escolha um efeito e mova o mouse (ou arraste o dedo) dentro do quadro. Passe por cima do botão "Produto" para ver a reação.</p>
+<div class="cb" id="cb">
+ <button data-c="a" class="on">A · Anel com rótulo</button><button data-c="b">B · Bolha que inverte</button><button data-c="c">C · Rastro dourado</button><button data-c="d">D · Gota que estica</button><button data-c="e">E · Normal</button>
+</div>
+<div class="cur" id="cz"><p>Mova aqui</p><span class="tg">Produto</span></div>
+<p class="note">No celular não existe cursor; nele os efeitos aparecem no toque dos botões.</p>
+</div>
+<script>
+const z=document.getElementById('cz');let mode='a',x=-99,y=-99,rx=-99,ry=-99,px=0,py=0,trail=[];
+const dot=document.createElement('div'),ring=document.createElement('div');[dot,ring].forEach(e=>{e.style.cssText='position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;z-index:3';z.appendChild(e)});
+const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';z.appendChild(cv);const c=cv.getContext('2d');
+function size(){cv.width=z.clientWidth;cv.height=z.clientHeight}size();addEventListener('resize',size);
+document.getElementById('cb').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.c;document.querySelectorAll('#cb button').forEach(q=>q.classList.toggle('on',q===b));z.style.cursor=mode==='e'?'default':'none'};
+z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(mode==='c')for(let i=0;i<2;i++)trail.push({x,y,vx:(Math.random()-.5)*1.2,vy:Math.random()*1.2,l:1})});
+z.addEventListener('pointerdown',e=>{const r=z.getBoundingClientRect();x=rx=e.clientX-r.left;y=ry=e.clientY-r.top});
+z.addEventListener('pointerleave',()=>{x=y=-99});
+const tg=z.querySelector('.tg');
+function loop(){const k=mode==='a'?.18:mode==='d'?.25:.3;rx+=(x-rx)*k;ry+=(y-ry)*k;const r2=tg.getBoundingClientRect(),zr=z.getBoundingClientRect();const over=x>r2.left-zr.left&&x<r2.right-zr.left&&y>r2.top-zr.top&&y<r2.bottom-zr.top;
+ dot.style.display=ring.style.display='block';ring.style.mixBlendMode='normal';ring.textContent='';ring.style.border='none';ring.style.background='none';ring.style.borderRadius='50%';
+ if(mode==='a'){dot.style.width=dot.style.height='7px';dot.style.background='#4A1C1A';dot.style.transform=`translate(${x-3.5}px,${y-3.5}px)`;const s=over?76:36;ring.style.width=ring.style.height=s+'px';ring.style.border=over?'none':'1.5px solid #4A1C1A';ring.style.background=over?'#4A1C1A':'none';ring.style.color='#F6F2EA';ring.style.font='800 11px Inter';ring.style.display='grid';ring.style.placeItems='center';ring.textContent=over?'VER':'';ring.style.transform=`translate(${rx-s/2}px,${ry-s/2}px)`;ring.style.transition='width .3s,height .3s'}
+ if(mode==='b'){dot.style.display='none';const s=over?96:48;ring.style.width=ring.style.height=s+'px';ring.style.background='#F6F2EA';ring.style.mixBlendMode='difference';ring.style.transform=`translate(${rx-s/2}px,${ry-s/2}px)`;ring.style.transition='width .3s,height .3s'}
+ if(mode==='c'){dot.style.width=dot.style.height='8px';dot.style.background='#C9952A';dot.style.transform=`translate(${x-4}px,${y-4}px)`;ring.style.display='none'}
+ if(mode==='d'){dot.style.display='none';const vx=x-px,vy=y-py,sp=Math.min(1.8,Math.hypot(vx,vy)/14),an=Math.atan2(vy,vx);ring.style.width=ring.style.height='24px';ring.style.background='#6B2824';ring.style.transition='none';ring.style.transform=`translate(${rx-12}px,${ry-12}px) rotate(${an}rad) scale(${1+sp},${1-sp*.35})`}
+ if(mode==='e'){dot.style.display=ring.style.display='none'}
+ px=x;py=y;c.clearRect(0,0,cv.width,cv.height);trail=trail.filter(t=>(t.l-=.025)>0);for(const t of trail){t.x+=t.vx;t.y+=t.vy;c.globalAlpha=t.l;c.fillStyle=Math.random()<.5?'#E9C76B':'#C9952A';c.beginPath();c.arc(t.x,t.y,2.8*t.l+.6,0,6.3);c.fill()}
+ requestAnimationFrame(loop)}loop();
+</script>
+</body></html>
