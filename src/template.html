@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#F8F6F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <!--
   GRUPO DJ MORCH — DESIGN SYSTEM v4 · Minimal
   Cores   : #E8B23A amarelo da marca (só em CTAs e destaques) · #141414 texto
@@ -1055,6 +1055,130 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 @media (max-width:600px){.btn{letter-spacing:.08em}.btn:hover{letter-spacing:.08em}.chip{font-size:11px}}
 @media (max-width:900px){.mm-list a em{border-radius:50%}}
 .pay-seg{border-radius:14px}.pay-pill{border-radius:10px}.method{border-radius:14px}.modal-box{border-radius:20px}.quote{border-radius:14px}.ask{border-radius:12px}.pay-wa-info{border-radius:14px}.brand,.ch .brand{border-radius:12px!important}
+
+/* ================= v16 — estilo Lay's / Kilnhouse: vitrine, tipografia gigante, cores por produto ================= */
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+
+/* ---------- vitrine (hero) ---------- */
+.vit{--c:#C7A3E3;--k:#5E2F93;position:relative;isolation:isolate;overflow:hidden;min-height:max(640px,100svh);margin-top:-88px;padding-top:88px;background-color:var(--c);transition:background-color 1s var(--ease);color:#17110A;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vit-glow{position:absolute;inset:0;z-index:-3;background:radial-gradient(60% 55% at 50% 46%,rgba(255,255,255,.78),rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 70%),radial-gradient(120% 90% at 50% 120%,color-mix(in srgb,var(--k) 45%,transparent),transparent 60%);transition:background 1s}
+.vit-rings{position:absolute;left:50%;top:48%;width:220vmax;height:220vmax;margin:-110vmax;z-index:-3;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.0) 0 58px,color-mix(in srgb,var(--k) 9%,transparent) 58px 118px);animation:rings 14s ease-in-out infinite alternate;opacity:.9}
+@keyframes rings{to{transform:scale(1.08)}}
+.vit-word{position:absolute;left:50%;top:47%;z-index:1;transform:translate(-50%,-50%);width:max-content;max-width:none;pointer-events:none;display:grid;place-items:center}
+.vit-word span{position:relative;z-index:1;font-family:var(--serif);font-weight:800;font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 0;font-size:clamp(110px,23vw,360px);line-height:.8;letter-spacing:-.045em;color:#17110A;white-space:nowrap;display:flex}
+.vit-word span b{display:inline-block;font-weight:inherit}
+.vit-word.go span b{animation:wIn .9s cubic-bezier(.2,.85,.25,1.15) both;animation-delay:calc(var(--j)*45ms)}
+@keyframes wIn{from{transform:translateY(55%) rotate(8deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.vit-brush{position:absolute;z-index:0;width:118%;height:62%;left:-9%;top:22%;fill:var(--k);stroke:var(--k);opacity:.92;transition:fill 1s,stroke 1s;transform-origin:left center}
+.vit-word.go .vit-brush{animation:brush .85s cubic-bezier(.7,0,.2,1) both}
+@keyframes brush{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.vit-seal{position:absolute;left:50%;top:47%;width:min(62vh,520px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.vit-seal svg{width:100%;height:100%;overflow:visible;animation:seal 40s linear infinite}
+.vit-seal .star{fill:color-mix(in srgb,#fff 30%,var(--c));stroke:var(--k);stroke-width:1.2;stroke-opacity:.5;transition:fill 1s}
+.vit-seal text{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.32em;fill:var(--k);transition:fill 1s}
+@keyframes seal{to{transform:rotate(360deg)}}
+.vit-fan{position:absolute;inset:0;z-index:3;cursor:grab}
+.vit-fan:active{cursor:grabbing}
+.vit-b{position:absolute;left:50%;top:51%;width:min(30vh,250px);aspect-ratio:440/680;border:0;background:none;padding:0;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vit-b .fl{display:block;width:100%;height:100%;filter:drop-shadow(0 30px 28px rgba(30,15,0,.35)) drop-shadow(0 6px 8px rgba(30,15,0,.25))}
+.vit-b.on .fl{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.vit-b img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.vit-b:focus-visible{outline:2px solid #17110A;outline-offset:6px;border-radius:12px}
+.vit-petals{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vit-petals i{position:absolute;border-radius:60% 0 60% 0;background:var(--k);opacity:.75;transform:rotate(var(--r));animation:petal var(--d) ease-in-out infinite alternate;transition:background 1s}
+.vit-petals i[style*="--w:1"]{background:#fff;opacity:.85}
+@keyframes petal{to{transform:translate(var(--x),var(--y)) rotate(calc(var(--r) + 140deg))}}
+.vit-pill{position:absolute;left:0;top:0;z-index:6;margin:-24px 0 0 -40px;width:80px;height:48px;border-radius:24px;display:grid;place-items:center;background:#17110A;color:#F6EFE0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s var(--spring)}
+.vit-pill.show{opacity:1;scale:1}
+.vit-arrow{position:absolute;top:50%;z-index:5;width:54px;height:54px;margin-top:-27px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(23,17,10,.35);background:rgba(255,255,255,.35);color:#17110A;transition:transform .4s var(--spring),background .25s,color .25s}
+.vit-arrow svg{width:20px;height:20px}
+.vit-arrow.prev{left:clamp(14px,3vw,44px)}.vit-arrow.next{right:clamp(14px,3vw,44px)}
+.vit-arrow:hover{background:#17110A;color:#F6EFE0;transform:scale(1.08)}
+.vit-info{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px}
+.vit-left{max-width:380px}
+.vit-type{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vit-badge{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--k);color:#fff;font-size:11px;font-weight:800;transition:background 1s}
+.vit-type em{font-family:var(--serif);font-style:italic;font-size:20px;font-weight:500;color:var(--k);transition:color 1s}
+.vit-left p{font-size:14px;line-height:1.5;color:rgba(23,17,10,.78)}
+.vit-left small{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,17,10,.55)}
+.vit-dots{display:flex;gap:7px;justify-content:center;padding-bottom:12px}
+.vit-dots button{width:8px;height:8px;border-radius:5px;border:0;background:rgba(23,17,10,.28);transition:width .45s var(--spring),background .3s}
+.vit-dots button.on{width:28px;background:var(--k)}
+.vit-right{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.vit-price{font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--k);transition:color 1s}
+.vit .btn.glass.tint{background:var(--k);border-color:var(--k);color:#fff;transition:background 1s,border-color 1s,transform .4s var(--spring)}
+.vit .btn.glass.tint svg{background:#fff;color:var(--k)}
+.vit .btn.glass.tint:hover{color:#17110A}
+.vit-hint{position:absolute;top:calc(88px + 14px);left:50%;transform:translateX(-50%);z-index:5;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(23,17,10,.5)}
+@media (max-width:760px){
+ .vit{min-height:max(620px,100svh)}
+ .vit-word{top:40%}.vit-seal{top:42%;width:78vw}
+ .vit-b{top:44%;width:min(26vh,170px)}
+ .vit-arrow{top:44%;width:44px;height:44px;margin-top:-22px}
+ .vit-info{grid-template-columns:1fr;gap:10px;bottom:96px}
+ .vit-dots{order:-1;padding:0}
+ .vit-left p{display:none}.vit-left small{display:none}
+ .vit-right{justify-content:space-between}.vit-price{font-size:28px}
+ .vit-hint{display:none}
+}
+/* o hero antigo vira a apresentação logo abaixo */
+.vit+.hero{padding-top:70px}
+
+/* ---------- títulos: serifa gigante com itálico de destaque ---------- */
+.sec-head h2,.about h2,.xv h2,.orb-cta h2{font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.035em;font-weight:600}
+.sec-head h2 mark.mk,.about h2 mark.mk,.xv h2 mark.mk{font-weight:400}
+
+/* ---------- abertura no estilo Lay's: tela na cor da marca, logo salta, contador, círculo abre ---------- */
+.in-panel{background:radial-gradient(circle at 50% 45%,#FFE29A 0%,#F2C24F 38%,#E0A52C 70%,#C98A1C 100%)!important;clip-path:none!important;transition:none!important}
+.in-panel.b,.in-glow,.in-seam,.in-dust,.in-tag{display:none!important}
+.in-core{color:#1a1307}
+.in-mark{width:clamp(120px,18vmin,170px);padding:22px;background:#FFFDF6;border-radius:50%;box-shadow:0 20px 50px -14px rgba(120,70,0,.6),inset 0 0 0 6px #F2C24F,inset 0 0 0 9px #fff;filter:none;transform:scale(0);animation:logoPop .9s cubic-bezier(.3,1.6,.5,1) .15s forwards}
+@keyframes logoPop{to{transform:scale(1)}}
+.in-mark .d1,.in-mark .d2{stroke:#17110A}
+.in-word{color:#1a1307}.in-word b{background:none;-webkit-background-clip:initial;background-clip:initial;color:#1a1307}
+.in-word .g{color:#7a5208}
+.in-count{position:fixed;right:clamp(18px,4vw,44px);bottom:clamp(14px,3vh,30px);margin:0;justify-items:end}
+.in-count span{font-family:var(--serif);font-weight:700;font-size:clamp(56px,9vw,110px);line-height:1;color:#1a1307;letter-spacing:-.04em}
+.in-count em{display:none}
+.intro{-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));transition:--hole 1.1s cubic-bezier(.7,0,.2,1)}
+.intro.open{--hole:150vmax}
+.intro.open .in-panel.a{transform:none!important}
+.intro.open .in-core{opacity:0;transform:scale(.9);filter:none}
+
+/* ---------- vista explodida: números gigantes vazados + flocos dourados caindo ---------- */
+.xv-num{position:absolute;right:4%;top:50%;transform:translateY(-50%);z-index:0;font-family:var(--serif);font-weight:800;font-size:clamp(200px,34vw,520px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--brand) 55%,transparent);pointer-events:none;transition:opacity .4s}
+.xv-num.flip{animation:numIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes numIn{from{transform:translateY(-35%);opacity:0}}
+.xv-flakes{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.xv-sticky{isolation:isolate}
+.xv-grid{position:relative;z-index:1}
+@media (max-width:900px){.xv-num{right:-4%;font-size:56vw;top:62%}}
+
+/* ---------- rodapé: nome gigante ---------- */
+.foot-giant{display:block;margin:40px 0 -0.12em;font-family:var(--serif);font-weight:800;font-style:italic;font-size:clamp(90px,19vw,300px);line-height:.85;letter-spacing:-.05em;color:var(--brand);text-align:center;white-space:nowrap;overflow:hidden;user-select:none}
+.foot-giant span{display:inline-block;transition:transform .9s var(--ease)}
+@media (prefers-reduced-motion:reduce){.vit-b.on .fl,.vit-seal svg,.vit-rings,.vit-petals i{animation:none}.intro{-webkit-mask:none;mask:none}}
+
+@media (max-width:760px){
+ .vit-word span{font-size:clamp(64px,22vw,140px)}
+ .vit-b{width:min(28vh,190px)}
+ .vit-info{bottom:150px}
+ .vit-seal{width:86vw}
+}
+
+.vit-notes{position:absolute;left:50%;top:51%;width:0;height:0;pointer-events:none}
+.vit-note{position:absolute;left:0;top:0;width:clamp(64px,8vw,104px);aspect-ratio:1;display:block;filter:none;transition:opacity .5s;animation:noteIn .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--j)*90ms)}
+.vit-note svg{width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(30,15,0,.28))}
+.vit-note.out{opacity:0}
+@keyframes noteIn{from{opacity:0}}
+.vit-fam{display:block;margin:-2px 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(23,17,10,.55)}
+.vit-fam b{color:var(--k);transition:color 1s}
+@media (max-width:760px){.vit-notes{top:44%}.vit-note{width:58px}.vit-fam{display:none}}
+
+.vit-seal text{font-size:11px;letter-spacing:.18em}
+.vit-pill{width:auto;padding:0 18px;margin:-24px 0 0 -70px;white-space:nowrap}
+@media (max-width:760px){.vit-word{top:22%}}
 </style>
 </head>
 <body class="intro-on">
@@ -1102,6 +1226,38 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 
 <main>
 <!-- HERO -->
+<!-- VITRINE DE ESSÊNCIAS (hero) -->
+<section class="vit" id="essencias" aria-label="Vitrine de essências" tabindex="-1">
+  <div class="vit-glow" aria-hidden="true"></div>
+  <div class="vit-rings" aria-hidden="true"></div>
+  <div class="vit-petals" id="vitPetals" aria-hidden="true"></div>
+  <div class="vit-word" aria-hidden="true">
+    <svg class="vit-brush" id="vitBrush" viewBox="0 0 1200 260" preserveAspectRatio="none"><path d="M18 150c60-58 170-96 300-104 120-8 210 20 330 12 140-9 260-52 400-40 70 6 120 30 136 62 14 30-10 60-60 74-110 30-240 10-360 22-130 13-230 50-360 52-120 2-230-24-320-12-40 5-64-4-74-22-12-20 0-28 8-44z"/><path d="M60 196c140 10 260-8 380-2s250 28 380 18 220-34 330-22" fill="none" stroke-width="14" stroke-linecap="round" opacity=".55"/></svg>
+    <span id="vitWord">Laya</span>
+  </div>
+  <div class="vit-seal" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><defs><path id="vitCirc" d="M200 200m-138 0a138 138 0 1 1 276 0a138 138 0 1 1-276 0"/></defs>
+      <path class="star" d=""/>
+      <text><textPath href="#vitCirc" startOffset="0" textLength="862" lengthAdjust="spacing">DJ MORCH • ESSÊNCIAS &amp; INSUMOS • ALTA PERFUMARIA • DJ MORCH • ESSÊNCIAS &amp; INSUMOS • ALTA PERFUMARIA • </textPath></text>
+    </svg>
+  </div>
+  <div class="vit-fan" id="vitFan" role="listbox" aria-label="Escolha a essência"></div>
+  <div class="vit-pill" id="vitPill" aria-hidden="true">Ver</div>
+  <button class="vit-arrow prev" id="vitPrev" aria-label="Essência anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="vit-arrow next" id="vitNext" aria-label="Próxima essência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="vit-info wrap">
+    <div class="vit-left">
+      <div class="vit-type"><span class="vit-badge" id="vitNum">01</span><em id="vitType">Essência Oleosa Premium</em></div>
+      <span class="vit-fam">Família · <b id="vitFam">Floral almiscarado</b></span>
+      <p id="vitDesc"></p>
+      <small id="vitInsp"></small>
+    </div>
+    <div class="vit-dots" id="vitDots" role="tablist" aria-label="Essências"></div>
+    <div class="vit-right"><b class="vit-price">R$ 5,55</b><button class="btn glass tint" id="vitAdd">Adicionar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div class="vit-hint" aria-hidden="true">Arraste · role · use as setas</div>
+</section>
+
 <section class="hero">
   <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><span class="grain"></span></div>
   <div class="wrap">
@@ -1153,27 +1309,7 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 
 
 <!-- GIRO DE ESSÊNCIAS -->
-<section class="spin" id="essencias" aria-label="Essências em destaque">
-  <div class="spin-bigword" aria-hidden="true"><span id="spinWord">LAYA</span></div>
-  <div class="spin-parts" id="spinParts" aria-hidden="true"></div>
-  <div class="wrap spin-grid">
-    <div class="spin-info">
-      <span class="label" style="color:rgba(23,21,15,.6)">Essências · gire e descubra</span>
-      <h2 class="spin-title" id="spinName">Laya</h2>
-      <p class="spin-desc" id="spinDesc"></p>
-      <div class="spin-buy"><span class="spin-price">R$ 5,55</span><button class="btn glass tint" id="spinAdd">Adicionar ao pedido</button></div>
-      <div class="spin-count"><b id="spinIdx">01</b><span>/ 07</span><i class="spin-prog"><i id="spinProg"></i></i></div>
-    </div>
-    <div class="spin-stage" id="spinStage">
-      <div class="spin-ring" aria-hidden="true"></div>
-      <div class="bottle3d" id="bottle3d"><img id="spinImg" src="" alt=""></div>
-      <div class="spin-shadow" id="spinShadow"></div>
-      <button class="icon-btn glass spin-nav prev" id="spinPrev" aria-label="Essência anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="icon-btn glass spin-nav next" id="spinNext" aria-label="Próxima essência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    <div class="spin-list" id="spinList" role="tablist" aria-label="Escolha a essência"></div>
-  </div>
-</section>
+
 
 <!-- CATÁLOGO -->
 <section class="sec diag d1" id="categorias" style="padding-top:20px">
@@ -1205,7 +1341,7 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
 
 <!-- VISTA EXPLODIDA -->
 <section class="xv" id="anatomia" aria-label="Anatomia do kit lavabo">
-  <div class="xv-sticky">
+  <div class="xv-sticky"><canvas class="xv-flakes" id="xvFlakes" aria-hidden="true"></canvas><div class="xv-num" id="xvNum" aria-hidden="true">01</div>
     <div class="wrap xv-grid">
       <div class="xv-text">
         <span class="label">Anatomia de um kit lavabo</span>
@@ -1373,6 +1509,7 @@ body.intro-on .hero-photo img{transform:scale(1.25)}
     </div>
     <div class="foot-bottom"><span>© <span id="yr"></span> Grupo DJ Morch</span><span>Curitiba · Brasil</span></div>
   </div>
+<div class="foot-giant" aria-hidden="true"><span>DJ Morch</span></div>
 </footer>
 
 <a class="wa-float glass" href="https://wa.me/554191197378?text=Ol%C3%A1%2C%20DJ%20Morch!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.7-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></a>
@@ -1729,46 +1866,111 @@ const tsw=$('#themeBtn');const syncSw=()=>tsw.setAttribute('aria-checked',root.d
 /* ===== v11: 3D ===== */
 
 /* --- giro de essências --- */
-(()=>{const ESS=[
- {id:'e_laya',n:'Laya',bg:'#F3D3BC',c:'#E7A37C',d:'Linha premium inspirada em fragrâncias famosas. Notas quentes e envolventes, perfeita para velas aromáticas e home spray.'},
- {id:'e_ariana',n:'Ariana',bg:'#DCCDF2',c:'#9C7FD1',d:'Doce, floral e marcante. Uma das favoritas da linha premium para aromatizadores e difusores de varetas.'},
- {id:'e_prohibited',n:'Prohibited',bg:'#CADFF5',c:'#6E9BD6',d:'Intensa e sofisticada, com alta fixação. Ideal para criar velas e sprays com assinatura própria.'},
- {id:'e_ladymiss',n:'Lady Miss',bg:'#F5CFDA',c:'#D9809C',d:'Feminina e elegante, inspirada em um clássico da perfumaria. Ótima para kits de presente.'},
- {id:'e_girlblush',n:'Girl Blush',bg:'#F1C7A2',c:'#C46A2A',d:'Essência oleosa de alta concentração, delicada e frutada. Excelente difusão em velas e ambientes.'},
- {id:'e_wild',n:'Wild',bg:'#DCCDA8',c:'#8B6A2E',d:'Amadeirada e marcante, com caráter selvagem. Combina com velas de pote e difusores de ambiente.'},
- {id:'e_lina',n:'Lina',bg:'#EFDDB4',c:'#B8892C',d:'Leve, limpa e aconchegante. Perfeita para aromatizar a casa todos os dias.'}];
- const sec=$('#essencias');if(!sec)return;
- const img=$('#spinImg'),b3=$('#bottle3d'),word=$('#spinWord'),nm=$('#spinName'),ds=$('#spinDesc'),idx=$('#spinIdx'),prog=$('#spinProg'),list=$('#spinList'),parts=$('#spinParts'),sh=$('#spinShadow');
- list.innerHTML=ESS.map((e,i)=>`<button role="tab" data-i="${i}" style="--c:${e.c}"><i></i>${e.n}</button>`).join('');
- // partículas flutuando (pétalas)
- parts.innerHTML=Array.from({length:14},(_,i)=>{const s=8+Math.random()*16;return `<span style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;--x:${(Math.random()*80-40)|0}px;--y:${(Math.random()*80-40)|0}px;--r:${(Math.random()*180)|0}deg;--d:${6+Math.random()*6}s" data-z="${(Math.random()*30+10)|0}"></span>`}).join('');
- let cur=0,busy=false,auto,t0=0;
- const paint=i=>{const e=ESS[i];sec.style.setProperty('--ess-bg',e.bg);parts.querySelectorAll('span').forEach(p=>p.style.setProperty('--pc',e.c));
-   list.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});idx.textContent=String(i+1).padStart(2,'0');img.alt='Essência '+e.n};
- const show=(i,dir=1)=>{if(busy||i===cur&&img.src)return;busy=true;const e=ESS[i];
-   if(reduce){img.src=IMG[e.id];word.textContent=e.n.toUpperCase();nm.textContent=e.n;ds.textContent=e.d;cur=i;paint(i);busy=false;return}
-   const a1=b3.animate([{transform:'rotateY(0deg) scale(1)'},{transform:`rotateY(${90*dir}deg) scale(.92)`}],{duration:280,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-   b3.style.setProperty('--gloss',1);sh.style.transform='scaleX(.6)';word.classList.add('out');nm.classList.add('swap');
-   a1.onfinish=()=>{img.src=IMG[e.id];cur=i;paint(i);word.classList.remove('out');word.classList.add('in');word.textContent=e.n.toUpperCase();void word.offsetWidth;word.classList.remove('in');
-     nm.textContent=e.n;ds.textContent=e.d;nm.classList.remove('swap');
-     const a2=b3.animate([{transform:`rotateY(${-90*dir}deg) scale(.92)`},{transform:`rotateY(${12*dir}deg) scale(1.02)`,offset:.7},{transform:'rotateY(0deg) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
-     a2.onfinish=()=>{b3.style.setProperty('--gloss',0);sh.style.transform='';busy=false}}};
- const go=d=>{show((cur+d+ESS.length)%ESS.length,d);t0=performance.now()};
- $('#spinNext').onclick=()=>go(1);$('#spinPrev').onclick=()=>go(-1);
- list.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;show(i,i>cur?1:-1);t0=performance.now()}});
- $('#spinAdd').onclick=e=>{const btn=e.currentTarget;fly(img);add(ESS[cur].id);btn.classList.remove('squash');void btn.offsetWidth;btn.classList.add('squash')};
- // arrastar o frasco para girar
- let dx=null;$('#spinStage').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dx=e.clientX});
- addEventListener('pointerup',e=>{if(dx===null)return;const d=e.clientX-dx;dx=null;if(Math.abs(d)>40)go(d<0?1:-1)});
- // tilt 3D seguindo o mouse + parallax das pétalas
- if(fine&&!reduce){sec.addEventListener('pointermove',e=>{if(busy)return;const r=sec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   b3.style.transform=`rotateY(${x*26}deg) rotateX(${-y*16}deg)`;parts.querySelectorAll('span').forEach(p=>p.style.translate=`${-x*p.dataset.z}px ${-y*p.dataset.z}px`)});
-   sec.addEventListener('pointerleave',()=>{b3.style.transform=''})}
- // auto-play com barra de progresso, só quando visível
- let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;t0=performance.now()},{threshold:.35}).observe(sec);
- const DUR=4800;const loop=now=>{if(vis&&!reduce&&!sec.matches(':hover')){const k=Math.min(1,(now-t0)/DUR);prog.style.transform=`scaleX(${k})`;if(k>=1){go(1)}}else t0=now-(parseFloat(prog.style.transform.replace(/[^\d.]/g,''))||0)*DUR;requestAnimationFrame(loop)};
- img.src=IMG[ESS[0].id];nm.textContent=ESS[0].n;ds.textContent=ESS[0].d;paint(0);requestAnimationFrame(loop);
+/* --- vitrine de essências: leque diagonal, selo giratório, palavra gigante --- */
+(()=>{const sec=$('#essencias');if(!sec)return;
+ const ESS=[
+  {id:'e_laya',b:'b_laya',n:'Laya',c:'#C7A3E3',k:'#5E2F93',t:'Essência Oleosa Premium',i:'Inspiração olfativa: Valaya · Parfums de Marly',d:'Quente, envolvente e sofisticada. Use 1% na receita: é mais concentrada que as essências comuns.'},
+  {id:'e_ariana',b:'b_ariana',n:'Ariana',c:'#EDB1CF',k:'#A33A74',t:'Essência Oleosa Premium',i:'Inspiração olfativa: Oriana · Parfums de Marly',d:'Doce, floral e marcante. Uma das favoritas para difusores de varetas e home spray.'},
+  {id:'e_prohibited',b:'b_prohibited',n:'Prohibited',c:'#A9C3E8',k:'#1F4C8F',t:'Essência Oleosa Premium',i:"Inspiração olfativa: L'Interdit · Givenchy",d:'Intensa e misteriosa, com ótima fixação. Ideal para velas e sprays com assinatura própria.'},
+  {id:'e_ladymiss',b:'b_ladymiss',n:'Lady Miss',c:'#F4B4C6',k:'#B83463',t:'Essência Oleosa Premium',i:'Inspiração olfativa: Miss Dior · Christian Dior',d:'Feminina e elegante, inspirada em um clássico. Perfeita para kits de presente e body splash.'},
+  {id:'e_girlblush',b:'b_girlblush',n:'Girl Blush',c:'#F6BCA3',k:'#C24A2C',t:'Essência Exclusiva Ginger',i:'Inspiração olfativa: Good Girl Blush · Carolina Herrera',d:'Delicada e frutada, com excelente difusão em velas, sabonetes e ambientes.'},
+  {id:'e_wild',b:'b_wild',n:'Wild',c:'#AEC3D1',k:'#24465C',t:'Essência Exclusiva Ginger',i:'Inspiração olfativa: Sauvage · Dior',d:'Fresca e amadeirada, com caráter marcante. Combina com velas de pote e difusores.'},
+  {id:'e_lina',b:'b_lina',n:'Lina',c:'#F3D29A',k:'#A8741E',t:'Essência Exclusiva Ginger',i:'Inspiração olfativa: Delina · Parfums de Marly',d:'Floral, leve e aconchegante. Para aromatizar a casa todos os dias.'}];
+ const N=ESS.length,fan=$('#vitFan'),word=$('#vitWord'),brush=$('#vitBrush'),dots=$('#vitDots'),pill=$('#vitPill');
+ // selo em estrela (16 pontas)
+ (()=>{let d='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2-Math.PI/2,r=i%2?150:172;d+=(i?'L':'M')+(200+r*Math.cos(a)).toFixed(1)+' '+(200+r*Math.sin(a)).toFixed(1)}$('.vit-seal .star').setAttribute('d',d+'Z')})();
+ fan.innerHTML=ESS.map((e,i)=>`<button class="vit-b" role="option" data-i="${i}" aria-label="${e.n}"><span class="fl"><img src="${IMG[e.b]}" alt="Essência ${e.n}" draggable="false"></span></button>`).join('');
+ dots.innerHTML=ESS.map((e,i)=>`<button role="tab" data-i="${i}" aria-label="${e.n}"></button>`).join('');
+ $('#vitPetals').innerHTML=Array.from({length:16},(_,i)=>{const s=10+Math.random()*18;return `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s*.55}px;--r:${(Math.random()*360)|0}deg;--x:${(Math.random()*120-60)|0}px;--y:${(Math.random()*90-45)|0}px;--d:${7+Math.random()*7}s;--w:${i%3?0:1}"></i>`}).join('');
+ const items=[...fan.children],dts=[...dots.children];
+ /* notas olfativas que orbitam o frasco (passam na frente e atrás) */
+ const NG={
+  baunilha:`<svg viewBox="0 0 120 120"><defs><linearGradient id="nv" x1="0" x2="1"><stop offset="0" stop-color="#2a170b"/><stop offset=".45" stop-color="#6b3e1c"/><stop offset="1" stop-color="#1c0f06"/></linearGradient></defs><path d="M18 100C40 70 70 38 104 14c4-3 8 1 5 5C80 46 50 78 24 106c-4 4-9-2-6-6z" fill="url(#nv)"/><path d="M28 96C50 70 74 46 100 24" stroke="#a06a3a" stroke-width="1.4" fill="none" opacity=".6"/><path d="M98 18c6-6 10-6 12-4" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/></svg>`,
+  laranjeira:`<svg viewBox="0 0 120 120"><g transform="translate(60 60)">${[0,72,144,216,288].map(a=>`<ellipse rx="15" ry="30" transform="rotate(${a}) translate(0 -26)" fill="#fffdf6" stroke="#e8dcc6" stroke-width="1.5"/>`).join('')}<circle r="12" fill="#f2c94c"/><circle r="6" fill="#d89a1e"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<circle r="2" cx="${(16*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(16*Math.sin(a*Math.PI/180)).toFixed(1)}" fill="#c98a1c"/>`).join('')}</g></svg>`,
+  rosa:`<svg viewBox="0 0 120 120"><defs><radialGradient id="nr" cx=".45" cy=".4"><stop offset="0" stop-color="#ff8fb0"/><stop offset=".6" stop-color="#d6336c"/><stop offset="1" stop-color="#8f1a43"/></radialGradient></defs><circle cx="60" cy="62" r="46" fill="url(#nr)"/>${[38,30,22,14].map((r,i)=>`<path d="M${60-r} 62a${r} ${r} 0 0 1 ${r*2} 0" fill="none" stroke="#7a1238" stroke-width="2.4" opacity=".55" transform="rotate(${i*55} 60 60)"/>`).join('')}<path d="M52 60c4-10 18-10 18 2s-12 10-14 4" fill="none" stroke="#6d0f31" stroke-width="2.4"/><ellipse cx="44" cy="40" rx="12" ry="6" fill="#fff" opacity=".25" transform="rotate(-30 44 40)"/></svg>`,
+  bergamota:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#9fbf3b"/><circle cx="60" cy="60" r="44" fill="#fff6c8"/><circle cx="60" cy="60" r="40" fill="#e9d84a"/>${Array.from({length:10},(_,i)=>`<path d="M60 60L${(60+38*Math.cos(i*0.628)).toFixed(1)} ${(60+38*Math.sin(i*0.628)).toFixed(1)}" stroke="#fff6c8" stroke-width="3"/>`).join('')}<circle cx="60" cy="60" r="5" fill="#fff6c8"/><ellipse cx="44" cy="38" rx="14" ry="6" fill="#fff" opacity=".35" transform="rotate(-35 44 38)"/></svg>`,
+  laranja:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#f08a1c"/><circle cx="60" cy="60" r="44" fill="#ffe7c2"/><circle cx="60" cy="60" r="40" fill="#f7a535"/>${Array.from({length:10},(_,i)=>`<path d="M60 60L${(60+38*Math.cos(i*0.628)).toFixed(1)} ${(60+38*Math.sin(i*0.628)).toFixed(1)}" stroke="#ffe7c2" stroke-width="3"/>`).join('')}<circle cx="60" cy="60" r="5" fill="#ffe7c2"/><ellipse cx="44" cy="38" rx="14" ry="6" fill="#fff" opacity=".35" transform="rotate(-35 44 38)"/></svg>`,
+  folha:`<svg viewBox="0 0 120 120"><defs><linearGradient id="nl" x1="0" x2="1"><stop offset="0" stop-color="#2f6b2a"/><stop offset="1" stop-color="#6aa84f"/></linearGradient></defs><path d="M14 104C20 50 56 16 108 12 104 64 70 100 14 104z" fill="url(#nl)"/><path d="M14 104C46 76 74 46 104 16" stroke="#cfe6b8" stroke-width="2.2" fill="none" opacity=".8"/>${[0,1,2,3].map(i=>`<path d="M${36+i*16} ${84-i*17}l${-10+i} ${-14}M${36+i*16} ${84-i*17}l${14} ${6-i}" stroke="#cfe6b8" stroke-width="1.4" opacity=".6"/>`).join('')}</svg>`,
+  gota:`<svg viewBox="0 0 120 120"><defs><radialGradient id="nd" cx=".38" cy=".6"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#e8b23a"/><stop offset="1" stop-color="#9a6e0e"/></radialGradient></defs><path d="M60 8C78 40 94 58 94 78a34 34 0 0 1-68 0c0-20 16-38 34-70z" fill="url(#nd)"/><ellipse cx="48" cy="74" rx="7" ry="13" fill="#fff" opacity=".6"/></svg>`,
+  amendoa:`<svg viewBox="0 0 120 120"><defs><linearGradient id="na" x1="0" x2="1"><stop offset="0" stop-color="#7a4520"/><stop offset=".5" stop-color="#c98a52"/><stop offset="1" stop-color="#6b3a18"/></linearGradient></defs><path d="M60 10C88 34 96 70 82 98 74 112 46 112 38 98 24 70 32 34 60 10z" fill="url(#na)"/>${[0,1,2,3,4].map(i=>`<path d="M${48+i*6} ${30+i*4}c-4 20-2 46 4 64" stroke="#5a3014" stroke-width="1.2" fill="none" opacity=".45"/>`).join('')}</svg>`,
+  framboesa:`<svg viewBox="0 0 120 120">${[[60,40],[46,52],[74,52],[52,66],[68,66],[60,80],[40,68],[80,68],[60,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#c2185b"/><circle cx="${x-3}" cy="${y-4}" r="4" fill="#ff8fb5" opacity=".7"/>`).join('')}<path d="M50 30c4-12 16-12 20 0" fill="#4e8a2e"/></svg>`,
+  pimenta:`<svg viewBox="0 0 120 120">${[[42,56],[70,44],[64,76]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#1f1a17"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#3b332d" stroke-width="3" stroke-dasharray="4 5"/><circle cx="${x-6}" cy="${y-6}" r="5" fill="#fff" opacity=".25"/>`).join('')}</svg>`,
+  sandalo:`<svg viewBox="0 0 120 120"><defs><linearGradient id="ns" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient></defs><g transform="rotate(-35 60 60)"><rect x="14" y="44" width="92" height="30" rx="6" fill="url(#ns)"/>${[0,1,2,3].map(i=>`<path d="M18 ${50+i*6}c26-3 54 3 84-1" stroke="#6b4220" stroke-width="1.2" fill="none" opacity=".5"/>`).join('')}<ellipse cx="106" cy="59" rx="5" ry="15" fill="#e8c08a"/></g></svg>`,
+  lichia:`<svg viewBox="0 0 120 120"><defs><radialGradient id="nk" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd0d8"/><stop offset=".7" stop-color="#e5687f"/><stop offset="1" stop-color="#a8324a"/></radialGradient></defs><circle cx="60" cy="62" r="44" fill="url(#nk)"/>${Array.from({length:22},(_,i)=>`<circle cx="${(60+Math.cos(i*2.4)*Math.sqrt(i)*8.6).toFixed(1)}" cy="${(62+Math.sin(i*2.4)*Math.sqrt(i)*8.6).toFixed(1)}" r="3" fill="#8f2238" opacity=".35"/>`).join('')}</svg>`,
+  peonia:`<svg viewBox="0 0 120 120"><g transform="translate(60 60)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse rx="20" ry="34" transform="rotate(${a}) translate(0 -18)" fill="#f7b6c8" stroke="#e48aa6" stroke-width="1.2"/>`).join('')}${[20,80,140,200,260,320].map(a=>`<ellipse rx="13" ry="22" transform="rotate(${a}) translate(0 -10)" fill="#fbd2de"/>`).join('')}<circle r="9" fill="#f4dc8b"/></g></svg>`};
+ const NOTES={e_laya:['baunilha','laranjeira','gota'],e_ariana:['framboesa','amendoa','rosa'],e_prohibited:['laranjeira','folha','gota'],e_ladymiss:['rosa','laranja','gota'],e_girlblush:['peonia','baunilha','bergamota'],e_wild:['bergamota','pimenta','sandalo'],e_lina:['rosa','lichia','baunilha']};
+ const FAM={e_laya:'Floral almiscarado',e_ariana:'Floral gourmand',e_prohibited:'Floral amadeirado',e_ladymiss:'Floral',e_girlblush:'Floral gourmand',e_wild:'Amadeirado fresco',e_lina:'Floral frutado'};
+ fan.insertAdjacentHTML('beforeend','<div class="vit-notes" id="vitNotes" aria-hidden="true"></div>');
+ const notesEl=$('#vitNotes');let noteEls=[],nAng=0;
+ function setNotes(i){const id=ESS[i].id;noteEls.forEach(n=>{n.classList.add('out');setTimeout(()=>n.remove(),700)});
+  noteEls=NOTES[id].map((k,j)=>{const d=document.createElement('i');d.className='vit-note';d.style.setProperty('--j',j);d.innerHTML=NG[k];d.dataset.o=String(j*2.094);notesEl.appendChild(d);return d});
+  const f=$('#vitFam');if(f)f.textContent=FAM[id]}
+ function orbit(dt){nAng+=dt*.55;const W=sec.clientWidth,mob=W<760,R=mob?W*.36:Math.min(240,W*.17),Ry=R*.32;
+  noteEls.forEach(n=>{const a=nAng+(+n.dataset.o),z=Math.sin(a),x=Math.cos(a)*R,y=z*Ry-(mob?20:30);const s=.78+z*.28;
+   n.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${Math.cos(a)*25}deg)`;n.style.zIndex=z>0?'120':'90';n.style.filter=z<0?`blur(${(-z*1.6).toFixed(1)}px) brightness(.9)`:'none'})}
+
+ let pos=0,cur=0,target=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wrapK=k=>{k=((k%N)+N)%N;return k>N/2?k-N:k};
+ function layout(p){const W=sec.clientWidth,mob=W<760,sp=mob?W*.38:Math.min(260,W*.17),H=sec.clientHeight;
+  items.forEach((el,i)=>{const k=wrapK(i-p),a=Math.abs(k);
+   const x=k*sp*(mob&&a>0?1.05:1),y=-k*sp*(mob?.28:.30)+a*a*(mob?8:10);
+   const s=Math.max(.3,1-a*(mob?.5:.27)),r=k*7;
+   el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+   el.style.zIndex=String(100-Math.round(a*10));el.style.opacity=String(Math.max(0,1-Math.max(0,a-1.4)*1.1));el.style.pointerEvents=a>2.2?'none':'';
+   el.style.filter=a>.5?`saturate(${1-a*.12}) brightness(${1-a*.06})`:'none';el.classList.toggle('on',a<.5)})}
+ function paint(i){const e=ESS[i];sec.style.setProperty('--c',e.c);sec.style.setProperty('--k',e.k);
+  word.innerHTML=[...e.n].map((ch,j)=>`<b style="--j:${j}">${ch===' '?'&nbsp;':ch}</b>`).join('');
+  word.parentElement.classList.remove('go');void word.offsetWidth;word.parentElement.classList.add('go');
+  $('#vitNum').textContent=String(i+1).padStart(2,'0');$('#vitType').textContent=e.t;$('#vitDesc').textContent=e.d;$('#vitInsp').textContent=e.i;
+  dts.forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-selected',j===i)});
+  items.forEach((el,j)=>el.setAttribute('aria-selected',j===i));setNotes(i)}
+ function go(d){target=Math.round(target)+d;t0=performance.now()}
+ function to(i){let k=wrapK(i-target);target=Math.round(target)+k;t0=performance.now()}
+ // animação: mola suave entre posições
+ let vel=0,last=performance.now(),drag=null,t0=performance.now(),vis=true;
+ const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!drag){const f=RM?1:1-Math.exp(-dt*9);pos+=(target-pos)*f}
+  layout(pos);if(!RM)orbit(dt);const c=((Math.round(pos)%N)+N)%N;if(c!==cur){cur=c;paint(cur)}
+  if(vis&&!drag&&!RM&&!sec.matches(':hover')&&now-t0>5200){go(1)}
+  requestAnimationFrame(tick)};
+ paint(0);requestAnimationFrame(tick);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(sec);
+ $('#vitPrev').onclick=()=>go(-1);$('#vitNext').onclick=()=>go(1);
+ dts.forEach(d=>d.onclick=()=>to(+d.dataset.i));
+ // arrastar
+ fan.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:pos,m:false,t:performance.now()};fan.setPointerCapture(e.pointerId)});
+ fan.addEventListener('pointermove',e=>{if(!drag)return;const W=sec.clientWidth,sp=W<760?W*.38:Math.min(260,W*.17);const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.m=true;pos=drag.p-dx/sp;target=pos});
+ const end=e=>{if(!drag)return;const m=drag.m;drag=null;target=Math.round(pos);t0=performance.now();
+  if(!m){const b=e.target.closest&&e.target.closest('.vit-b');if(b){const i=+b.dataset.i;if(i===cur){typeof openModal==='function'&&openModal(ESS[i].id)}else to(i)}}};
+ fan.addEventListener('pointerup',end);fan.addEventListener('pointercancel',end);
+ // roda do mouse (horizontal ou com shift) e setas
+ let wl=0;sec.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;e.preventDefault();const n=performance.now();if(n-wl>380){go(d>0?1:-1);wl=n}},{passive:false});
+ sec.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+ addEventListener('keydown',e=>{if(e.target!==document.body)return;const r=sec.getBoundingClientRect();if(r.bottom<100||r.top>innerHeight*.5)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+ // pílula "Ver" que segue o cursor
+ if(matchMedia('(pointer:fine)').matches){fan.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect(),on=!!(e.target.closest&&e.target.closest('.vit-b.on'));pill.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;pill.classList.toggle('show',on&&!drag);pill.textContent=on?'Explorar essência':'Arraste'});
+  fan.addEventListener('pointerleave',()=>pill.classList.remove('show'))}
+ $('#vitAdd').onclick=e=>{const b=e.currentTarget,im=items[cur].querySelector('img');typeof fly==='function'&&fly(im);add(ESS[cur].id);b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash')};
+ addEventListener('resize',()=>layout(pos));
 })();
+
+/* --- vista explodida: número gigante + flocos dourados --- */
+(()=>{const st=$('#xvSteps'),num=$('#xvNum'),cv=$('#xvFlakes');if(!st||!num)return;
+ const upd=()=>{const lis=[...st.children];let k=0;lis.forEach((l,i)=>{if(l.classList.contains('on'))k=i});const v=String(k+1).padStart(2,'0');if(num.textContent!==v){num.textContent=v;num.classList.remove('flip');void num.offsetWidth;num.classList.add('flip')}};
+ new MutationObserver(upd).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});upd();
+ if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=cv.getContext('2d');let W=0,H=0,vis=false,F=[];
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+ const mk=()=>({x:Math.random()*W,y:-20-Math.random()*H,s:3+Math.random()*7,v:.4+Math.random()*1.1,a:Math.random()*6.28,va:(Math.random()-.5)*.05,w:Math.random()*6.28});
+ size();F=Array.from({length:W<700?28:60},mk).map(f=>(f.y=Math.random()*H,f));addEventListener('resize',size);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()},{threshold:0}).observe(cv);
+ const loop=()=>{if(!vis)return;c.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.5;f.a+=f.va;if(f.y>H+20)Object.assign(f,mk(),{y:-20});
+  c.save();c.translate(f.x,f.y);c.rotate(f.a);c.scale(1,Math.abs(Math.cos(f.a*1.7))*.8+.2);const g=c.createLinearGradient(-f.s,0,f.s,0);g.addColorStop(0,'#9A6E0E');g.addColorStop(.5,'#FFE6A6');g.addColorStop(1,'#C98A1C');c.fillStyle=g;c.globalAlpha=.55;c.beginPath();c.ellipse(0,0,f.s,f.s*.55,0,0,6.28);c.fill();c.restore()}
+  requestAnimationFrame(loop)};
+})();
+/* --- rodapé: nome gigante acompanha a rolagem --- */
+(()=>{const g=$('.foot-giant span');if(!g)return;addEventListener('scroll',()=>{const r=g.parentElement.getBoundingClientRect();const k=Math.max(0,Math.min(1,1-(r.top-innerHeight*.4)/(innerHeight*.7)));g.style.transform=`translateY(${(1-k)*40}%) scale(${.92+k*.08})`},{passive:true})})();
+
 /* --- vista explodida no scroll --- */
 (()=>{const sec=$('#anatomia');if(!sec)return;const H=$('#xpHead'),C=$('#xpCollar'),T=$('#xpTube'),B=$('#xpBottle'),S=$('#xpShadow'),L=[1,2,3,4].map(i=>$('#xl'+i)),steps=[...$$('#xvSteps li')],meter=$('#xvMeter');
  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
