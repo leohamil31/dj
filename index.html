@@ -1657,6 +1657,21 @@ a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-fan,.arc-s
 .btn:active{transform:translateY(0) scale(.96)!important}
 .hero-ctas,.orb-ctas,.arc-ctas,.sf-cta,.kit-foot{align-items:center}
 @media (hover:none){.btn:hover{transform:none}}
+
+/* ================= v23 — botão 1 em todos os temas + cursor C (rastro dourado) ================= */
+[data-theme="dark"] .btn.glass.tint{background:linear-gradient(180deg,#6B2824 0%,#4A1C1A 55%,#3A1513 100%);color:var(--cream);border:1px solid rgba(233,199,107,.55)}
+[data-theme="dark"] .btn.glass.tint::before{background:linear-gradient(180deg,#7A2F29,#5C2420)}
+[data-theme="dark"] .btn.glass.tint:hover{color:var(--cream)}
+[data-theme="dark"] .btn.glass.tint svg{background:var(--goldm);color:#3A1513}
+.ctrail{position:fixed;inset:0;width:100vw;height:100vh;z-index:2600;pointer-events:none}
+.cdot{position:fixed;left:0;top:0;z-index:2601;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#FFF1C2,#E9C76B 45%,#B07D18);box-shadow:0 0 10px rgba(233,199,107,.8);transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0}
+.cdot.on{opacity:1}
+.cdot.big{width:16px;height:16px;margin:-8px}
+@media (pointer:fine) and (min-width:901px){
+ html.cur-c,html.cur-c *{cursor:none!important}
+ html.cur-c input,html.cur-c textarea,html.cur-c select,html.cur-c [contenteditable]{cursor:text!important}
+}
+@media (pointer:coarse),(max-width:900px),(prefers-reduced-motion:reduce){.ctrail,.cdot{display:none!important}}
 </style>
 </head>
 <body class="intro-on">
@@ -2779,6 +2794,26 @@ const mm=$('#mobileMenu');if(mm){mm.addEventListener('click',e=>{if(e.target.clo
   if(l){const mr=menu.getBoundingClientRect(),r=l.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform=`translateX(${r.left-mr.left}px)`;ind.style.opacity='1'}else ind.style.opacity='0';
   now.innerHTML=id?`<span>${NAMES[id]}</span>`:'';now.classList.toggle('show',!!id&&scrollY>200)};
  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{cur='';upd()});setTimeout(upd,400);
+})();
+</script>
+<script>
+/* --- v23: cursor C — ponto dourado com rastro de partículas (só no computador) --- */
+(()=>{if(!matchMedia('(pointer:fine) and (min-width:901px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.documentElement.classList.add('cur-c');
+ const cv=document.createElement('canvas');cv.className='ctrail';const dot=document.createElement('div');dot.className='cdot';document.body.append(cv,dot);
+ const c=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1),P=[],run=false,lx=null,ly=null;
+ const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+ const COL=['#FFF1C2','#E9C76B','#C9952A','#B07D18'];
+ const loop=()=>{c.clearRect(0,0,W,H);P=P.filter(p=>(p.l-=p.d)>0);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.98;c.globalAlpha=Math.min(1,p.l*1.3);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r*p.l+.4,0,6.283);c.fill()}
+  c.globalAlpha=1;if(P.length)requestAnimationFrame(loop);else run=false};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY;dot.style.transform=`translate(${x}px,${y}px)`;dot.classList.add('on');
+  const d=lx===null?0:Math.hypot(x-lx,y-ly),n=Math.min(4,1+Math.floor(d/12));
+  for(let i=0;i<n;i++){const k=i/n;P.push({x:lx===null?x:lx+(x-lx)*k,y:ly===null?y:ly+(y-ly)*k,vx:(Math.random()-.5)*1.1,vy:(Math.random()-.2)*.9,r:1.4+Math.random()*2.2,l:1,d:.018+Math.random()*.02,c:COL[(Math.random()*COL.length)|0]})}
+  if(P.length>260)P.splice(0,P.length-260);lx=x;ly=y;if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+ document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('a,button,[role=button],.ct,.card-media,.reel,.arc-card,.swc,.ped,.vit-b');dot.classList.toggle('big',!!t)});
+ document.addEventListener('mouseleave',()=>{dot.classList.remove('on');lx=ly=null});
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<14;i++){const a=i/14*6.283;P.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*2.4,vy:Math.sin(a)*2.4-1,r:2+Math.random()*1.5,l:1,d:.03,c:COL[i%4]})}if(!run){run=true;requestAnimationFrame(loop)}});
 })();
 </script>
 </body>
