@@ -1768,17 +1768,29 @@ html{overflow-y:auto}
 /* v26d — brilho da moeda do carrinho preso dentro do círculo */
 #cartBtn::after{inset:0;clip-path:circle(50% at 50% 50%);background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:300% 100%;transform:none!important;animation:coinSheen 5s ease-in-out 2s infinite!important}
 @keyframes coinSheen{0%,70%{background-position:130% 0}100%{background-position:-130% 0}}
+
+/* ================= v27 — abertura modelo 6: vitrine de frascos ================= */
+.intro{-webkit-mask:none!important;mask:none!important;background:radial-gradient(circle at 50% 40%,#FFF8EC,#EFE3CE)!important;transition:opacity .55s ease;animation:inKill 0s linear 3.6s forwards}
+[data-theme="dark"] .intro{background:radial-gradient(circle at 50% 40%,#3A1A17,#1A0F0D)!important}
+.intro>*:not(.in6){display:none!important}
+.in6{position:absolute;inset:0;overflow:hidden;--k:1}
+.in6-b{position:absolute;left:50%;bottom:18%;height:min(46vh,40vw);width:auto;translate:-50% 0;opacity:0;transform-origin:50% 200%;filter:drop-shadow(0 18px 22px rgba(58,21,19,.28));animation:in6Fan .7s calc(.15s + var(--i)*.09s) cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes in6Fan{from{opacity:0;rotate:0deg;translate:-50% 40%}to{opacity:1;rotate:calc(var(--r)*var(--k));translate:-50% 0}}
+.in6-ln{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:600 clamp(12px,1.5vw,17px) Inter,sans-serif;letter-spacing:.45em;color:var(--ox2,#6B2824);opacity:0;animation:in6Ln .6s .85s ease forwards}
+[data-theme="dark"] .in6-ln{color:#E9C76B}
+@keyframes in6Ln{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.intro.split .in6-b{animation:in6Away .6s calc(var(--i)*.03s) cubic-bezier(.7,0,1,.4) both;opacity:1;rotate:calc(var(--r)*var(--k))}
+@keyframes in6Away{from{translate:-50% 0;opacity:1}to{translate:-50% -170%;opacity:0}}
+.intro.split .in6-ln{opacity:0;transition:opacity .25s}
+.intro.open{opacity:0}
+.intro.fast .in6-b{animation-duration:.01s;animation-delay:0s}.intro.fast .in6-ln{display:none}
+@media (max-width:700px){.in6{--k:.5}.in6-b{height:min(34vh,54vw);bottom:33%}.in6-ln{bottom:22%}}
+@media (orientation:landscape) and (max-height:500px){.in6-b{height:52vh;bottom:22%}}
 </style>
 </head>
 <body class="intro-on">
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="in2">
-    <div class="in2-drop"></div>
-    <div class="in2-rip"><i></i><i></i><i></i><i></i></div>
-    <div class="in2-logo"><img id="in2Logo" alt=""></div>
-    <div class="in2-tag">Essências · Insumos · Alta perfumaria</div>
-    <div class="in2-count"><span id="inNum">0</span><small>Curitiba · desde sempre criando</small></div>
-  </div>
+  <div class="in6"><img class="in6-b" style="--i:0;--r:-36deg" src="{{IMG:b_lina}}" alt=""><img class="in6-b" style="--i:1;--r:-24deg" src="{{IMG:b_wild}}" alt=""><img class="in6-b" style="--i:2;--r:-12deg" src="{{IMG:b_ariana}}" alt=""><img class="in6-b" style="--i:3;--r:12deg" src="{{IMG:b_prohibited}}" alt=""><img class="in6-b" style="--i:4;--r:24deg" src="{{IMG:b_ladymiss}}" alt=""><img class="in6-b" style="--i:5;--r:36deg" src="{{IMG:b_girlblush}}" alt=""><img class="in6-b" style="--i:6;--r:0deg;z-index:2" src="{{IMG:b_laya}}" alt=""><div class="in6-ln">GRUPO DJ MORCH</div></div>
 </div>
 
 
@@ -2797,7 +2809,7 @@ if(!intro||RM){ready();intro&&intro.remove()}
 else{
   let seen=false;try{seen=sessionStorage.getItem('djm-intro')==='1';sessionStorage.setItem('djm-intro','1')}catch(e){}
   const W=innerWidth,H=innerHeight;intro.style.setProperty('--sa',(-Math.atan2(.24*H,W)*180/Math.PI)+'deg');
-  const T=seen?{split:250,open:420,end:1500}:{split:2350,open:2780,end:3900};
+  const T=seen?{split:150,open:300,end:900}:{split:2100,open:2450,end:3100};
   if(seen)intro.classList.add('fast');
   // contador + barra
   const num=$('#inNum'),bar=$('#inBar'),t0=performance.now(),dur=seen?1:2200;
