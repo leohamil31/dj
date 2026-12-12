@@ -1786,6 +1786,13 @@ html{overflow-y:auto}
 .intro.fast .in6-b{animation-duration:.01s;animation-delay:0s}.intro.fast .in6-ln{display:none}
 @media (max-width:700px){.in6{--k:.5}.in6-b{height:min(34vh,54vw);bottom:33%}.in6-ln{bottom:22%}}
 @media (orientation:landscape) and (max-height:500px){.in6-b{height:52vh;bottom:22%}}
+
+/* v27b — abertura mais lenta */
+.intro{animation:inKill 0s linear 6.3s forwards!important;transition:opacity .8s ease}
+.in6-b{animation:in6Fan 1.15s calc(.35s + var(--i)*.2s) cubic-bezier(.25,1.25,.45,1) forwards}
+.in6-ln{animation:in6Ln .9s 2.2s ease forwards}
+.intro.split .in6-b{animation:in6Away 1s calc(var(--i)*.07s) cubic-bezier(.6,0,.9,.5) both}
+.intro.split .in6-ln{transition:opacity .5s}
 </style>
 </head>
 <body class="intro-on">
@@ -2809,7 +2816,7 @@ if(!intro||RM){ready();intro&&intro.remove()}
 else{
   let seen=false;try{seen=sessionStorage.getItem('djm-intro')==='1';sessionStorage.setItem('djm-intro','1')}catch(e){}
   const W=innerWidth,H=innerHeight;intro.style.setProperty('--sa',(-Math.atan2(.24*H,W)*180/Math.PI)+'deg');
-  const T=seen?{split:150,open:300,end:900}:{split:2100,open:2450,end:3100};
+  seen=false;const T={split:4200,open:5100,end:6200};
   if(seen)intro.classList.add('fast');
   // contador + barra
   const num=$('#inNum'),bar=$('#inBar'),t0=performance.now(),dur=seen?1:2200;
