@@ -25,7 +25,17 @@ static inline float fres(float c,float f0){float m=1-c;m=clampf(m,0,1);return f0
 static float LEVEL=6.35f; // nível do líquido
 static float sdRoundCyl(v3 p,float r,float h,float rr){float dx=sqrtf(p.x*p.x+p.z*p.z)-r+rr,dy=fabsf(p.y)-h+rr;float ox=fmaxf(dx,0),oy=fmaxf(dy,0);return fminf(fmaxf(dx,dy),0)+sqrtf(ox*ox+oy*oy)-rr;}
 static int CYL=0;
+static int PROF=0,PN;static float PYMAX,PYCAP,PYTOP,*PRG,*PRC;
+static float profR(float*R,float y){float t=y/PYMAX*(PN-1);if(t<0)return 0;if(t>PN-1)return 0;int i=(int)t;if(i>=PN-1)return R[PN-1];float f=t-i;return R[i]*(1-f)+R[i+1]*f;}
+static float lathe(v3 p,float*R,float y0,float y1){
+  float rx=sqrtf(p.x*p.x+p.z*p.z);float y=clampf(p.y,y0+1e-4f,y1-1e-4f);
+  float rr=profR(R,y);float e=.02f;float dr=(profR(R,y+e)-profR(R,y-e))/(2*e);
+  float d=(rx-rr)/sqrtf(1+dr*dr);
+  float dy=fmaxf(y0-p.y,p.y-y1);
+  if(dy>0){float o=fmaxf(rx-rr,0);return sqrtf(dy*dy+o*o)+fminf(0,d);} 
+  return d;}
 static float outer(v3 p){
+  if(PROF){return lathe(p,PRG,0,PYCAP);}
   if(CYL){ // frasco cilíndrico alto (linha 100 ml, igual ao Lucky)
     float body=sdRoundCyl(sub(p,V(0,3.9f,0)),2.0f,3.9f,.62f);
     float neck=sdRoundCyl(sub(p,V(0,8.05f,0)),1.12f,.42f,.04f);
@@ -39,6 +49,8 @@ static float outer(v3 p){
   return fminf(d,tor);
 }
 static float cap(v3 p){
+  if(PROF){float d=lathe(p,PRC,PYCAP-.02f,PYTOP);float a=atan2f(p.z,p.x);
+    float rib=.02f*(.5f+.5f*cosf(64*a))*smoothstep(PYTOP-.15f,PYTOP-.35f,p.y)*smoothstep(PYCAP+.55f,PYCAP+.75f,p.y);return d+rib;}
   if(CYL){ v3 q=sub(p,V(0,9.18f,0));float d=sdRoundCyl(q,1.28f,.78f,.12f);
     float band=sdRoundCyl(sub(p,V(0,8.5f,0)),1.31f,.14f,.05f);d=fminf(d,band);
     float a=atan2f(p.z,p.x);float rib=.024f*(.5f+.5f*cosf(60*a))*smoothstep(.72f,.55f,fabsf(q.y-.12f));
@@ -73,7 +85,7 @@ static unsigned char*LAB;static int LW,LH;
 static float LAB_Y0=1.25f,LAB_Y1=5.45f,LAB_A=1.22f;
 static int labelUV(v3 p,float*u,float*v){
   if(p.y<LAB_Y0||p.y>LAB_Y1)return 0;float a=atan2f(p.x,p.z);if(fabsf(a)>LAB_A)return 0;
-  float r=sqrtf(p.x*p.x+p.z*p.z);if(r<(CYL?1.85f:2.4f))return 0;*u=(a+LAB_A)/(2*LAB_A);*v=1-(p.y-LAB_Y0)/(LAB_Y1-LAB_Y0);return 1;}
+  float r=sqrtf(p.x*p.x+p.z*p.z);if(r<(PROF?2.2f:(CYL?1.85f:2.4f)))return 0;*u=(a+LAB_A)/(2*LAB_A);*v=1-(p.y-LAB_Y0)/(LAB_Y1-LAB_Y0);return 1;}
 static v3 tex(float u,float v){int x=clampf(u*(LW-1),0,LW-1),y=clampf(v*(LH-1),0,LH-1);unsigned char*c=LAB+3*(y*LW+x);
   return V(powf(c[0]/255.f,2.2f),powf(c[1]/255.f,2.2f),powf(c[2]/255.f,2.2f));}
 
@@ -121,9 +133,9 @@ static v3 shadeCap(v3 p,v3 rd){
   v3 acc=V(0,0,0);v3 t1=nrm(cross(n,V(0,1,0.001f))),t2=cross(n,t1);
   for(int i=0;i<6;i++){float a=i*1.047f;v3 rj=nrm(add(r,add(mul(t1,.04f*cosf(a)),mul(t2,.04f*sinf(a)))));v3 e=env(rj);float lum=(e.x+e.y+e.z)/3;acc=add(acc,mul(e,smoothstep(.9f,1.6f,lum)*1.4f+.25f));}
   acc=mul(acc,1.f/6);
-  float dif=fmaxf(0,dot(n,KEY))*softShadow(add(p,mul(n,.01f)),KEY,8);
+  float dif=fmaxf(0,dot(n,KEY))*(PROF?1.f:softShadow(add(p,mul(n,.01f)),KEY,8));
   if(getenv("CAPW")){ // tampa branca de PP, fosca-acetinada
-    float ao=.55f+.45f*smoothstep(-1.2f,1.0f,p.y-(CYL?9.18f:10.1f));
+    float ao=.55f+.45f*smoothstep(-1.2f,1.0f,p.y-(PROF?(PYCAP+PYTOP)*.5f:(CYL?9.18f:10.1f)));
     float sky=.5f+.5f*n.y;
     v3 base=mul(V(.93f,.92f,.90f),(.30f+.55f*dif+.25f*sky)*ao);
     return add(base,mul(acc,F*.9f));
@@ -142,9 +154,9 @@ static v3 traceAir(v3 ro,v3 rd,int depth){
   float u,v;
   if(labelUV(p,&u,&v)){ // papel colado no vidro
     v3 alb=tex(u,v);
-    float dif=fmaxf(0,dot(n,KEY));float sh=softShadow(add(p,mul(n,.02f)),KEY,10);
+    float dif=fmaxf(0,dot(n,KEY));float sh=PROF?1.f:softShadow(add(p,mul(n,.02f)),KEY,10);
     float edge=smoothstep(0,.04f,u)*smoothstep(0,.04f,1-u)*smoothstep(0,.02f,v)*smoothstep(0,.02f,1-v);
-    v3 col=mulv(alb,V(.42f+.9f*dif*sh,.42f+.88f*dif*sh,.42f+.84f*dif*sh));
+    v3 col=mulv(alb,PROF?V(.62f+.78f*dif,.62f+.77f*dif,.62f+.75f*dif):V(.42f+.9f*dif*sh,.42f+.88f*dif*sh,.42f+.84f*dif*sh));
     col=mul(col,.75f+.25f*edge);
     return add(mul(col,1-F*.6f),mul(refl,F*.9f));
   }
@@ -171,6 +183,8 @@ int main(int argc,char**argv){
   int W=argc>5?atoi(argv[5]):660,H=argc>6?atoi(argv[6]):1020;
   if(argc>7)LEVEL=atof(argv[7]);
   SIG=V(.34f,1.05f,2.3f);if(argc>13){SIG=V(atof(argv[8]),atof(argv[9]),atof(argv[10]));THIN=V(atof(argv[11]),atof(argv[12]),atof(argv[13]));}
+  if(getenv("PROFILE")){FILE*pf=fopen(getenv("PROFILE"),"r");fscanf(pf,"%d %f %f %f",&PN,&PYMAX,&PYCAP,&PYTOP);PRG=malloc(PN*4);PRC=malloc(PN*4);for(int i=0;i<PN;i++)fscanf(pf,"%f %f",PRG+i,PRC+i);fclose(pf);PROF=1;
+    LAB_Y0=getenv("LY0")?atof(getenv("LY0")):1.02f;LAB_Y1=getenv("LY1")?atof(getenv("LY1")):6.56f;LAB_A=getenv("LA")?atof(getenv("LA")):1.5f;}
   if(getenv("CYL")){CYL=1;LAB_Y0=2.55f;LAB_Y1=5.6f;LAB_A=1.2f;}
   KEY=nrm(V(-.65f,.55f,.55f));int NOF=getenv("NOFLOOR")!=0;
   v3 ro=V(0,7.4f,33),ta=V(0,5.35f,0);v3 fw=nrm(sub(ta,ro)),rt=nrm(cross(fw,V(0,1,0))),up=cross(rt,fw);
