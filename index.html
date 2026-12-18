@@ -1962,6 +1962,21 @@ html{overflow-y:auto}
 @keyframes in8Logo{to{opacity:1;filter:none;transform:translate(-50%,-50%) scale(1)}}
 .intro.split .in8-logo{transition:opacity .3s;opacity:0}
 .intro.open{opacity:0}
+
+/* v37 — gota só anima depois do "play" (.go); gota maior, forma no topo e cai esticando; vale nos dois temas */
+.intro{animation:inKill 0s linear 9s forwards!important}
+.intro:not(.go) .in8 *{animation:none!important;opacity:0}
+.in8-drop{top:7vh;width:5vmin;height:6.6vmin;min-width:22px;min-height:29px;margin-left:-2.5vmin;opacity:0;transform-origin:50% 0;
+  background:radial-gradient(circle at 34% 32%,#FFFBEA 0 9%,rgba(255,251,234,0) 18%),radial-gradient(ellipse at 55% 78%,rgba(255,236,170,.9) 0 10%,transparent 28%),linear-gradient(140deg,#7A560E,#D7A63E 30%,#FFE9A8 48%,#C9952A 66%,#6E4E0E);
+  box-shadow:0 3px 8px rgba(90,60,10,.35),inset 0 -2px 4px rgba(90,60,10,.35);
+  animation:in8Form .45s .1s cubic-bezier(.3,.7,.4,1) forwards,in8Fall .55s .6s cubic-bezier(.55,0,1,.45) forwards!important}
+@keyframes in8Form{0%{opacity:1;transform:scale(.2,.15)}70%{opacity:1;transform:scale(.95,1.1)}100%{opacity:1;transform:scale(.9,1.2)}}
+@keyframes in8Fall{0%{opacity:1;transform:translateY(0) scale(.9,1.2)}85%{opacity:1;transform:translateY(calc(43vh - 4vmin)) scale(.82,1.45)}100%{opacity:0;transform:translateY(calc(43vh - 1vmin)) scale(1.6,.3)}}
+.in8-drop::after{content:"";position:absolute;left:30%;right:30%;bottom:80%;height:0;border-radius:50%;background:linear-gradient(to top,rgba(201,149,42,.55),transparent);animation:in8Trail .55s .6s ease-in forwards}
+@keyframes in8Trail{0%{height:0}70%{height:220%}100%{height:0}}
+.in8-rip.r1{animation:in8Rip 1.3s 1.12s ease-out forwards!important}.in8-rip.r2{animation:in8Rip 1.3s 1.3s ease-out forwards!important}.in8-rip.r3{animation:in8Rip 1.3s 1.48s ease-out forwards!important}
+.in8-logo{animation:in8Logo .75s 1.2s cubic-bezier(.2,.8,.2,1) forwards!important}
+[data-theme="dark"] .in8-rip{border-color:#E9C76B}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
@@ -3183,7 +3198,7 @@ if(!intro||RM){ready();intro&&intro.remove()}
 else{
   let seen=false;try{seen=sessionStorage.getItem('djm-intro')==='1';sessionStorage.setItem('djm-intro','1')}catch(e){}
   const W=innerWidth,H=innerHeight;intro.style.setProperty('--sa',(-Math.atan2(.24*H,W)*180/Math.PI)+'deg');
-  seen=false;const T={split:2050,open:3050,end:3350};
+  seen=false;const T={split:2250,open:3250,end:3550};
   if(seen)intro.classList.add('fast');
   // contador + barra
   const num=$('#inNum'),bar=$('#inBar'),t0=performance.now(),dur=seen?1:2200;
@@ -3195,9 +3210,13 @@ else{
     let run=true;const loop=()=>{if(!run)return;c.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.35;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
       const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,214,130,${p.o})`);g.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r*4,0,6.28);c.fill()}
       requestAnimationFrame(loop)};loop();setTimeout(()=>run=false,T.end)}
-  setTimeout(()=>intro.classList.add('split'),T.split);
-  setTimeout(()=>{intro.classList.add('open');ready()},T.open);
-  setTimeout(()=>intro.remove(),T.end);
+  // só dá o "play" depois que a tela foi realmente desenhada (2 quadros), assim a gota nunca cai antes de aparecer
+  const start=()=>{intro.classList.add('go');
+    setTimeout(()=>intro.classList.add('split'),T.split);
+    setTimeout(()=>{intro.classList.add('open');ready()},T.open);
+    setTimeout(()=>intro.remove(),T.end);};
+  const kick=()=>requestAnimationFrame(()=>requestAnimationFrame(start));
+  if(document.visibilityState==='hidden'){document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);kick()}})}else kick();
 }
 /* ---------- traço dos ícones ---------- */
 $$('.ico svg path,.ico svg circle,.ico svg rect,.ico svg line,.ico svg polyline,.ico svg polygon,.ico svg ellipse').forEach(e=>e.setAttribute('pathLength','1'));
