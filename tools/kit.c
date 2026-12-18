@@ -18,6 +18,7 @@ static inline float cl(float x,float a,float b){return x<a?a:(x>b?b:x);}
 static inline float sst(float a,float b,float x){float t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t);}
 static inline v3 refl(v3 d,v3 n){return sub(d,mul(n,2*dot(d,n)));}
 static inline float fres(float c,float f0){float m=cl(1-c,0,1);return f0+(1-f0)*m*m*m*m*m;}
+static inline float smin(float a,float b,float k){float h=cl(.5f+.5f*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h);}
 static float sdBox(v3 p,v3 b,float r){v3 q=V(fabsf(p.x)-b.x+r,fabsf(p.y)-b.y+r,fabsf(p.z)-b.z+r);float o=len(V(fmaxf(q.x,0),fmaxf(q.y,0),fmaxf(q.z,0)));return o+fminf(fmaxf(q.x,fmaxf(q.y,q.z)),0)-r;}
 static float sdCyl(v3 p,float r,float h,float rr){float dx=sqrtf(p.x*p.x+p.z*p.z)-r+rr,dy=fabsf(p.y)-h+rr;return fminf(fmaxf(dx,dy),0)+sqrtf(fmaxf(dx,0)*fmaxf(dx,0)+fmaxf(dy,0)*fmaxf(dy,0))-rr;}
 // mundo: X=svgX-260, Y=-svgY
@@ -34,15 +35,28 @@ static float sdf(v3 p){
     neck-= (q.y>-370&&q.y<-336)?2.0f*(1-th):0;
     float lip=sdCyl(sub(q,V(0,-331,0)),29,4,2);
     return fminf(fminf(body,neck),lip);}
-  if(PART==1){ // rosca 28
-    v3 q=sub(p,V(0,-320,0));float d=sdCyl(q,60,24,5);
-    float a=atan2f(p.z,p.x);d+=1.3f*(.5f+.5f*cosf(64*a))*sst(19,14,fabsf(q.y));return d;}
-  if(PART==2){ // atuador
-    float stem=sdCyl(sub(p,V(-5,-258,0)),15,44,2);
-    float ring=sdCyl(sub(p,V(-5,-291,0)),20,6,2);
-    float top=sdBox(sub(p,V(-5,-195,0)),V(72,24,44),12);
-    float noz=sdBox(sub(p,V(103,-194,0)),V(42,10,11),8);
-    return fminf(fminf(stem,ring),fminf(top,noz));}
+  if(PART==1){ // rosca 28 canelada com furo para a haste
+    v3 q=sub(p,V(0,-320,0));float d=sdCyl(q,60,24,4);
+    float a=atan2f(p.z,p.x);d+=1.1f*(.5f+.5f*cosf(72*a))*sst(19,15,fabsf(q.y));
+    float hole=sdCyl(sub(q,V(0,22,0)),14,10,1);d=fmaxf(d,-hole);
+    float ring=sdCyl(sub(q,V(0,24.5f,0)),40,1.2f,1.2f);d=fminf(d,ring);
+    return d;}
+  if(PART==2){ // atuador pump: cabeça retangular arredondada, bico cônico com furo, haste e trava
+    v3 q=sub(p,V(-5,-200,0));
+    float head=sdBox(q,V(44,19,31),13);
+    float dome=sdBox(sub(q,V(0,14,0)),V(38,6,26),6); head=smin(head,dome,6);
+    // bico: tronco de cone ao longo de x, levemente inclinado
+    v3 b=sub(p,V(40,-203,0));float t=cl(b.x/104,0,1);float rad=9.5f-3.0f*t;
+    float by=b.y+4*t;float dn=sqrtf(by*by+b.z*b.z)-rad;float dx=fmaxf(-b.x,b.x-104);
+    float noz=fmaxf(dn,dx)-1.5f;
+    float hole=sqrtf(by*by+b.z*b.z)-3.0f; hole=fmaxf(hole,-(b.x-98));  // furo na ponta
+    noz=fmaxf(noz,-hole);
+    float d=smin(head,noz,7);
+    float stem=sdCyl(sub(p,V(-5,-258,0)),11.5f,40,1.5f);
+    float a=atan2f(p.z,p.x+5);stem+=.5f*(.5f+.5f*cosf(36*a))*sst(-232,-236,p.y)*sst(-292,-288,p.y);
+    float skirt=sdCyl(sub(p,V(-5,-226,0)),17,9,3);
+    float lock=sdCyl(sub(p,V(-5,-292,0)),18,5,2);
+    d=fminf(d,smin(stem,skirt,4));d=fminf(d,lock);return d;}
   // tubo
   return sdCyl(sub(p,V(0,-490,0)),5,190,4.5f);
 }
@@ -76,11 +90,13 @@ static v3 shade(v3 p,v3 rd){
     return add(base,mul(e,F*1.0f+.012f));
   }
   if(PART==3){float F=fres(c,.05f);return add(mul(V(.82f,.84f,.86f),.55f+.3f*fmaxf(0,dot(n,KEY))),mul(env(r),F));}
-  // ouro polido
-  v3 gold=V(.95f,.62f,.2f);v3 e=blurEnv(r,n,PART==1?.06f:.035f);
-  float F=fres(c,.0f);v3 f0=gold;v3 spec=add(f0,mul(sub(V(1,1,1),f0),F*.6f));
+  // ouro polido (F0 do ouro), reflexo levemente acetinado
+  v3 f0=V(1.0f,.75f,.32f);v3 e=blurEnv(r,n,PART==1?.07f:.045f);
+  e=V(powf(e.x,1.3f)*.88f,powf(e.y,1.3f)*.88f,powf(e.z,1.3f)*.88f); // metal polido: mais contraste entre claro e escuro
+  float F=fres(c,0);v3 spec=add(f0,mul(sub(V(1,1,1),f0),F));
   float dif=fmaxf(0,dot(n,KEY));
-  return add(mulv(e,spec),mul(gold,.02f*dif));
+  float cav=sst(-.2f,.6f,n.y)*.0f;
+  return add(mulv(e,mul(spec,.92f)),mul(f0,.03f*dif+cav));
 }
 static v3 aces(v3 x){float a=2.51f,b=.03f,c=2.43f,d=.59f,e=.14f;
 #define AC(v) cl((v*(a*v+b))/(v*(c*v+d)+e),0,1)
