@@ -1944,6 +1944,14 @@ html{overflow-y:auto}
 [data-theme="dark"] .xv-box::before{content:"";position:absolute;left:8%;right:8%;top:22%;bottom:2%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,226,190,.16),rgba(246,226,190,.06) 55%,transparent 75%);z-index:0;pointer-events:none}
 [data-theme="dark"] .xv-parts .xvp{filter:drop-shadow(0 0 1px rgba(255,240,215,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 </style>
+<script>
+/* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
+try{history.scrollRestoration='manual'}catch(e){}
+(function(){var top=function(){window.scrollTo(0,0)};
+ if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ top();document.addEventListener('DOMContentLoaded',top);window.addEventListener('load',function(){top();setTimeout(top,50)});
+ window.addEventListener('pageshow',function(e){if(e.persisted)top()});})();
+</script>
 </head>
 <body class="intro-on">
 <div class="intro" id="intro" aria-hidden="true">
