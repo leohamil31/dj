@@ -1924,6 +1924,11 @@ html{overflow-y:auto}
 .xv-box .xv-svg{z-index:2;pointer-events:none}
 .xv-num{opacity:.28}
 @media (max-width:900px){.xv-box{height:50svh}}
+
+/* v33 — revisão geral */
+.vit-dots{gap:2px}
+.vit-dots button{position:relative;background-clip:content-box!important;padding:14px 4px!important;box-sizing:content-box;height:8px}
+.vit-dots button::after{content:"";position:absolute;inset:-6px -2px}
 </style>
 </head>
 <body class="intro-on">
@@ -2152,7 +2157,7 @@ html{overflow-y:auto}
   <div class="wrap"><div class="sec-head reveal"><div><span class="label">Criações</span><h2>O que dá para <mark class="mk">criar</mark>.</h2></div><p style="color:var(--ink-soft);max-width:40ch">Arraste o arco. Cada ideia já vem com a essência certa.</p></div></div>
   <div class="arc-stage" id="arcStage"><div class="arc-ring" id="arcRing"></div></div>
   <div class="arc-loop" aria-hidden="true"><div class="arc-track" id="arcTrack"></div></div>
-  <div class="arc-ctas"><a class="btn glass tint" href="#paleta">Ver todas as essências <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass" href="#fragrancia">Encontrar sua fragrância</a></div>
+  <div class="arc-ctas"><a class="btn glass tint" href="#paleta">Ver todas as essências <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </section>
 
 <!-- SWATCH BAR -->
@@ -2193,7 +2198,7 @@ html{overflow-y:auto}
   <div class="st-frame" id="stFrame">
     <div class="st-bars" id="stBars"></div>
     <div class="st-top"><span class="st-av"><img src="{{LOGO_MARK}}" alt=""></span><b>DJ Morch</b><small id="stTime"></small><button class="st-x" id="stX" aria-label="Fechar">×</button></div>
-    <div class="st-media"><img id="stImg" src="" alt=""></div>
+    <div class="st-media"><img id="stImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
     <div class="st-card"><em id="stTag"></em><h3 id="stTitle"></h3><p id="stDesc"></p><div class="st-buy"><span>R$ 5,55</span><button class="btn glass tint" id="stAdd">Adicionar à sacola</button></div><a href="#paleta" class="st-link" id="stLink">Ver todas as essências →</a></div>
     <button class="st-nav l" id="stL" aria-label="Anterior"></button><button class="st-nav r" id="stR" aria-label="Próximo"></button>
   </div>
@@ -2326,7 +2331,7 @@ html{overflow-y:auto}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
   <div class="modal-box">
-    <div class="modal-media"><img id="mImg" src="" alt=""><button class="icon-btn glass on-photo" id="closeModal" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-media"><img id="mImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><button class="icon-btn glass on-photo" id="closeModal" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="modal-info">
       <span class="label" id="mCat"></span>
       <h3 id="mTitle"></h3>
@@ -2681,7 +2686,7 @@ const BOX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const count=k=>P.filter(p=>p.cat===k).length;
 $('#chips').innerHTML='<button class="chip active" data-f="all">Todos</button>'+Object.entries(CAT).map(([k,v])=>`<button class="chip" data-f="${k}">${v}</button>`).join('');
 ($('#catGrid')||{}).innerHTML=Object.entries(CAT).map(([k,v],i)=>{const n=count(k),im=CAT_IMG[k]&&IMG[CAT_IMG[k]];return `<a href="#produtos" class="ct reveal" style="--d:${(i%6)*.04}s" data-jump="${k}"><span class="th">${im?`<img loading="lazy" decoding="async" src="${im}" alt="">`:BOX}</span><b>${v}</b><small>${n?n+(n>1?' produtos':' produto'):'Sob consulta'}</small></a>`}).join('');
-$('#footCats').innerHTML=Object.entries(CAT).map(([k,v])=>`<li><a href="#produtos" data-jump="${k}">${v}</a></li>`).join('');
+$('#footCats').innerHTML=['essencias','vidros','tampas','pet','ceras','basesab','extratos','copos'].map(k=>`<li><a href="#produtos" data-jump="${k}">${CAT[k]}</a></li>`).join('')+'<li><a href="#produtos" data-jump="all"><b>Ver todas as categorias →</b></a></li>';
 const pill=$('#segPill');
 function movePill(){const a=$('.chip.active');if(!a)return;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';const s=a.parentElement.closest('.seg');if(s)s.scrollTo({left:a.offsetLeft-s.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
 function setFilter(f){filter=f;pageN=1;$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.f===f));movePill();render(true)}
