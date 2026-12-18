@@ -1943,6 +1943,25 @@ html{overflow-y:auto}
 [data-theme="dark"] .brand-b:not(.on) small{color:rgba(246,242,234,.6)}
 [data-theme="dark"] .xv-box::before{content:"";position:absolute;left:8%;right:8%;top:22%;bottom:2%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,226,190,.16),rgba(246,226,190,.06) 55%,transparent 75%);z-index:0;pointer-events:none}
 [data-theme="dark"] .xv-parts .xvp{filter:drop-shadow(0 0 1px rgba(255,240,215,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+
+/* ================= v36 — abertura modelo 1: gota dourada (escolhida) ================= */
+@property --h8{syntax:'<length>';inherits:false;initial-value:0px}
+.intro{background:transparent!important;animation:inKill 0s linear 3.7s forwards!important}
+.intro>.in7{display:none!important}
+.intro>.in8{display:block!important}
+.in8{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#FBF8F2,#F1EADD);--h8:0px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--h8),#000 calc(var(--h8) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--h8),#000 calc(var(--h8) + 1px))}
+[data-theme="dark"] .in8{background:radial-gradient(circle at 50% 46%,#2A1512,#140B0A)}
+.intro.split .in8{animation:in8Hole 1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes in8Hole{to{--h8:150vmax}}
+.in8-drop{position:absolute;left:50%;top:-6vmin;width:3.6vmin;height:5vmin;min-width:16px;min-height:22px;margin-left:-1.8vmin;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 34% 30%,#FFF8DE 0 10%,transparent 20%),linear-gradient(135deg,#8A6414,#E9C76B 30%,#FFF1C2 46%,#C9952A 62%,#7A560E);box-shadow:0 2px 6px rgba(90,60,10,.35);animation:in8Drop .7s .15s cubic-bezier(.55,0,1,.45) forwards}
+@keyframes in8Drop{0%{transform:translateY(0) scale(.9,1.1)}100%{transform:translateY(calc(50vh + 3vmin)) scale(.55,.8);opacity:0}}
+.in8-rip{position:absolute;left:50%;top:50%;width:2vmin;height:2vmin;border:2px solid #C9952A;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+.in8-rip.r1{animation:in8Rip 1.3s .82s ease-out forwards}.in8-rip.r2{animation:in8Rip 1.3s 1.02s ease-out forwards}.in8-rip.r3{animation:in8Rip 1.3s 1.22s ease-out forwards;border-width:1px}
+@keyframes in8Rip{0%{opacity:1;width:2vmin;height:2vmin}100%{opacity:0;width:70vmin;height:70vmin}}
+.in8-logo{position:absolute;left:50%;top:50%;width:min(62vw,420px);height:auto;transform:translate(-50%,-50%) scale(.92);opacity:0;filter:blur(8px);animation:in8Logo .75s .95s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in8Logo{to{opacity:1;filter:none;transform:translate(-50%,-50%) scale(1)}}
+.intro.split .in8-logo{transition:opacity .3s;opacity:0}
+.intro.open{opacity:0}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
@@ -1955,17 +1974,10 @@ try{history.scrollRestoration='manual'}catch(e){}
 </head>
 <body class="intro-on">
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="in7" style="--bg:url({{IMG:intro_bg}})">
-    <div class="in7-card">
-      <div class="in7-photo"><img src="{{IMG:intro_caneca}}" alt="" decoding="async"></div>
-      <div class="in7-mouth"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><b class="pool"></b></div>
-      <i class="in7-bead b1"></i><i class="in7-bead b2"></i><i class="in7-thread t1"></i><i class="in7-thread t2"></i>
-      <i class="in7-drop d1"></i><i class="in7-drop d2"></i>
-      <i class="in7-crown"></i><i class="in7-jet"></i><i class="in7-jetb"></i>
-      <span class="in7-sp" style="--x:-.07;--y:-.07;--d:1.68s"></span><span class="in7-sp" style="--x:.06;--y:-.09;--d:1.69s"></span><span class="in7-sp" style="--x:.1;--y:-.05;--d:1.7s"></span><span class="in7-sp" style="--x:-.11;--y:-.04;--d:1.69s"></span><span class="in7-sp" style="--x:.02;--y:-.06;--d:2.11s"></span>
-      <img class="in7-bottle" src="{{IMG:b_pour}}" alt="">
-    </div>
-    <img id="in2Logo" class="in7-logo" alt="Grupo DJ Morch">
+  <div class="in8">
+    <i class="in8-rip r1"></i><i class="in8-rip r2"></i><i class="in8-rip r3"></i>
+    <i class="in8-drop"></i>
+    <img id="in2Logo" class="in8-logo" alt="Grupo DJ Morch">
   </div>
 </div>
 
@@ -3171,7 +3183,7 @@ if(!intro||RM){ready();intro&&intro.remove()}
 else{
   let seen=false;try{seen=sessionStorage.getItem('djm-intro')==='1';sessionStorage.setItem('djm-intro','1')}catch(e){}
   const W=innerWidth,H=innerHeight;intro.style.setProperty('--sa',(-Math.atan2(.24*H,W)*180/Math.PI)+'deg');
-  seen=false;const T={split:3000,open:3450,end:4200};
+  seen=false;const T={split:2050,open:3050,end:3350};
   if(seen)intro.classList.add('fast');
   // contador + barra
   const num=$('#inNum'),bar=$('#inBar'),t0=performance.now(),dur=seen?1:2200;
