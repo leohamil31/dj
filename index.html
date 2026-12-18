@@ -2031,6 +2031,25 @@ html[data-theme="dark"] .dp-im{background:linear-gradient(180deg,#2E1C19,#221412
 html[data-theme="dark"] .dp.on,html[data-theme="dark"] .sub.on{border-color:#E9C76B}
 html[data-theme="dark"] .sub.on{background:#E9C76B;color:#2A1512}
 html[data-theme="dark"] .dp.on .dp-tx b{color:#E9C76B}
+
+/* v40 zoom da válvula */
+.card-media img,.modal-media img{transition:transform .65s cubic-bezier(.2,.8,.2,1),object-position .65s cubic-bezier(.2,.8,.2,1)}
+.modal-media{overflow:hidden;border-radius:26px}
+.vz-ins{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,253,248,.94);box-shadow:0 8px 20px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.35s;pointer-events:none}
+.vz-ins.on{opacity:1;transform:none}
+.vz-ins img{width:40px!important;height:40px!important;min-height:0!important;aspect-ratio:1!important;border-radius:50%!important;object-fit:cover;transform:none!important}
+.vz-ins b{font:600 12.5px Inter,sans-serif;color:#2A1512;text-transform:capitalize}
+
+/* v41 seletor de tamanho */
+.szsel{margin-top:8px}
+.szsel>div{display:flex;flex-wrap:wrap;gap:6px}
+.szsel button{min-height:36px;min-width:58px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:600 13.5px Inter,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.szsel button.on{background:linear-gradient(180deg,#6B2A24,#4A1C1A);border-color:#4A1C1A;color:#fff}
+.szsel.big{margin:4px 0 14px}.szsel.big>b{display:block;font:700 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.szsel.big button{min-height:46px;min-width:84px;font-size:15px}
+.szsel button:focus-visible{outline:3px solid #E8B23A;outline-offset:2px}
+html[data-theme="dark"] .szsel button{border-color:rgba(233,199,107,.3);color:#F3E9DC}
+html[data-theme="dark"] .szsel button.on{background:#E9C76B;border-color:#E9C76B;color:#2A1512}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
@@ -2684,8 +2703,20 @@ const MARCAS={djmorch:'DJ Morch',ginger:'Ginger',vollmens:'Vollmens',leaf:'Leaf'
 const VALV={luxo:'Válvula difusora luxo',sab:'Válvula saboneteira',spray:'Válvula spray',lacre:'Tampa lacre',gatilho:'Válvula gatilho',flip:'Tampa flip-top'};
 const VICO={luxo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-1-9H9z"/><path d="M9.5 12V9h5v3"/><path d="M11 9 8 2M12 9V1.5M13 9l3-7"/></svg>',sab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8v-9H8z"/><path d="M10 13v-3h4v3M12 10V6h-2M10 6H5.5v2"/></svg>',spray:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8v-9H8z"/><path d="M10 13V9h4v4M10 9V6h5l1 1.5"/><path d="M18.5 5.5h.01M20 8h.01M18.5 10h.01"/></svg>',lacre:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8v-11H8z"/><path d="M9 11V7h6v4M9 9h6"/></svg>',gatilho:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h7v-9H9z"/><path d="M10 13V9h5v4M10 9V5h7l2 2-2 1h-3M15 9l-2 3"/></svg>',flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8v-11H8z"/><path d="M9 11V8h6v3M9 8l2-4h4"/></svg>'};
 const VSEL={};const hasV=p=>!!(p&&p.vopts);
-const withValve=id=>{const p=P.find(x=>x.id===id);return hasV(p)?id+'|'+(VSEL[id]||p.vopts[0]):id};
-const getP=id=>{const [b,v]=String(id).split('|');const p=P.find(x=>x.id===b);return v&&p?Object.assign({},p,{id,name:p.name+' · '+VALV[v],valve:v}):p};
+const ESZ={},SZSEL={};
+const mlOf=n=>{const m=/(\d+)\s*ml/i.exec(n);if(m)return +m[1];const l=/(\d+)\s*litros?/i.exec(n);return l?+l[1]*1000:0};
+const SZG={};P.forEach(p=>{if(p.cat!=='vidros'&&p.cat!=='pet')return;const k=p.cat+'|'+p.marca+'|'+p.name.replace(/\s*\d+\s*(ml|litros?)\b/i,'').trim().toLowerCase();(SZG[k]=SZG[k]||[]).push(p.id)});
+Object.keys(SZG).forEach(k=>{if(SZG[k].length<2)delete SZG[k];else{SZG[k].sort((a,b)=>mlOf(P.find(x=>x.id===a).name)-mlOf(P.find(x=>x.id===b).name));SZSEL[k]=SZG[k][SZG[k].length-1]}});
+const grpOf=id=>Object.keys(SZG).find(k=>SZG[k].includes(id));
+const vis=p=>{const g=grpOf(p.id);return !g||SZSEL[g]===p.id};
+const isEss=p=>p&&p.cat==='essencias';
+const essName=(n,sz)=>/\d+\s*ml/i.test(n)?n.replace(/\d+\s*ml/i,sz+'ml'):n+' '+sz+'ml';
+const szHTML=(p,big)=>{if(!p)return'';const g=grpOf(p.id);
+ if(g)return `<div class="szsel${big?' big':''}" role="radiogroup" aria-label="Tamanho">${big?'<b>Escolha o tamanho</b>':''}<div>${SZG[g].map(id=>{const on=id===p.id;return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" data-szg="${g}" data-sz="${id}">${(z=>z>=1000?z/1000+' L':z+' ml')(mlOf(P.find(x=>x.id===id).name))}</button>`}).join('')}</div></div>`;
+ if(isEss(p)){const cur=ESZ[p.id]||'100';return `<div class="szsel${big?' big':''}" role="radiogroup" aria-label="Tamanho">${big?'<b>Escolha o tamanho</b>':''}<div>${['10','100'].map(v=>`<button type="button" role="radio" aria-checked="${cur===v}" class="${cur===v?'on':''}" data-esz="${p.id}" data-v2="${v}">${v} ml</button>`).join('')}</div></div>`}
+ return ''};
+const withValve=id=>{const p=P.find(x=>x.id===id);if(isEss(p))return id+'@'+(ESZ[id]||'100');return hasV(p)?id+'|'+(VSEL[id]||p.vopts[0]):id};
+const getP=id=>{if(String(id).includes('@')){const [b,z]=String(id).split('@');const p=P.find(x=>x.id===b);return p?Object.assign({},p,{id,name:essName(p.name,z)}):p}const [b,v]=String(id).split('|');const p=P.find(x=>x.id===b);return v&&p?Object.assign({},p,{id,name:p.name+' · '+VALV[v],valve:v}):p};
 const vselHTML=(id,cls='')=>{const p=P.find(x=>x.id===id),cur=VSEL[id]||p.vopts[0];return `<div class="vsel ${cls}" data-vbox="${id}" role="radiogroup" aria-label="Tipo de válvula ou tampa">${p.vopts.map(k=>`<button type="button" role="radio" class="${cur===k?'on':''}" aria-checked="${cur===k}" data-vid="${id}" data-v="${k}" title="${VALV[k]}">${VICO[k]}<span>${VALV[k].replace(/^(Válvula|Tampa) /,'')}</span></button>`).join('')}</div>`+(cls?'':`<div class="vname" data-vname="${id}">${VALV[cur]}</div>`)};
 
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -2719,12 +2750,12 @@ function cardHTML(p,i){return `
         <button class="icon-btn glass on-photo fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${p.name}">${I.heart}</button>
         ${p.off?'':`<button class="icon-btn glass tint add" data-a="${p.id}" aria-label="Adicionar ${p.name}">${I.plus}</button>`}
       </div>
-      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div><div class="card-brand">${MARCAS[p.marca]}</div>${hasV(p)?vselHTML(p.id):(p.cat==='valvulas'?'<div class="sw" title="Cores de válvulas em estoque"><i class="k"></i><i class="p"></i><i class="o"></i></div>':'')}</div><span class="price">${brl(PRICE)}</span></div>
+      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div><div class="card-brand">${MARCAS[p.marca]}</div>${szHTML(p)}${hasV(p)?vselHTML(p.id):(p.cat==='valvulas'?'<div class="sw" title="Cores de válvulas em estoque"><i class="k"></i><i class="p"></i><i class="o"></i></div>':'')}</div><span class="price">${brl(PRICE)}</span></div>
     </article>`}
 let rt;
 function render(skel){
   const q=norm(query.trim());
-  const list=P.filter(p=>(q||inF(p))&&(brand==='all'||p.marca===brand)&&(!q||norm(p.name).includes(q)||norm(MARCAS[p.marca]).includes(q)));
+  const list=P.filter(p=>vis(p)&&(q||inF(p))&&(brand==='all'||p.marca===brand)&&(!q||norm(p.name).includes(q)||norm(MARCAS[p.marca]).includes(q)));
   const limit=pageN*PER;
   const draw=()=>{
     grid.innerHTML=list.length?list.slice(0,limit).map(cardHTML).join(''):(!q&&filter!=='all')?`<div class="ask"><div class="ico">${I.bag}</div><b>${fName(filter)}</b>Os itens desta linha são vendidos sob consulta. Fale com a gente para ver modelos e disponibilidade.<a class="btn glass tint sm" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Quero ver os produtos da linha '+CAT[filter]+'.')}">Consultar no WhatsApp</a></div>`:`<div class="no-res"><div class="ico">${I.bag}</div>Nenhum produto encontrado para “${query.replace(/[<>&"]/g,'')}”.<button class="btn glass sm" id="clearQ">Limpar busca</button></div>`;
@@ -2750,17 +2781,18 @@ const bx=$('#brands');if(bx){bx.innerHTML='<button class="brand-b on" data-b="al
 document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(!v)return;e.stopPropagation();const id=v.dataset.vid;VSEL[id]=v.dataset.v;$$(`[data-vid="${id}"]`).forEach(x=>{const on=x.dataset.v===VSEL[id];x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});$$(`[data-vname="${id}"]`).forEach(n=>n.textContent=VALV[VSEL[id]])},true);
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)setFilter(j.dataset.jump)});
 addEventListener('resize',movePill);
+
 /* v39 departamentos simples */
 (()=>{const dp=$('#dept'),sb=$('#subs'),sw=$('#dpSub');if(!dp)return;
- const cnt=d=>P.filter(p=>d.c.includes(p.cat)).length;
- dp.innerHTML=DEPT.map(d=>`<button type="button" class="dp" data-d="${d.k}" aria-pressed="false"><span class="dp-im"><img src="${IMG[d.im]||''}" alt="" loading="lazy" decoding="async"></span><span class="dp-tx"><b>${d.n}</b><small>${d.d}</small><em>${cnt(d)} produtos</em></span></button>`).join('')+`<button type="button" class="dp dp-all" data-d="all" aria-pressed="true"><span class="dp-im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="dp-tx"><b>Ver tudo</b><small>Todos os produtos</small><em>${P.length} produtos</em></span></button>`;
+ const cnt=d=>P.filter(p=>vis(p)&&d.c.includes(p.cat)).length;
+ dp.innerHTML=DEPT.map(d=>`<button type="button" class="dp" data-d="${d.k}" aria-pressed="false"><span class="dp-im"><img src="${IMG[d.im]||''}" alt="" loading="lazy" decoding="async"></span><span class="dp-tx"><b>${d.n}</b><small>${d.d}</small><em>${cnt(d)} produtos</em></span></button>`).join('')+`<button type="button" class="dp dp-all" data-d="all" aria-pressed="true"><span class="dp-im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="dp-tx"><b>Ver tudo</b><small>Todos os produtos</small><em>${P.filter(vis).length} produtos</em></span></button>`;
  const bs=$('#brandSel');bs.innerHTML='<option value="all">Todas as marcas</option>'+Object.entries(MARCAS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  bs.onchange=()=>{brand=bs.value;pageN=1;render(true)};
  const deptOf=f=>f.startsWith('d:')?f.slice(2):(DEPT.find(d=>d.c.includes(f))||{}).k;
  window.__syncDept=()=>{const dk=filter==='all'?'all':deptOf(filter);
   $$('.dp').forEach(b=>{const on=b.dataset.d===dk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const d=DEPT.find(x=>x.k===dk);
-  if(d&&d.c.length>1){sw.hidden=false;sb.innerHTML=`<button type="button" class="sub" data-s="d:${d.k}">Ver tudo <i>${cnt(d)}</i></button>`+d.c.map(c=>`<button type="button" class="sub" data-s="${c}">${CAT[c]} <i>${P.filter(p=>p.cat===c).length}</i></button>`).join('');
+  if(d&&d.c.length>1){sw.hidden=false;sb.innerHTML=`<button type="button" class="sub" data-s="d:${d.k}">Ver tudo <i>${cnt(d)}</i></button>`+d.c.map(c=>`<button type="button" class="sub" data-s="${c}">${CAT[c]} <i>${P.filter(p=>vis(p)&&p.cat===c).length}</i></button>`).join('');
    $$('.sub').forEach(b=>{const on=b.dataset.s===filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}else{sw.hidden=true;sb.innerHTML=''}};
  const go=f=>{qi.value='';query='';setFilter(f)};
  dp.addEventListener('click',e=>{const b=e.target.closest('.dp');if(!b)return;go(b.dataset.d==='all'?'all':'d:'+b.dataset.d);
@@ -2926,6 +2958,39 @@ const mc=$('#mCount');new MutationObserver(()=>{const q=qi.value.trim();const n=
 /* modal que nasce de onde foi clicado */
 let lastPt=null;document.addEventListener('click',e=>{if(e.target.closest('[data-q]'))lastPt={x:e.clientX,y:e.clientY}},true);
 const _open=openModal;openModal=function(id){const box=$('.modal-box');if(lastPt&&box){const r=box.getBoundingClientRect();box.style.transformOrigin=`${lastPt.x-r.left}px ${lastPt.y-r.top}px`}_open(id)};
+
+/* v41 tamanhos */
+(()=>{
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-szg],[data-esz]');if(!b)return;e.stopPropagation();e.preventDefault();
+  const inModal=!!b.closest('#modal');
+  if(b.dataset.szg){const g=b.dataset.szg,id=b.dataset.sz;if(SZSEL[g]===id)return;SZSEL[g]=id;render(false);if(inModal)openModal(id);return}
+  const id=b.dataset.esz;ESZ[id]=b.dataset.v2;$$(`[data-esz="${id}"]`).forEach(x=>{const on=x.dataset.v2===ESZ[id];x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  if(inModal&&current===id){$('#mTitle').textContent=essName(P.find(x=>x.id===id).name,ESZ[id])}},true);
+ const _o=openModal;openModal=function(id){_o(id);const p=P.find(x=>x.id===id);const box=$('#mValv');if(!box)return;const h=szHTML(p,true);
+  let z=$('#mSize');if(!z){z=document.createElement('div');z.id='mSize';box.parentNode.insertBefore(z,box)}z.innerHTML=h;
+  if(isEss(p))$('#mTitle').textContent=essName(p.name,ESZ[id]||'100')};
+})();
+/* v40 foto acompanha a válvula escolhida */
+(()=>{const FOC={"frasco_square_preto_brilhoso_250ml":[0.5,0.74,0.26],"frasco_retangular_30ml":[0.3,null,0.68],"frasco_cubo_transparente_100ml":[0.5,0.22,0.8],"frasco_cubo_50ml":[0.5,null,0.27],"frasco_cubo_fosco_100ml":[0.55,0.3,0.79],"frasco_cubo_ambar_100ml":[0.48,0.17,0.83],"frasco_cubo_azul_100ml":[0.5,0.2,0.78],"frasco_cilindro_120ml":[0.62,0.38,null],"frasco_redondo_200ml":[0.23,0.8,0.53],"frasco_cubo_preto_fosco_100ml":[0.37,0.58,null],"frasco_abaulado_alto_220ml":[0.52,0.3,0.7],"frasco_redondo_preto_fosco_200ml":[0.75,0.25,0.5],"frasco_square_250ml":[0.5,0.16,0.78],"frasco_square_fosco_250ml":[0.5,0.26,0.76],"frasco_square_dourado_250ml":[0.74,0.5,0.25],"frasco_cubo_preto_fosco_250ml":[0.5,0.79,0.2],"frasco_cubo_preto_brilhoso_250ml":[0.76,0.24,0.5],"frasco_cubo_transparente_250ml":[0.74,0.26,null],"frasco_cubo_fosco_250ml":[0.5,0.22,0.8],"frasco_cinturinha_transparente_250ml":[0.7,0.4,null],"frasco_cubo_degrade_branco_250ml":[0.5,0.24,0.77],"frasco_estrela_fosco_250ml":[0.36,0.65,null],"frasco_texas_transparente_250ml":[0.78,0.5,0.24],"frasco_estrela_preto_fosco_250ml":[0.38,0.65,null],"frasco_texas_fosco_250ml":[0.5,0.7,0.3],"frasco_texas_degrade_branco_250ml":[0.5,0.77,0.24],"frasco_texas_preto_fosco_250ml":[0.5,0.76,0.23],"frasco_texas_dourado_250ml":[0.52,0.72,0.3],"frasco_abaulado_transparente_250ml":[0.5,0.74,0.3],"frasco_rubi_250ml":[0.5,0.76,0.24],"frasco_abaulado_preto_fosco_300ml":[0.38,0.65,null],"frasco_gota_500ml":[0.65,0.4,null],"frasco_jolie_300ml":[0.5,0.76,0.24]};const KI={luxo:0,sab:1,spray:2},INS={luxo:'t_luxo',sab:'t_sabvidro',spray:'t_spray'},PICK=new Set();
+ const fit=(img,id,s)=>{const f=FOC[id],v=VSEL[id],box=img.parentElement;let ins=box.querySelector('.vz-ins');
+  if(!f||!PICK.has(id)||!v){img.style.transform='';img.style.objectPosition='';if(ins)ins.classList.remove('on');return}
+  const x=f[KI[v]];
+  if(x==null){img.style.transform='';img.style.objectPosition='';if(!ins){ins=document.createElement('span');ins.className='vz-ins';ins.innerHTML='<img alt=""><b></b>';box.append(ins)}ins.querySelector('img').src=IMG[INS[v]]||'';ins.querySelector('b').textContent=VALV[v];ins.classList.add('on');return}
+  if(ins)ins.classList.remove('on');
+  const go=()=>{const bw=img.clientWidth,bh=img.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;if(!bw||!nw)return;
+   const r=Math.max(bw/nw,bh/nh),RW=nw*r,RH=nh*r;
+   const pos=(c,B,R)=>R-B<1?.5:Math.max(0,Math.min(1,(B/2-c*R)/(B-R)));
+   const px=pos(x,bw,RW),py=pos(.6,bh,RH);
+   img.style.objectPosition=`${(px*100).toFixed(1)}% ${(py*100).toFixed(1)}%`;
+   const fx=((bw-RW)*px+x*RW)/bw,fy=((bh-RH)*py+.6*RH)/bh;
+   const z=Math.max(1,Math.min(s,.72*bw/(RW*.34)));
+   img.style.transformOrigin=`${(fx*100).toFixed(1)}% ${(fy*100).toFixed(1)}%`;img.style.transform=`scale(${z.toFixed(3)})`};
+  img.complete?go():img.addEventListener('load',go,{once:true})};
+ const apply=id=>{$$(`.card-media img[data-q="${id}"]`).forEach(i=>fit(i,id,1.75));if(current===id)fit($('#mImg'),id,1.85)};
+ document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(!v||!FOC[v.dataset.vid])return;PICK.add(v.dataset.vid);requestAnimationFrame(()=>apply(v.dataset.vid))},true);
+ const _om=openModal;openModal=function(id){_om(id);fit($('#mImg'),id,1.85)};
+ new MutationObserver(()=>PICK.forEach(apply)).observe($('#grid'),{childList:true});
+})();
 /* switch de tema acessível */
 const tsw=$('#themeBtn');const syncSw=()=>tsw.setAttribute('aria-checked',root.dataset.theme==='dark');tsw.addEventListener('click',()=>setTimeout(syncSw));syncSw();
 /* deslize para pagar */
