@@ -48,7 +48,9 @@ static float outer(v3 p){
   v3 q=sub(p,V(0,8.95f,0));float tr=sqrtf(q.x*q.x+q.z*q.z)-1.02f;float tor=sqrtf(tr*tr+q.y*q.y)-.13f;
   return fminf(d,tor);
 }
+static int NOCAP=0;
 static float cap(v3 p){
+  if(NOCAP)return 1e3f;
   if(PROF){float d=lathe(p,PRC,PYCAP-.02f,PYTOP);float a=atan2f(p.z,p.x);
     float rib=.02f*(.5f+.5f*cosf(64*a))*smoothstep(PYTOP-.15f,PYTOP-.35f,p.y)*smoothstep(PYCAP+.55f,PYCAP+.75f,p.y);return d+rib;}
   if(CYL){ v3 q=sub(p,V(0,9.18f,0));float d=sdRoundCyl(q,1.28f,.78f,.12f);
@@ -86,8 +88,9 @@ static float LAB_Y0=1.25f,LAB_Y1=5.45f,LAB_A=1.22f;
 static int labelUV(v3 p,float*u,float*v){
   if(p.y<LAB_Y0||p.y>LAB_Y1)return 0;float a=atan2f(p.x,p.z);if(fabsf(a)>LAB_A)return 0;
   float r=sqrtf(p.x*p.x+p.z*p.z);if(r<(PROF?2.2f:(CYL?1.85f:2.4f)))return 0;*u=(a+LAB_A)/(2*LAB_A);*v=1-(p.y-LAB_Y0)/(LAB_Y1-LAB_Y0);return 1;}
-static v3 tex(float u,float v){int x=clampf(u*(LW-1),0,LW-1),y=clampf(v*(LH-1),0,LH-1);unsigned char*c=LAB+3*(y*LW+x);
-  return V(powf(c[0]/255.f,2.2f),powf(c[1]/255.f,2.2f),powf(c[2]/255.f,2.2f));}
+static v3 texel(int x,int y){x=x<0?0:(x>=LW?LW-1:x);y=y<0?0:(y>=LH?LH-1:y);unsigned char*c=LAB+3*(y*LW+x);return V(powf(c[0]/255.f,2.2f),powf(c[1]/255.f,2.2f),powf(c[2]/255.f,2.2f));}
+static v3 tex(float u,float v){float fx=u*(LW-1),fy=v*(LH-1);int x=(int)floorf(fx),y=(int)floorf(fy);float ax=fx-x,ay=fy-y;
+  return add(mul(add(mul(texel(x,y),1-ax),mul(texel(x+1,y),ax)),1-ay),mul(add(mul(texel(x,y+1),1-ax),mul(texel(x+1,y+1),ax)),ay));}
 
 static v3 KEY;
 static v3 SIG; static v3 THIN={1.6f,4.2f,8.5f}; // absorção (cm^-1)
@@ -183,6 +186,7 @@ int main(int argc,char**argv){
   int W=argc>5?atoi(argv[5]):660,H=argc>6?atoi(argv[6]):1020;
   if(argc>7)LEVEL=atof(argv[7]);
   SIG=V(.34f,1.05f,2.3f);if(argc>13){SIG=V(atof(argv[8]),atof(argv[9]),atof(argv[10]));THIN=V(atof(argv[11]),atof(argv[12]),atof(argv[13]));}
+  NOCAP=getenv("NOCAP")!=0;
   if(getenv("PROFILE")){FILE*pf=fopen(getenv("PROFILE"),"r");fscanf(pf,"%d %f %f %f",&PN,&PYMAX,&PYCAP,&PYTOP);PRG=malloc(PN*4);PRC=malloc(PN*4);for(int i=0;i<PN;i++)fscanf(pf,"%f %f",PRG+i,PRC+i);fclose(pf);PROF=1;
     LAB_Y0=getenv("LY0")?atof(getenv("LY0")):1.02f;LAB_Y1=getenv("LY1")?atof(getenv("LY1")):6.56f;LAB_A=getenv("LA")?atof(getenv("LA")):1.5f;}
   if(getenv("CYL")){CYL=1;LAB_Y0=2.55f;LAB_Y1=5.6f;LAB_A=1.2f;}

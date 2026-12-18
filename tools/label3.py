@@ -27,9 +27,9 @@ def premium(name,c1,c2,acc,out):
     od.polygon(pts,fill=60);ov=ov.filter(ImageFilter.GaussianBlur(6))
     im.paste((255,255,255,255),(0,0),ov)
     cx=W//2;cw=720
-    L=LOGO.resize((int(LOGO.width*104/LOGO.height),104),Image.LANCZOS);im.alpha_composite(L,(int(cx-L.width/2),96))
+    L=LOGO.resize((int(LOGO.width*150/LOGO.height),150),Image.LANCZOS);im.alpha_composite(L,(int(cx-L.width/2),62))
     f,s=fitfont(d,name.upper(),'Poppins-Bold.ttf',cw,172,4)
-    ctext(d,cx,222+(172-s)//2,name.upper(),f,(30,26,30),sp=4)
+    ctext(d,cx,236+(172-s)//2,name.upper(),f,(30,26,30),sp=4)
     ctext(d,cx,428,'ESSÊNCIA AROMÁTICA',F('Poppins-Medium.ttf',54),(48,42,46),sp=2)
     pf=F('Poppins-Bold.ttf',44);pw=d.textlength('PREMIUM',font=pf)+130
     d.rounded_rectangle([cx-pw/2,512,cx+pw/2,588],radius=38,fill=tuple(max(0,v-28) for v in acc));ctext(d,cx,523,'PREMIUM',pf,(48,38,30),sp=3)
@@ -47,7 +47,7 @@ def classic(name,out):
         d.arc([cx-rr,my-rr,cx+rr,my+rr],180,360,fill=(28,24,22),width=5)
         for i in range(n+1):
             t=math.pi*i/n;d.line([cx+math.cos(t)*(rr-24),my-math.sin(t)*(rr-24),cx+math.cos(t)*rr,my-math.sin(t)*rr],fill=(28,24,22),width=4)
-    L=LOGO.resize((int(LOGO.width*84/LOGO.height),84),Image.LANCZOS);im.alpha_composite(L,(int(cx-L.width/2),my+8))
+    L=LOGO.resize((int(LOGO.width*100/LOGO.height),100),Image.LANCZOS);im.alpha_composite(L,(int(cx-L.width/2),my+4))
     d.rectangle([cx-300,346,cx+300,354],fill=gold)
     f,s=fitfont(d,name.upper(),'Lora-Variable.ttf',cw,140,5)
     try:f.set_variation_by_axes([700])
