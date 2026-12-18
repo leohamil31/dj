@@ -2050,6 +2050,33 @@ html[data-theme="dark"] .dp.on .dp-tx b{color:#E9C76B}
 .szsel button:focus-visible{outline:3px solid #E8B23A;outline-offset:2px}
 html[data-theme="dark"] .szsel button{border-color:rgba(233,199,107,.3);color:#F3E9DC}
 html[data-theme="dark"] .szsel button.on{background:#E9C76B;border-color:#E9C76B;color:#2A1512}
+
+/* v42 institucional */
+.about-story{color:var(--ink);font-size:17.5px;line-height:1.65;margin:4px 0 14px;max-width:58ch}
+.about-lead b,.about-story b{color:var(--ink)}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;padding:0}
+.stats li{display:grid;gap:4px;padding:20px 18px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--line)}
+.stats b{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1;color:var(--brand-ink);letter-spacing:-.02em}
+.stats span{font-size:14.5px;color:var(--ink-soft)}
+.b2b{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:clamp(26px,4vw,48px);border-radius:28px;background:linear-gradient(135deg,#4A1C1A,#2A1210);color:#F6EEE4}
+.b2b .label{color:#E9C76B}.b2b h2{color:#fff;margin:10px 0 12px}.b2b h2 .mk{color:#fff}
+.b2b p{color:rgba(246,238,228,.82);font-size:16.5px;max-width:52ch}
+.b2b-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.b2b-tags li{padding:8px 14px;border-radius:999px;border:1px solid rgba(233,199,107,.4);font-size:14px;color:#F3E2B8}
+.b2b-cta{display:grid;gap:14px;justify-items:start}
+.b2b-cta .btn{min-height:52px}
+.b2b-mail{color:rgba(246,238,228,.8);font-size:15px;text-decoration:none}.b2b-mail b{color:#E9C76B}
+.ft-note{display:block;font-size:12px;opacity:.7}
+html[data-theme="dark"] .stats li{background:#241614;border-color:rgba(233,199,107,.2)}
+html[data-theme="dark"] .stats b{color:#E9C76B}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr;margin-top:28px}.b2b{grid-template-columns:1fr;gap:20px}.b2b-cta .btn{width:100%;justify-content:center}}
+
+/* v43 selo de tamanho na foto */
+.mlb{position:absolute;left:10px;bottom:10px;z-index:3;padding:6px 12px;border-radius:12px;background:#4A1C1A;color:#fff;font:800 15px/1 Inter,sans-serif;letter-spacing:.01em;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);border:1.5px solid rgba(233,199,107,.7);pointer-events:none}
+.modal-media .mlb{left:16px;bottom:16px;font-size:20px;padding:9px 16px;border-radius:14px}
+.mlb.pop{animation:mlbPop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes mlbPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@media (max-width:600px){.mlb{font-size:13.5px;padding:5px 10px;left:8px;bottom:8px}}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
@@ -2288,8 +2315,9 @@ try{history.scrollRestoration='manual'}catch(e){}
     </div>
     <div>
       <span class="label reveal">Quem somos</span>
-      <h2 class="reveal">Insumos de qualidade para quem cria.</h2>
-      <p class="about-lead reveal">O Grupo DJ Morch é especializado em insumos para fragrâncias e cosméticos artesanais, com destaque para frascos elegantes em vidro e PET — modelos modernos para difusores, sprays e kits lavabo que elevam o valor de cada criação.</p>
+      <h2 class="reveal">Tudo começou com parafina.</h2>
+      <p class="about-story reveal">O Deonísio, nosso fundador, era representante comercial de produtos químicos quando percebeu que seus clientes não encontravam com facilidade outros insumos de qualidade. Passou a comprar e revender por conta própria e, em <b>março de 2013</b>, começou a vender as sobras de estoque pela internet. O que era uma solução pontual virou negócio.</p>
+      <p class="about-lead reveal">Hoje, o Grupo DJ Morch é especializado em insumos para fragrâncias e cosméticos artesanais, com destaque para frascos elegantes em vidro e PET — modelos modernos para difusores, sprays e kits lavabo que elevam o valor de cada criação. Nossa missão: <b>entregar o que o cliente espera, com qualidade, agilidade e variedade.</b></p>
       <div class="values">
         <div class="value reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>Curadoria premium</b><p>Selecionados pelo acabamento e desempenho.</p></div></div>
         <div class="value reveal" style="--d:.06s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></div><div><b>Matérias-primas vegetais</b><p>Ceras de coco e palma, bases e manteigas.</p></div></div>
@@ -2298,6 +2326,27 @@ try{history.scrollRestoration='manual'}catch(e){}
       </div>
     </div>
   </div>
+  <div class="wrap"><ul class="stats reveal" aria-label="Grupo DJ Morch em números">
+    <li><b>2013</b><span>no mercado desde</span></li>
+    <li><b>60 mil</b><span>pacotes enviados por mês</span></li>
+    <li><b>+150 mil</b><span>visitas por mês</span></li>
+    <li><b>Todo o Brasil</b><span>envios saindo de Curitiba</span></li>
+  </ul></div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="sec" id="empresas" style="padding-top:20px">
+  <div class="wrap"><div class="b2b reveal">
+    <div><span class="label">Para empresas e revenda</span>
+      <h2>Compra em quantidade? <mark class="mk">Fale direto com a gente.</mark></h2>
+      <p>Atendemos lojistas, revendedores e empresas que usam aroma e cuidado no dia a dia, com preço para volume e ajuda para montar o pedido.</p>
+      <ul class="b2b-tags"><li>Lojas e revendedores</li><li>Marcas próprias</li><li>Clínicas e spas</li><li>Escritórios</li><li>Eventos e lembrancinhas</li></ul>
+    </div>
+    <div class="b2b-cta">
+      <a class="btn glass tint" href="https://wa.me/554191197378?text=Ol%C3%A1!%20Sou%20empresa%2Frevendedor%20e%20quero%20um%20or%C3%A7amento%20para%20compra%20em%20quantidade." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="b2b-mail" href="mailto:oficial@djmorch.com?subject=Or%C3%A7amento%20para%20empresa">ou escreva para <b>oficial@djmorch.com</b></a>
+    </div>
+  </div></div>
 </section>
 
 <!-- CHANNELS -->
@@ -2308,6 +2357,7 @@ try{history.scrollRestoration='manual'}catch(e){}
       <a class="ch reveal" href="https://grupodjmorchoficial.com.br/" target="_blank" rel="noopener"><span class="brand" style="background:#fff;color:#141414;border:1px solid var(--line)"><img class="djm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiB2aWV3Qm94PSItNiAxMi41IDUwIDUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdydXBvIERKIE1vcmNoIj48Y2lyY2xlIGN4PSIyMiIgY3k9IjQwIiByPSIxMS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMwRTBGMTIiIHN0cm9rZS13aWR0aD0iMy42Ii8+PHJlY3QgeD0iMzEuNDAwMDAwMDAwMDAwMDAyIiB5PSIxOCIgd2lkdGg9IjQuMCIgaGVpZ2h0PSIzNS4wIiByeD0iMSIgZmlsbD0iIzBFMEYxMiIvPjxyZWN0IHg9IjE0LjA1IiB5PSIxNy42IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjQuNiIgcng9IjEuNzUiIGZpbGw9IiNFOEIyM0EiLz48cGF0aCBkPSJNMTUuOCAyNS41VjUyLjVjMCA0LjMtMy4yIDYuOC03LjIgNi44SDMuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRThCMjNBIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" alt="" style="object-fit:contain;padding:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 5 4h14l1.5 5"/><path d="M3.5 9a2.8 2.8 0 0 0 5.7 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.7 0"/><path d="M5 12v8h14v-8M10 20v-4h4v4"/></svg></span><div><b>Loja Oficial</b><p>Catálogo completo, kits e lançamentos</p></div><span class="icon-btn glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="ch reveal" href="https://wa.me/554191197378" target="_blank" rel="noopener"><span class="brand" style="background:#25D366"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.7-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></span><div><b>WhatsApp</b><p>(41) 99119-7378 · pedidos e dúvidas</p></div><span class="icon-btn glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="ch reveal" href="https://www.instagram.com/grupodjmorch" target="_blank" rel="noopener"><span class="brand" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span><div><b>Instagram</b><p>@grupodjmorch · inspirações e novidades</p></div><span class="icon-btn glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="ch reveal" href="mailto:oficial@djmorch.com"><span class="brand" style="background:#4A1C1A"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>E-mail</b><p>oficial@djmorch.com · orçamentos e dúvidas</p></div><span class="icon-btn glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -2351,8 +2401,8 @@ try{history.scrollRestoration='manual'}catch(e){}
         </div>
       </div>
       <div><h4>Catálogo</h4><ul id="footCats"></ul></div>
-      <div><h4>Institucional</h4><ul><li><a href="#quem-somos">Quem Somos</a></li><li><a href="#canais">Onde Comprar</a></li><li><a href="#frete">Transportadoras</a></li><li><a href="https://grupodjmorchoficial.com.br/" target="_blank" rel="noopener">Loja Oficial</a></li><li><a href="https://www.djmorch.com.br/" target="_blank" rel="noopener">djmorch.com.br</a></li></ul></div>
-      <div><h4>Atendimento</h4><ul><li>R. São Bento, nº 2275 — Hauer<br>Curitiba - PR</li><li><a href="https://wa.me/554191197378" target="_blank" rel="noopener">(41) 99119-7378</a><button class="copy glass" data-copy="(41) 99119-7378" aria-label="Copiar número"><svg class="c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg><span>Copiar</span></button></li><li>Pix · Cartão · Boleto</li></ul></div>
+      <div><h4>Institucional</h4><ul><li><a href="#quem-somos">Quem Somos</a></li><li><a href="#canais">Onde Comprar</a></li><li><a href="#empresas">Para empresas</a></li><li><a href="#frete">Transportadoras</a></li><li><a href="https://grupodjmorchoficial.com.br/" target="_blank" rel="noopener">Loja Oficial</a></li><li><a href="https://www.djmorch.com.br/" target="_blank" rel="noopener">djmorch.com.br</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li>R. São Bento, nº 2275 — Hauer<br>Curitiba - PR</li><li><a href="https://wa.me/554191197378" target="_blank" rel="noopener">(41) 99119-7378</a><button class="copy glass" data-copy="(41) 99119-7378" aria-label="Copiar número"><svg class="c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg><span>Copiar</span></button> <small class="ft-note">Vendas</small></li><li><a href="https://wa.me/554191197408" target="_blank" rel="noopener">(41) 99119-7408</a> <small class="ft-note">Logística e entregas</small></li><li><a href="mailto:oficial@djmorch.com">oficial@djmorch.com</a></li><li>Pix · Cartão · Boleto</li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr"></span> Grupo DJ Morch</span><span>Curitiba · Brasil</span></div>
   </div>
@@ -2603,8 +2653,8 @@ const P=[
 ["frasco_para_velas_dourado_150_ml", "Frasco para Velas Dourado 150 ml", "fvelas", "Trazendo um visual rico e intenso, perfeito para velas premium. Seu acabamento brilhante e a tampa de madeira criam um contraste elegante, ideal para linhas nobres, decorativas e cheias de personalidade. Uma opção marcante para quem busca presença e estilo.", "", "djmorch", 0, 0],
 ["latinha_aluminio_150ml", "Latinha Alumínio 150ml", "fvelas", "Com sua tampa rosca prata é prático, versátil e elegante. Ideal para velas, cremes, esfoliantes e produtos artesanais, ele oferece excelente vedação e apresentação clean. Uma opção moderna para quem busca funcionalidade com toque sofisticado.", "", "djmorch", 0, 0],
 ["pote_rosca_prata_200ml", "Pote Rosca Prata 200ml", "fvelas", "Com sua tampa rosca prata é prático, versátil e elegante. Ideal para velas, cremes, esfoliantes e produtos artesanais, ele oferece excelente vedação e apresentação clean. Uma opção moderna para quem busca funcionalidade com toque sofisticado.", "", "djmorch", 0, 0],
-["cera_de_palma_ecomix", "Cera de Palma-Ecomix", "ceras", "A cera de palma oferece excelente dureza e acabamento liso, garantindo velas firmes e com ótima aparência. Ideal para velas decorativas e em recipientes, entrega boa estabilidade, queima uniforme e alta performance em blends artesanais. Uma opção versátil e muito valorizada por artesãos que buscam qualidade.", "", "djmorch", 0, 0],
-["cera_de_coco", "Cera de Coco", "ceras", "A cera de coco é uma cera vegetal premium, muito utilizada para velas em potes devido à sua queima limpa, lenta e estável. Possui excelente aderência ao vidro, alta capacidade de carga de fragrância e acabamento cremoso, garantindo velas suaves, perfumadas e de aspecto profissional. Ideal para velas aromáticas e linhas premium.", "", "djmorch", 0, 0],
+["cera_de_palma_ecomix", "Cera de Palma-Ecomix", "ceras", "A cera de palma oferece excelente dureza e acabamento liso, garantindo velas firmes e com ótima aparência. Ideal para velas decorativas e em recipientes, entrega boa estabilidade, queima uniforme e alta performance em blends artesanais. Uma opção versátil e muito valorizada por artesãos que buscam qualidade.", "Opção vegana", "djmorch", 0, 0],
+["cera_de_coco", "Cera de Coco", "ceras", "A cera de coco é uma cera vegetal premium, muito utilizada para velas em potes devido à sua queima limpa, lenta e estável. Possui excelente aderência ao vidro, alta capacidade de carga de fragrância e acabamento cremoso, garantindo velas suaves, perfumadas e de aspecto profissional. Ideal para velas aromáticas e linhas premium.", "Opção vegana", "djmorch", 0, 0],
 ["parafina_em_barra", "Parafina em Barra", "ceras", "A parafina em barra de 5 kg é ideal para a produção de velas artesanais e decorativas. Possui queima eficiente, boa estabilidade e excelente rendimento, garantindo velas firmes, uniformes e de alta qualidade. Uma opção prática para quem busca volume e ótimo desempenho na fabricação.", "", "djmorch", 0, 0],
 ["parafina_macro_lentilhada", "Parafina Macro Lentilhada", "ceras", "140/145 A parafina macro lentilhada possui grãos maiores, fácil fusão e excelente rendimento. Indicada para velas decorativas e aromáticas, oferece queima uniforme, boa estabilidade e ótima performance na liberação de fragrâncias. Uma opção prática e eficiente para produções artesanais e em maior escala.", "", "djmorch", 0, 0],
 ["pavio_branco", "Pavio Branco", "pavios", "Ideal para velas em potes, oferecendo queima estável, acendimento fácil e excelente desempenho com diferentes tipos de cera. Proporciona chama uniforme e segura, garantindo velas bem acabadas e de alta qualidade. Uma opção prática e versátil para produções artesanais e profissionais. Disponível em 10, 15 e 22cm - 5mm.", "", "djmorch", 0, 0],
@@ -2625,10 +2675,10 @@ const P=[
 ["corante_vela_azul_marinho", "Corante para Vela Azul marinho", "corvela", "Cores vivas e uniformes para velas personalizadas, decorativas e aromáticas, com acabamento profissional.", "", "djmorch", 0, 0],
 ["corante_vela_magenta", "Corante para Vela Magenta", "corvela", "Cores vivas e uniformes para velas personalizadas, decorativas e aromáticas, com acabamento profissional.", "", "djmorch", 0, 0],
 ["corante_vela_lilas", "Corante para Vela Lilás", "corvela", "Cores vivas e uniformes para velas personalizadas, decorativas e aromáticas, com acabamento profissional.", "", "djmorch", 0, 0],
-["base_glicerinada_branca", "Base Glicerinada Branca", "basesab", "A base glicerinada branca é perfeita para a produção de sabonetes artesanais. De derretimento fácil e textura cremosa, oferece excelente rendimento, espuma suave e ótima hidratação. Garantindo sabonetes de alta qualidade e acabamento profissional.", "", "djmorch", 0, 0],
-["base_glicerinada_perolada", "Base Glicerinada Perolada", "basesab", "A base glicerinada perolada entrega brilho elegante e acabamento sofisticado aos sabonetes artesanais. Fácil de derreter e moldar, aceita corantes, fragrâncias e ativos, resultando em sabonetes cremosos, firmes e com aspecto luxuoso. Ideal para linhas premium e produtos diferenciados.", "", "djmorch", 0, 0],
-["base_glicerinada_cactus_branca", "Base Glicerinada Cactus branca", "basesab", "A base glicerinada Cactus branca é ideal para sabonetes artesanais cremosos e de alto rendimento. Fácil de derreter e moldar, oferece espuma suave, ótima hidratação e excelente aceitação de fragrâncias e aditivos. Perfeita para produções personalizadas com acabamento profissional.", "", "djmorch", 0, 0],
-["base_glicerinada_cactus_transparente", "Base Glicerinada Cactus Transparente", "basesab", "A base glicerinada Cactus transparente oferece brilho cristalino e excelente transparência, ideal para sabonetes artesanais refinados. Derrete com facilidade, aceita corantes, fragrâncias e aditivos, garantindo sabonetes firmes, personalizados e com acabamento profissional.", "", "djmorch", 0, 0],
+["base_glicerinada_branca", "Base Glicerinada Branca", "basesab", "A base glicerinada branca é perfeita para a produção de sabonetes artesanais. De derretimento fácil e textura cremosa, oferece excelente rendimento, espuma suave e ótima hidratação. Garantindo sabonetes de alta qualidade e acabamento profissional.", "Opção vegana", "djmorch", 0, 0],
+["base_glicerinada_perolada", "Base Glicerinada Perolada", "basesab", "A base glicerinada perolada entrega brilho elegante e acabamento sofisticado aos sabonetes artesanais. Fácil de derreter e moldar, aceita corantes, fragrâncias e ativos, resultando em sabonetes cremosos, firmes e com aspecto luxuoso. Ideal para linhas premium e produtos diferenciados.", "Opção vegana", "djmorch", 0, 0],
+["base_glicerinada_cactus_branca", "Base Glicerinada Cactus branca", "basesab", "A base glicerinada Cactus branca é ideal para sabonetes artesanais cremosos e de alto rendimento. Fácil de derreter e moldar, oferece espuma suave, ótima hidratação e excelente aceitação de fragrâncias e aditivos. Perfeita para produções personalizadas com acabamento profissional.", "Opção vegana", "djmorch", 0, 0],
+["base_glicerinada_cactus_transparente", "Base Glicerinada Cactus Transparente", "basesab", "A base glicerinada Cactus transparente oferece brilho cristalino e excelente transparência, ideal para sabonetes artesanais refinados. Derrete com facilidade, aceita corantes, fragrâncias e aditivos, garantindo sabonetes firmes, personalizados e com acabamento profissional.", "Opção vegana", "djmorch", 0, 0],
 ["forma_cupcake", "Forma Cupcake", "formas", "Prática e versátil, ideal para produzir sabonetes artesanais com acabamento delicado e formato canelado. Com cavidades flexíveis e fáceis de desenformar, ajuda a manter os detalhes da peça, facilita o uso no dia a dia e deixa a produção mais bonita e profissional. Um item essencial para quem busca criar sabonetes personalizados, lembrancinhas e peças artesanais com mais charme e qualidade.", "", "djmorch", 0, 0],
 ["forma_de_beijo", "Forma de Beijo", "formas", "Prática e estilosa, ideal para produzir sabonetes artesanais em formato de boca. Com cavidades bem definidas e acabamento detalhado, ajuda a criar peças delicadas, modernas e fáceis de desenformar. Perfeita para lembrancinhas, kits personalizados, datas especiais e produtos com visual mais criativo. Um item versátil e essencial para quem busca sabonetes com mais charme, personalidade e acabamento profissional.", "", "djmorch", 0, 0],
 ["forma_de_coracao", "Forma de Coração", "formas", "Prática e charmosa, ideal para produzir sabonetes artesanais em formato de coração. Com cavidades delicadas e fáceis de preencher, ajuda a criar peças bem definidas, bonitas e com acabamento encantador. Perfeita para lembrancinhas, kits especiais, datas comemorativas e produções personalizadas. Um item essencial para quem busca transformar sabonetes simples em criações mais delicadas, românticas e profissionais.", "", "djmorch", 0, 0],
@@ -2710,6 +2760,8 @@ Object.keys(SZG).forEach(k=>{if(SZG[k].length<2)delete SZG[k];else{SZG[k].sort((
 const grpOf=id=>Object.keys(SZG).find(k=>SZG[k].includes(id));
 const vis=p=>{const g=grpOf(p.id);return !g||SZSEL[g]===p.id};
 const isEss=p=>p&&p.cat==='essencias';
+const mlTxt=z=>z>=1000?(z/1000+' L').replace('.',','):z+' ml';
+const mlBadge=p=>{if(!p)return'';const z=isEss(p)?+(ESZ[p.id]||'100'):mlOf(p.name);return z?`<span class="mlb" data-mlb="${p.id}" aria-label="Tamanho ${mlTxt(z)}">${mlTxt(z)}</span>`:''};
 const essName=(n,sz)=>/\d+\s*ml/i.test(n)?n.replace(/\d+\s*ml/i,sz+'ml'):n+' '+sz+'ml';
 const szHTML=(p,big)=>{if(!p)return'';const g=grpOf(p.id);
  if(g)return `<div class="szsel${big?' big':''}" role="radiogroup" aria-label="Tamanho">${big?'<b>Escolha o tamanho</b>':''}<div>${SZG[g].map(id=>{const on=id===p.id;return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" data-szg="${g}" data-sz="${id}">${(z=>z>=1000?z/1000+' L':z+' ml')(mlOf(P.find(x=>x.id===id).name))}</button>`}).join('')}</div></div>`;
@@ -2745,7 +2797,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function cardHTML(p,i){return `
     <article class="card${p.off?' off':''}" style="animation-delay:${(i%8)*50}ms">
       <div class="card-media">
-        <img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}" data-q="${p.id}">
+        <img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}" data-q="${p.id}">${mlBadge(P.find(x=>x.id===p.id))}
         ${p.tag?`<span class="tag glass on-photo">${p.tag}</span>`:''}
         <button class="icon-btn glass on-photo fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${p.name}">${I.heart}</button>
         ${p.off?'':`<button class="icon-btn glass tint add" data-a="${p.id}" aria-label="Adicionar ${p.name}">${I.plus}</button>`}
@@ -2965,10 +3017,11 @@ const _open=openModal;openModal=function(id){const box=$('.modal-box');if(lastPt
   const inModal=!!b.closest('#modal');
   if(b.dataset.szg){const g=b.dataset.szg,id=b.dataset.sz;if(SZSEL[g]===id)return;SZSEL[g]=id;render(false);if(inModal)openModal(id);return}
   const id=b.dataset.esz;ESZ[id]=b.dataset.v2;$$(`[data-esz="${id}"]`).forEach(x=>{const on=x.dataset.v2===ESZ[id];x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
-  if(inModal&&current===id){$('#mTitle').textContent=essName(P.find(x=>x.id===id).name,ESZ[id])}},true);
+  $$(`[data-mlb="${id}"]`).forEach(x=>{x.textContent=ESZ[id]+' ml';x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});if(inModal&&current===id){$('#mTitle').textContent=essName(P.find(x=>x.id===id).name,ESZ[id])}},true);
  const _o=openModal;openModal=function(id){_o(id);const p=P.find(x=>x.id===id);const box=$('#mValv');if(!box)return;const h=szHTML(p,true);
   let z=$('#mSize');if(!z){z=document.createElement('div');z.id='mSize';box.parentNode.insertBefore(z,box)}z.innerHTML=h;
-  if(isEss(p))$('#mTitle').textContent=essName(p.name,ESZ[id]||'100')};
+  if(isEss(p))$('#mTitle').textContent=essName(p.name,ESZ[id]||'100');
+  const mm=$('#mImg').parentElement;mm.querySelectorAll('.mlb').forEach(x=>x.remove());mm.insertAdjacentHTML('beforeend',mlBadge(p))};
 })();
 /* v40 foto acompanha a válvula escolhida */
 (()=>{const FOC={"frasco_square_preto_brilhoso_250ml":[0.5,0.74,0.26],"frasco_retangular_30ml":[0.3,null,0.68],"frasco_cubo_transparente_100ml":[0.5,0.22,0.8],"frasco_cubo_50ml":[0.5,null,0.27],"frasco_cubo_fosco_100ml":[0.55,0.3,0.79],"frasco_cubo_ambar_100ml":[0.48,0.17,0.83],"frasco_cubo_azul_100ml":[0.5,0.2,0.78],"frasco_cilindro_120ml":[0.62,0.38,null],"frasco_redondo_200ml":[0.23,0.8,0.53],"frasco_cubo_preto_fosco_100ml":[0.37,0.58,null],"frasco_abaulado_alto_220ml":[0.52,0.3,0.7],"frasco_redondo_preto_fosco_200ml":[0.75,0.25,0.5],"frasco_square_250ml":[0.5,0.16,0.78],"frasco_square_fosco_250ml":[0.5,0.26,0.76],"frasco_square_dourado_250ml":[0.74,0.5,0.25],"frasco_cubo_preto_fosco_250ml":[0.5,0.79,0.2],"frasco_cubo_preto_brilhoso_250ml":[0.76,0.24,0.5],"frasco_cubo_transparente_250ml":[0.74,0.26,null],"frasco_cubo_fosco_250ml":[0.5,0.22,0.8],"frasco_cinturinha_transparente_250ml":[0.7,0.4,null],"frasco_cubo_degrade_branco_250ml":[0.5,0.24,0.77],"frasco_estrela_fosco_250ml":[0.36,0.65,null],"frasco_texas_transparente_250ml":[0.78,0.5,0.24],"frasco_estrela_preto_fosco_250ml":[0.38,0.65,null],"frasco_texas_fosco_250ml":[0.5,0.7,0.3],"frasco_texas_degrade_branco_250ml":[0.5,0.77,0.24],"frasco_texas_preto_fosco_250ml":[0.5,0.76,0.23],"frasco_texas_dourado_250ml":[0.52,0.72,0.3],"frasco_abaulado_transparente_250ml":[0.5,0.74,0.3],"frasco_rubi_250ml":[0.5,0.76,0.24],"frasco_abaulado_preto_fosco_300ml":[0.38,0.65,null],"frasco_gota_500ml":[0.65,0.4,null],"frasco_jolie_300ml":[0.5,0.76,0.24]};const KI={luxo:0,sab:1,spray:2},INS={luxo:'t_luxo',sab:'t_sabvidro',spray:'t_spray'},PICK=new Set();
