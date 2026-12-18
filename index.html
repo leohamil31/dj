@@ -1977,6 +1977,22 @@ html{overflow-y:auto}
 .in8-rip.r1{animation:in8Rip 1.3s 1.12s ease-out forwards!important}.in8-rip.r2{animation:in8Rip 1.3s 1.3s ease-out forwards!important}.in8-rip.r3{animation:in8Rip 1.3s 1.48s ease-out forwards!important}
 .in8-logo{animation:in8Logo .75s 1.2s cubic-bezier(.2,.8,.2,1) forwards!important}
 [data-theme="dark"] .in8-rip{border-color:#E9C76B}
+
+/* v38 anatomia: título não fica sob a barra, sem número gigante de fundo */
+.xv-num{display:none!important}
+@media (min-width:901px){
+.xv-sticky{padding-top:92px;padding-bottom:16px;box-sizing:border-box}
+.xv h2{font-size:clamp(40px,min(5.4vw,8vh),78px)}
+.xv-text p{margin-bottom:18px}
+.xv-steps{gap:8px;margin-bottom:22px}
+.xv-stage{height:min(calc(100svh - 120px),720px)}
+.xv-box{height:min(calc(100svh - 150px),660px)}
+}
+@media (min-width:901px) and (max-height:820px){
+.xv-text p{font-size:15.5px;margin-bottom:12px}
+.xv-steps span{font-size:12.5px}
+.xv-steps{gap:4px;margin-bottom:16px}
+}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
