@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grupo DJ Morch · Insumos para Velas, Saboaria e Aromatização</title>
 <meta name="description" content="Grupo DJ Morch: frascos de vidro e PET, ceras, parafinas, bases glicerinadas, essências, varetas e difusores. Curitiba - PR, envio para todo o Brasil.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.public.blob.vercel-storage.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://djmorch.vercel.app/">
 <meta property="og:type" content="website">
@@ -1782,6 +1782,26 @@ html[data-theme="dark"] .stats b{color:#E9C76B}
 html{scrollbar-gutter:stable}
 html.lock,html.lock body{overflow:hidden!important}
 .modal,.modal-box,.drawer,.drawer-body,#mobileMenu{overscroll-behavior:contain}
+
+/* v46 promoções e eventos */
+.price .was{opacity:.55;font-size:.82em;margin-right:2px}.price .now{color:#B3261E}
+#mPrice .was{opacity:.5;font-size:.7em;margin-right:6px}#mPrice .now{color:#B3261E}
+.tag.deal{background:var(--ev,#B3261E)!important;color:#fff!important;border-color:transparent!important;font-weight:800}
+.dp-ev{border-color:var(--ev)!important}
+.dp-ev .dp-im{position:relative;background:linear-gradient(135deg,var(--ev),color-mix(in srgb,var(--ev) 55%,#000))!important}
+.dp-ev .ev-emo{font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.dp-ev .ev-pct{position:absolute;right:10px;top:10px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--ev);font:800 15px Inter,sans-serif}
+.dp-ev .dp-tx b{color:var(--ev)!important}
+.evbar{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:60;display:flex;align-items:center;gap:4px;max-width:min(94vw,760px);padding:4px 4px 4px 6px;border-radius:999px;background:var(--ev);color:#fff;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);animation:evIn .5s cubic-bezier(.2,1.4,.4,1)}
+.evbar-go{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;background:none;border:0;color:#fff;font:500 14.5px Inter,sans-serif;text-align:left;cursor:pointer}
+.evbar-go em{font-style:normal;font-weight:800;white-space:nowrap;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2)}
+.evbar .ev-emo{font-size:22px}
+.evbar-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:#fff;font-size:22px;cursor:pointer;flex:none}
+@keyframes evIn{from{opacity:0;transform:translate(-50%,-14px)}}
+@media (max-width:700px){.evbar{top:76px;border-radius:18px}.evbar-go{font-size:13px;gap:8px}.evbar-go>span:nth-child(2){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.evbar-go em{display:none}}
+
+@media (max-width:700px){.evbar{left:10px;right:10px;transform:none;max-width:none}@keyframes evIn{from{opacity:0;transform:translateY(-14px)}}}
+.vit-price .was{font-size:.6em;opacity:.55;margin-right:6px}.vit-price .now{color:inherit}
 </style>
 <script>
 /* sempre abrir no início: o navegador não restaura a posição antiga e ignora #seção na abertura */
@@ -2180,6 +2200,14 @@ try{history.scrollRestoration='manual'}catch(e){}
 <script>
 (function(){
 const PRICE=5.55, WA='554191197378';
+/* v46 dados do painel admin: preços, promoções e eventos */
+const OV={products:{},added:[],promos:[],events:[]};
+function evLive(e){if(!e||e.on===false)return false;const n=new Date(),s=e.start?new Date(e.start.length===10?e.start+'T00:00':e.start):null,f=e.end?new Date(e.end.length===10?e.end+'T23:59:59':e.end):null;return(!s||n>=s)&&(!f||n<=f)}
+function evCovers(e,p){return e.scope==='all'||(e.scope==='cats'&&(e.cats||[]).includes(p.cat))||(e.scope==='products'&&(e.ids||[]).includes(p.id))}
+function dealFor(p){let best=null;if(!p)return null;for(const e of OV.events.concat(OV.promos)){if(!e.pct||!evLive(e)||!evCovers(e,p))continue;if(!best||e.pct>best.pct)best=e}return best}
+function baseOf(id){const s=String(id),b=s.split(/[@|]/)[0],z=(s.split('@')[1]||'').split('|')[0],o=OV.products[b]||{},p=P.find(x=>x.id===b);if(z&&o.prices&&o.prices[z]!=null)return o.prices[z];if(o.price!=null)return o.price;if(p&&p.price!=null)return p.price;return PRICE}
+function priceOf(id){const b=String(id).split(/[@|]/)[0],d=dealFor(P.find(x=>x.id===b)),v=baseOf(id);return d?Math.round(v*(100-d.pct))/100:v}
+function priceHTML(id){const b=String(id).split(/[@|]/)[0],d=dealFor(P.find(x=>x.id===b)),v=baseOf(id);return d?`<s class="was">${brl(v)}</s> <b class="now">${brl(priceOf(id))}</b>`:brl(v)}
 const IMG={{IMGS_JSON}};
 const DEPT=[
  {k:'aromas',n:'Essências e aromas',d:'Essências, extratos e body splash',c:['essencias','extratos','bodysplash'],im:'e_laya'},
@@ -2189,8 +2217,8 @@ const DEPT=[
  {k:'sabonete',n:'Para fazer sabonete',d:'Bases, formas, corantes e mais',c:['basesab','formas','corsab','liquidos','manteigas','aditivos'],im:'base_glicerinada_transparente'},
  {k:'ambiente',n:'Aromatizar ambiente',d:'Varetas e difusores',c:['varetas','difusores'],im:'varetas_de_madeira'},
  {k:'utensilios',n:'Utensílios',d:'Espátulas e acessórios',c:['utensilios'],im:'espatula_de_silicone'}];
-const inF=p=>filter==='all'?true:filter.startsWith('d:')?(DEPT.find(d=>'d:'+d.k===filter)||{c:[]}).c.includes(p.cat):p.cat===filter;
-const fName=f=>f==='all'?'Todos os produtos':f.startsWith('d:')?(DEPT.find(d=>'d:'+d.k===f)||{}).n:CAT[f];
+const inF=p=>filter==='all'?true:filter.startsWith('ev:')?(e=>evLive(e)&&evCovers(e,p))(OV.events.find(x=>'ev:'+x.id===filter)):filter.startsWith('d:')?(DEPT.find(d=>'d:'+d.k===filter)||{c:[]}).c.includes(p.cat):p.cat===filter;
+const fName=f=>f==='all'?'Todos os produtos':f.startsWith('ev:')?((OV.events.find(x=>'ev:'+x.id===f)||{}).name||'Ofertas'):f.startsWith('d:')?(DEPT.find(d=>'d:'+d.k===f)||{}).n:CAT[f];
 const CAT={essencias:'Essências',vidros:'Frascos de Vidro',tampas:'Tampas e Válvulas',pet:'Frascos PET',fvelas:'Frascos para Velas',ceras:'Ceras e Parafinas',pavios:'Pavios e Rechaud',corvela:'Corantes para Velas',basesab:'Bases para Sabonete',formas:'Formas de Sabonete',corsab:'Corantes para Sabonete',liquidos:'Bases Líquidas e Creme',bodysplash:'Body Splash',extratos:'Extratos Glicólicos',manteigas:'Manteigas',aditivos:'Aditivos',varetas:'Varetas Difusoras',difusores:'Difusores Elétricos',utensilios:'Utensílios',copos:'Copos e Tampas',potes:'Potes e Embalagens'};
 const CAT_IMG={velas:'coco',sabonete:'basetransp',vidros:'sqfosco',fvelas:'vela150',pet:'pet120',valvulas:'t_sabvidro',perfumaria:'cat_perfumaria',essencias:'cat_citric',extratos:'e_rosa',lauril:'lauril',outros:'caneca',embalagens:'embalagem'};
 const P=[
@@ -2464,7 +2492,7 @@ const mlOf=n=>{const m=/(\d+)\s*ml/i.exec(n);if(m)return +m[1];const l=/(\d+)\s*
 const SZG={};P.forEach(p=>{if(p.cat!=='vidros'&&p.cat!=='pet')return;const k=p.cat+'|'+p.marca+'|'+p.name.replace(/\s*\d+\s*(ml|litros?)\b/i,'').trim().toLowerCase();(SZG[k]=SZG[k]||[]).push(p.id)});
 Object.keys(SZG).forEach(k=>{if(SZG[k].length<2)delete SZG[k];else{SZG[k].sort((a,b)=>mlOf(P.find(x=>x.id===a).name)-mlOf(P.find(x=>x.id===b).name));SZSEL[k]=SZG[k][SZG[k].length-1]}});
 const grpOf=id=>Object.keys(SZG).find(k=>SZG[k].includes(id));
-const vis=p=>{const g=grpOf(p.id);return !g||SZSEL[g]===p.id};
+const vis=p=>{if(p.hidden)return false;const g=grpOf(p.id);return !g||SZSEL[g]===p.id};
 const isEss=p=>p&&p.cat==='essencias';
 const mlTxt=z=>z>=1000?(z/1000+' L').replace('.',','):z+' ml';
 const mlBadge=p=>{if(!p)return'';const z=isEss(p)?+(ESZ[p.id]||'100'):mlOf(p.name);return z?`<span class="mlb" data-mlb="${p.id}" aria-label="Tamanho ${mlTxt(z)}">${mlTxt(z)}</span>`:''};
@@ -2504,11 +2532,11 @@ function cardHTML(p,i){return `
     <article class="card${p.off?' off':''}" style="animation-delay:${(i%8)*50}ms">
       <div class="card-media">
         <img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}" data-q="${p.id}">${mlBadge(P.find(x=>x.id===p.id))}
-        ${p.tag?`<span class="tag glass on-photo">${p.tag}</span>`:''}
+        ${(d=>d?`<span class="tag glass on-photo deal" style="${d.color?'--ev:'+d.color:''}">${d.emoji?d.emoji+' ':''}-${d.pct}%</span>`:p.tag?`<span class="tag glass on-photo">${p.tag}</span>`:'')(dealFor(p))}
         <button class="icon-btn glass on-photo fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${p.name}">${I.heart}</button>
         ${p.off?'':`<button class="icon-btn glass tint add" data-a="${p.id}" aria-label="Adicionar ${p.name}">${I.plus}</button>`}
       </div>
-      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div><div class="card-brand">${MARCAS[p.marca]}</div>${szHTML(p)}${hasV(p)?vselHTML(p.id):(p.cat==='valvulas'?'<div class="sw" title="Cores de válvulas em estoque"><i class="k"></i><i class="p"></i><i class="o"></i></div>':'')}</div><span class="price">${brl(PRICE)}</span></div>
+      <div class="card-info"><div><h3 class="card-title">${p.name}</h3><div class="card-cat">${CAT[p.cat]}</div><div class="card-brand">${MARCAS[p.marca]}</div>${szHTML(p)}${hasV(p)?vselHTML(p.id):(p.cat==='valvulas'?'<div class="sw" title="Cores de válvulas em estoque"><i class="k"></i><i class="p"></i><i class="o"></i></div>':'')}</div><span class="price" data-pr="${p.id}">${priceHTML(p.id+(p.cat==='essencias'?'@'+(ESZ[p.id]||'100'):''))}</span></div>
     </article>`}
 let rt;
 function render(skel){
@@ -2546,14 +2574,14 @@ addEventListener('resize',movePill);
  dp.innerHTML=DEPT.map(d=>`<button type="button" class="dp" data-d="${d.k}" aria-pressed="false"><span class="dp-im"><img src="${IMG[d.im]||''}" alt="" loading="lazy" decoding="async"></span><span class="dp-tx"><b>${d.n}</b><small>${d.d}</small><em>${cnt(d)} produtos</em></span></button>`).join('')+`<button type="button" class="dp dp-all" data-d="all" aria-pressed="true"><span class="dp-im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="dp-tx"><b>Ver tudo</b><small>Todos os produtos</small><em>${P.filter(vis).length} produtos</em></span></button>`;
  const bs=$('#brandSel');bs.innerHTML='<option value="all">Todas as marcas</option>'+Object.entries(MARCAS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  bs.onchange=()=>{brand=bs.value;pageN=1;render(true)};
- const deptOf=f=>f.startsWith('d:')?f.slice(2):(DEPT.find(d=>d.c.includes(f))||{}).k;
- window.__syncDept=()=>{const dk=filter==='all'?'all':deptOf(filter);
+ const deptOf=f=>f.startsWith('ev:')?f:f.startsWith('d:')?f.slice(2):(DEPT.find(d=>d.c.includes(f))||{}).k;
+ window.__toRes=()=>toRes();window.__cnt=cnt;window.__syncDept=()=>{const dk=filter==='all'?'all':deptOf(filter);
   $$('.dp').forEach(b=>{const on=b.dataset.d===dk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const d=DEPT.find(x=>x.k===dk);
   if(d&&d.c.length>1){sw.hidden=false;sb.innerHTML=`<button type="button" class="sub" data-s="d:${d.k}">Ver tudo <i>${cnt(d)}</i></button>`+d.c.map(c=>`<button type="button" class="sub" data-s="${c}">${CAT[c]} <i>${P.filter(p=>vis(p)&&p.cat===c).length}</i></button>`).join('');
    $$('.sub').forEach(b=>{const on=b.dataset.s===filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}else{sw.hidden=true;sb.innerHTML=''}};
  const go=f=>{qi.value='';query='';setFilter(f)};
- dp.addEventListener('click',e=>{const b=e.target.closest('.dp');if(!b)return;go(b.dataset.d==='all'?'all':'d:'+b.dataset.d);
+ dp.addEventListener('click',e=>{const b=e.target.closest('.dp');if(!b)return;go(b.dataset.d==='all'?'all':b.dataset.d.startsWith('ev:')?b.dataset.d:'d:'+b.dataset.d);
   toRes()});
  const toRes=()=>setTimeout(()=>{const t=$('#dpNow'),nav=document.querySelector('.nav,header')?.getBoundingClientRect().bottom||80;const y=t.getBoundingClientRect().top+scrollY-nav-14;scrollTo({top:y,behavior:reduce?'auto':'smooth'})},80);
  sb.addEventListener('click',e=>{const b=e.target.closest('.sub');if(b){go(b.dataset.s);toRes()}});
@@ -2592,13 +2620,13 @@ function updateCart(){
   const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
   const b=$('#cartCount');b.textContent=count;b.classList.toggle('on',count>0);
   const tb=$('#tabBadge');tb.textContent=count;tb.classList.toggle('on',count>0);
-  $('#sumItems').textContent=count;const tot=count*PRICE;countTo($('#sumTotal'),shownTotal,tot,brl);shownTotal=tot;
+  $('#sumItems').textContent=count;const tot=ids.reduce((s,i)=>s+cart[i]*priceOf(i),0);countTo($('#sumTotal'),shownTotal,tot,brl);shownTotal=tot;
   $('#swipeHint').hidden=!ids.length||!matchMedia('(hover:none)').matches;
   $('#drawerBody').innerHTML=ids.length?ids.map(id=>{const p=getP(id);const roll=lastChg&&lastChg.id===id?'roll-'+lastChg.dir:'';return `
     <div class="li-wrap" data-li="${id}"><div class="li-del">${I.trash}Remover</div>
     <div class="line-item"><img loading="lazy" decoding="async" src="${p.img}" alt=""><div><b>${p.name}</b>
     <span class="qty glass"><button data-m="${id}" aria-label="Diminuir">−</button><span class="n ${roll}"><b>${cart[id]}</b></span><button data-p="${id}" aria-label="Aumentar">+</button></span></div>
-    <div style="display:grid;justify-items:end;gap:6px"><button class="li-x" data-rm="${id}" aria-label="Remover ${p.name}">${I.x}</button><span class="line-total">${brl(cart[id]*PRICE)}</span></div></div></div>`}).join('')
+    <div style="display:grid;justify-items:end;gap:6px"><button class="li-x" data-rm="${id}" aria-label="Remover ${p.name}">${I.x}</button><span class="line-total">${brl(cart[id]*priceOf(id))}</span></div></div></div>`}).join('')
     :`<div class="empty"><div class="ico">${I.bag}</div>Seu pedido está vazio.</div>`;
   lastChg=null;
 }
@@ -2623,8 +2651,8 @@ paySeg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=b.dataset.pa
   paySeg.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   $('#panelSite').classList.toggle('on',!w);$('#panelWpp').classList.toggle('on',w)});
 function orderText(extra){const ids=Object.keys(cart);let msg='Olá, DJ Morch! Gostaria de fazer este pedido:\n\n';
-  ids.forEach(id=>{const p=getP(id);msg+=`• ${cart[id]}x ${p.name} — ${brl(cart[id]*PRICE)}\n`});
-  return msg+`\nTotal: ${brl(ids.reduce((s,i)=>s+cart[i],0)*PRICE)}`+(extra?`\n${extra}`:'')}
+  ids.forEach(id=>{const p=getP(id);msg+=`• ${cart[id]}x ${p.name} — ${brl(cart[id]*priceOf(id))}\n`});
+  return msg+`\nTotal: ${brl(ids.reduce((s,i)=>s+cart[i]*priceOf(i),0))}`+(extra?`\n${extra}`:'')}
 function finish(btn,busyTxt,okTxt,url){
   if(!Object.keys(cart).length){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');toast('Adicione produtos ao pedido');return}
   if(btn.dataset.busy)return;btn.dataset.busy=1;const label=btn.innerHTML;const w=window.open('','_blank');
@@ -2640,9 +2668,9 @@ function copyText(txt,btn){const done=()=>{btn.classList.add('done');const s=btn
   function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
 let current=null;
 var openModal=function(id){const p=P.find(x=>x.id===id);current=id;
-  $('#mImg').src=p.img;$('#mImg').alt=p.name;$('#mCat').textContent=CAT[p.cat]+' · '+MARCAS[p.marca];$('#mValv').innerHTML=hasV(p)?'<b>'+(p.cat==='vidros'?'Escolha a válvula':'Escolha a tampa')+'</b>'+vselHTML(p.id,'big'):'';$('#mAdd').disabled=p.off;$('#mAdd').textContent=p.off?'Indisponível no momento':'Adicionar ao pedido';$('#mTitle').textContent=p.name;$('#mPrice').textContent=brl(PRICE);$('#mDesc').textContent=p.desc;
+  $('#mImg').src=p.img;$('#mImg').alt=p.name;$('#mCat').textContent=CAT[p.cat]+' · '+MARCAS[p.marca];$('#mValv').innerHTML=hasV(p)?'<b>'+(p.cat==='vidros'?'Escolha a válvula':'Escolha a tampa')+'</b>'+vselHTML(p.id,'big'):'';$('#mAdd').disabled=p.off;$('#mAdd').textContent=p.off?'Indisponível no momento':'Adicionar ao pedido';$('#mTitle').textContent=p.name;$('#mPrice').innerHTML=priceHTML(p.cat==='essencias'?p.id+'@'+(ESZ[p.id]||'100'):p.id);$('#mDesc').textContent=p.desc;
   $('#mWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho interesse no produto: '+p.name)}`;
-  $('#mCopy').dataset.copy=`${p.name} — ${brl(PRICE)} · Grupo DJ Morch · https://grupodjmorchoficial.com.br/`;
+  $('#mCopy').dataset.copy=`${p.name} — ${brl(priceOf(p.cat==='essencias'?p.id+'@'+(ESZ[p.id]||'100'):p.id))} · Grupo DJ Morch · https://grupodjmorchoficial.com.br/`;
   modal.classList.add('on');scrim.classList.add('on')};
 $('#closeModal').onclick=closeAll;modal.addEventListener('click',e=>{if(e.target===modal)closeAll()});
 $('#mAdd').onclick=()=>{fly($('#mImg'));add(withValve(current));closeAll();setTimeout(openDrawer,650)};
@@ -2729,11 +2757,38 @@ const _open=openModal;openModal=function(id){const box=$('.modal-box');if(lastPt
   const inModal=!!b.closest('#modal');
   if(b.dataset.szg){const g=b.dataset.szg,id=b.dataset.sz;if(SZSEL[g]===id)return;SZSEL[g]=id;render(false);if(inModal)openModal(id);return}
   const id=b.dataset.esz;ESZ[id]=b.dataset.v2;$$(`[data-esz="${id}"]`).forEach(x=>{const on=x.dataset.v2===ESZ[id];x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
-  $$(`[data-mlb="${id}"]`).forEach(x=>{x.textContent=ESZ[id]+' ml';x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});if(inModal&&current===id){$('#mTitle').textContent=essName(P.find(x=>x.id===id).name,ESZ[id])}},true);
+  $$(`[data-pr="${id}"]`).forEach(x=>x.innerHTML=priceHTML(id+'@'+ESZ[id]));if(inModal&&current===id)$('#mPrice').innerHTML=priceHTML(id+'@'+ESZ[id]);$$(`[data-mlb="${id}"]`).forEach(x=>{x.textContent=ESZ[id]+' ml';x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});if(inModal&&current===id){$('#mTitle').textContent=essName(P.find(x=>x.id===id).name,ESZ[id])}},true);
  const _o=openModal;openModal=function(id){_o(id);const p=P.find(x=>x.id===id);const box=$('#mValv');if(!box)return;const h=szHTML(p,true);
   let z=$('#mSize');if(!z){z=document.createElement('div');z.id='mSize';box.parentNode.insertBefore(z,box)}z.innerHTML=h;
   if(isEss(p))$('#mTitle').textContent=essName(p.name,ESZ[id]||'100');
   const mm=$('#mImg').parentElement;mm.querySelectorAll('.mlb').forEach(x=>x.remove());mm.insertAdjacentHTML('beforeend',mlBadge(p))};
+})();
+
+/* v46 aplica os dados publicados no painel */
+(()=>{
+ const orig={};
+ const fmt=d=>{if(!d)return'';const x=new Date(d.length===10?d+'T12:00':d);return x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+ function apply(d){OV.products=d.products||{};OV.added=d.added||[];OV.promos=d.promos||[];OV.events=d.events||[];
+  for(const p of P){if(!orig[p.id])orig[p.id]={name:p.name,desc:p.desc,tag:p.tag,img:p.img,off:p.off};Object.assign(p,orig[p.id]);p.hidden=false;const o=OV.products[p.id];
+   if(o){if(o.name)p.name=o.name;if(o.desc)p.desc=o.desc;if(o.tag!==undefined)p.tag=o.tag;if(o.img)p.img=o.img;if(o.off!==undefined)p.off=o.off;p.hidden=!!o.hidden}}
+  for(let i=P.length-1;i>=0;i--)if(P[i]._new)P.splice(i,1);
+  for(const a of OV.added){if(P.some(x=>x.id===a.id))continue;P.push({id:a.id,name:a.name,cat:CAT[a.cat]?a.cat:'utensilios',desc:a.desc||'',tag:a.tag||'',marca:MARCAS[a.marca]?a.marca:'djmorch',vopts:null,off:false,img:a.img||'',price:a.price,_new:true})}
+  // eventos ativos: cartão no catálogo + faixa no topo
+  const evs=OV.events.filter(evLive),dp=$('#dept');
+  if(dp){dp.querySelectorAll('.dp-ev').forEach(x=>x.remove());evs.slice().reverse().forEach(e=>{const n=P.filter(p=>vis(p)&&evCovers(e,p)).length;if(!n)return;
+   dp.insertAdjacentHTML('afterbegin',`<button type="button" class="dp dp-ev" data-d="ev:${e.id}" aria-pressed="false" style="--ev:${e.color||'#B3261E'}"><span class="dp-im"><span class="ev-emo">${e.emoji||'🏷️'}</span>${e.pct?`<span class="ev-pct">-${e.pct}%</span>`:''}</span><span class="dp-tx"><b>${e.name}</b><small>${e.msg||'Ofertas por tempo limitado'}${e.end?' · até '+fmt(e.end):''}</small><em>${n} produtos</em></span></button>`)})}
+  let bar=$('#evBar');const e=evs.find(x=>x.banner!==false);let closed='';try{closed=sessionStorage.getItem('evx')||''}catch(_){}
+  if(e&&closed!==e.id){if(!bar){bar=document.createElement('div');bar.id='evBar';bar.className='evbar';document.body.appendChild(bar)}
+   bar.style.setProperty('--ev',e.color||'#B3261E');bar.innerHTML=`<button type="button" class="evbar-go"><span class="ev-emo">${e.emoji||'🏷️'}</span><span><b>${e.name}</b>${e.msg?' · '+e.msg:''}${e.end?' · até '+fmt(e.end):''}</span><em>Ver ofertas →</em></button><button type="button" class="evbar-x" aria-label="Fechar aviso">×</button>`;
+   bar.querySelector('.evbar-go').onclick=()=>{const f='ev:'+e.id;if(typeof setFilter==='function'){qi.value='';query='';setFilter(f)}const t=$('#dpNow')||$('#produtos');setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY-110;scrollTo({top:y,behavior:'smooth'})},60)};
+   bar.querySelector('.evbar-x').onclick=()=>{bar.remove();try{sessionStorage.setItem('evx',e.id)}catch(_){}};
+   document.documentElement.classList.add('has-ev')}else if(bar){bar.remove();document.documentElement.classList.remove('has-ev')}
+  // contagens, filtro e preços soltos
+  $$('.dp:not(.dp-ev)').forEach(b=>{const d=DEPT.find(x=>x.k===b.dataset.d),em=b.querySelector('em');if(em)em.textContent=(d?P.filter(p=>vis(p)&&d.c.includes(p.cat)).length:P.filter(vis).length)+' produtos'});
+  window.__syncDept&&__syncDept();render(false);updateCart();window.DJvitPaint&&DJvitPaint();
+  $$('[data-a]').forEach(btn=>{if(btn.closest('.card'))return;const box=btn.parentElement;const sp=box&&[...box.querySelectorAll('span')].find(x=>/^R\$\s?[\d.,]+$/.test(x.textContent.trim()));const pp=P.find(x=>x.id===btn.dataset.a);if(sp&&pp)sp.innerHTML=priceHTML(pp.cat==='essencias'?pp.id+'@100':pp.id)})}
+ window.DJapply=apply;
+ if(location.protocol!=='file:')fetch('/api/catalog',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&(Object.keys(d.products||{}).length||(d.added||[]).length||(d.promos||[]).length||(d.events||[]).length))apply(d)}).catch(()=>{});
 })();
 /* v40 foto acompanha a válvula escolhida */
 (()=>{const FOC={"frasco_square_preto_brilhoso_250ml":[0.5,0.74,0.26],"frasco_retangular_30ml":[0.3,null,0.68],"frasco_cubo_transparente_100ml":[0.5,0.22,0.8],"frasco_cubo_50ml":[0.5,null,0.27],"frasco_cubo_fosco_100ml":[0.55,0.3,0.79],"frasco_cubo_ambar_100ml":[0.48,0.17,0.83],"frasco_cubo_azul_100ml":[0.5,0.2,0.78],"frasco_cilindro_120ml":[0.62,0.38,null],"frasco_redondo_200ml":[0.23,0.8,0.53],"frasco_cubo_preto_fosco_100ml":[0.37,0.58,null],"frasco_abaulado_alto_220ml":[0.52,0.3,0.7],"frasco_redondo_preto_fosco_200ml":[0.75,0.25,0.5],"frasco_square_250ml":[0.5,0.16,0.78],"frasco_square_fosco_250ml":[0.5,0.26,0.76],"frasco_square_dourado_250ml":[0.74,0.5,0.25],"frasco_cubo_preto_fosco_250ml":[0.5,0.79,0.2],"frasco_cubo_preto_brilhoso_250ml":[0.76,0.24,0.5],"frasco_cubo_transparente_250ml":[0.74,0.26,null],"frasco_cubo_fosco_250ml":[0.5,0.22,0.8],"frasco_cinturinha_transparente_250ml":[0.7,0.4,null],"frasco_cubo_degrade_branco_250ml":[0.5,0.24,0.77],"frasco_estrela_fosco_250ml":[0.36,0.65,null],"frasco_texas_transparente_250ml":[0.78,0.5,0.24],"frasco_estrela_preto_fosco_250ml":[0.38,0.65,null],"frasco_texas_fosco_250ml":[0.5,0.7,0.3],"frasco_texas_degrade_branco_250ml":[0.5,0.77,0.24],"frasco_texas_preto_fosco_250ml":[0.5,0.76,0.23],"frasco_texas_dourado_250ml":[0.52,0.72,0.3],"frasco_abaulado_transparente_250ml":[0.5,0.74,0.3],"frasco_rubi_250ml":[0.5,0.76,0.24],"frasco_abaulado_preto_fosco_300ml":[0.38,0.65,null],"frasco_gota_500ml":[0.65,0.4,null],"frasco_jolie_300ml":[0.5,0.76,0.24]};const KI={luxo:0,sab:1,spray:2},INS={luxo:'t_luxo',sab:'t_sabvidro',spray:'t_spray'},PICK=new Set();
@@ -2829,7 +2884,8 @@ const tsw=$('#themeBtn');const syncSw=()=>tsw.setAttribute('aria-checked',root.d
   word.parentElement.classList.remove('go');void word.offsetWidth;word.parentElement.classList.add('go');
   $('#vitNum').textContent=String(i+1).padStart(2,'0');$('#vitType').textContent=e.t;$('#vitDesc').textContent=e.d;$('#vitInsp').textContent=e.i;
   dts.forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-selected',j===i)});
-  items.forEach((el,j)=>el.setAttribute('aria-selected',j===i));setNotes(i)}
+  items.forEach((el,j)=>el.setAttribute('aria-selected',j===i));setNotes(i);const vp=$('.vit-price');if(vp)vp.innerHTML=priceHTML(withValve(e.id))}
+ window.DJvitPaint=()=>paint(cur);
  function go(d){target=Math.round(target)+d;t0=performance.now()}
  function to(i){let k=wrapK(i-target);target=Math.round(target)+k;t0=performance.now()}window.DJvitTo=to;
  // animação: mola suave entre posições
@@ -2858,7 +2914,7 @@ const tsw=$('#themeBtn');const syncSw=()=>tsw.setAttribute('aria-checked',root.d
  // pílula "Ver" que segue o cursor
  if(matchMedia('(pointer:fine)').matches){fan.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect(),on=!!(e.target.closest&&e.target.closest('.vit-b.on'));pill.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;pill.classList.toggle('show',on&&!drag);pill.textContent=on?'Explorar essência':'Arraste'});
   fan.addEventListener('pointerleave',()=>pill.classList.remove('show'))}
- $('#vitAdd').onclick=e=>{const b=e.currentTarget,im=items[cur].querySelector('img');typeof fly==='function'&&fly(im);add(ESS[cur].id);b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash')};
+ $('#vitAdd').onclick=e=>{const b=e.currentTarget,im=items[cur].querySelector('img');typeof fly==='function'&&fly(im);add(withValve(ESS[cur].id));b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash')};
  addEventListener('resize',()=>layout(pos));
 })();
 
@@ -2897,7 +2953,7 @@ $$('.reveal,h2.rise').forEach(el=>io.observe(el));
   st.addEventListener('pointerdown',e=>{if(e.target.closest('.ac-add'))return;drag={x:e.clientX,r:rot,lx:e.clientX,t:performance.now()};st.setPointerCapture(e.pointerId)});
   st.addEventListener('pointermove',e=>{if(!drag)return;rot=drag.r-(e.clientX-drag.x)*.12;const n=performance.now();vel=-(e.clientX-drag.lx)*.12*Math.min(1,16/Math.max(1,n-drag.t));drag.lx=e.clientX;drag.t=n});
   const up=()=>{drag=null};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
-  ring.addEventListener('click',e=>{const b=e.target.closest('.ac-add');if(b){add(b.dataset.a);b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash')}});
+  ring.addEventListener('click',e=>{const b=e.target.closest('.ac-add');if(b){b.classList.remove('squash');void b.offsetWidth;b.classList.add('squash')}});
   const tr=$('#arcTrack');const words=['Velas','<i>perfumes</i>','Sabonetes','<i>difusores</i>','Body splash','<i>home spray</i>','Incensos','<i>kits</i>'];tr.innerHTML=(words.map(w=>`<span>${w}</span><b>✦</b>`).join('')).repeat(4)}
  /* 3. reels + visualizador estilo stories */
  const rl=$('#reels');if(rl){
@@ -2923,7 +2979,7 @@ $$('.reveal,h2.rise').forEach(el=>io.observe(el));
   const close=()=>{st.classList.remove('on');document.documentElement.style.overflow='';setTimeout(()=>{st.hidden=true;cancelAnimationFrame(sraf)},300)};
   rl.addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r||(dn&&dn.m))return;open(+r.dataset.i)});
   $('#stX').onclick=close;$('#stL').onclick=()=>show(si-1);$('#stR').onclick=()=>show(si+1);
-  $('#stAdd').onclick=e=>add(e.currentTarget.dataset.a);$('#stLink').onclick=close;
+  $('#stAdd').onclick=e=>add(withValve(e.currentTarget.dataset.a));$('#stLink').onclick=close;
   addEventListener('keydown',e=>{if(st.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(si+1);if(e.key==='ArrowLeft')show(si-1)});
   const fr=$('#stFrame');let sy=null,ht;fr.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;sy=e.clientY;ht=setTimeout(()=>hold=true,180)});
   fr.addEventListener('pointermove',e=>{if(sy!==null){const dy=Math.max(0,e.clientY-sy);fr.style.transform=`translateY(${dy}px) scale(${1-dy/2000})`}});
@@ -2951,7 +3007,7 @@ $$('.reveal,h2.rise').forEach(el=>io.observe(el));
   pick.innerHTML=E.map((e,i)=>`<button class="kp" data-i="${i}" style="--c:${e.c};--k:${e.k}"><img src="${IMG[e.b]}" alt=""><span>${e.n}</span></button>`).join('');
   const slots=$$('#kitTray .kit-slot'),dots=$$('#kitDots i');
   const draw=()=>{slots.forEach((s,j)=>{const e=sel[j]!==undefined?E[sel[j]]:null;s.classList.toggle('full',!!e);s.style.setProperty('--c',e?e.c:'transparent');s.innerHTML=e?`<img src="${IMG[e.b]}" alt="${e.n}"><span class="mlb">${KZ} ml</span><b>${e.n}</b><button class="ks-x" data-j="${j}" aria-label="Tirar ${e.n}">×</button>`:`<span>${j+1}</span>`});
-   dots.forEach((d,j)=>d.classList.toggle('on',j<sel.length));$('#kitCount').textContent=sel.length;$('#kitTotal').textContent=brl(sel.length*PR);
+   dots.forEach((d,j)=>d.classList.toggle('on',j<sel.length));$('#kitCount').textContent=sel.length;$('#kitTotal').textContent=brl(sel.reduce((s,i)=>s+priceOf(E[i].id+'@'+KZ),0));
    const ok=sel.length===3;$('#kitAdd').disabled=!ok;$('.kit-box').classList.toggle('done',ok);
    $$('#kitPick .kp').forEach(b=>b.classList.toggle('on',sel.includes(+b.dataset.i)))};
   pick.addEventListener('click',e=>{const b=e.target.closest('.kp');if(!b)return;const i=+b.dataset.i;const k=sel.indexOf(i);if(k>=0){sel.splice(k,1);draw();return}if(sel.length>=3){const t=$('#kitTray');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');return}

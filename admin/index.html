@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4A1C1A">
+<title>Painel · Grupo DJ Morch</title>
+<link rel="icon" href="/assets/logo/mark_dark.svg">
+<style>
+:root{--brand:#4A1C1A;--brand2:#6B2A24;--gold:#E8B23A;--bg:#F6F2EC;--card:#fff;--ink:#1E1412;--soft:#5E514C;--muted:#8E817B;--line:#E6DDD2;--ok:#2E7D4F;--warn:#B3261E;--r:16px}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 80% at 50% 0%,#6B2A24,#2A1210)}
+.login form{width:min(400px,100%);background:#fff;border-radius:24px;padding:30px 26px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.login img{height:40px;justify-self:start}
+.login h1{font-size:22px}.login p{color:var(--soft);font-size:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+.in,select.in,textarea.in{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:400}
+textarea.in{min-height:110px;resize:vertical}
+.in:focus{outline:3px solid rgba(232,178,58,.45);border-color:var(--gold)}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:linear-gradient(180deg,var(--brand2),var(--brand));color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.gold{background:linear-gradient(180deg,#F3C760,#D89A1E);color:#2A1512}
+.btn.red{background:#fff;color:var(--warn);border:1.5px solid #F0C9C5}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.err{color:var(--warn);font-weight:600;font-size:14px;min-height:20px}
+/* app */
+header.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+header.top img{height:30px}
+header.top .sp{flex:1}
+header.top .who{font-size:13px;opacity:.8}
+header.top .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.dirty{display:none;font-size:13px;font-weight:700;color:var(--gold)}.dirty.on{display:inline}
+nav.tabs{display:flex;gap:6px;padding:12px 16px 0;overflow-x:auto;position:sticky;top:58px;z-index:15;background:var(--bg)}
+nav.tabs button{min-height:44px;padding:0 16px;border-radius:12px 12px 0 0;border:0;background:transparent;font-weight:700;color:var(--soft);white-space:nowrap}
+nav.tabs button.on{background:#fff;color:var(--brand);box-shadow:0 -2px 0 var(--gold) inset}
+main{padding:0 16px 120px;max-width:1200px;margin:0 auto}
+.panel{background:#fff;border-radius:0 var(--r) var(--r) var(--r);padding:18px;min-height:60vh}
+.note{padding:14px 16px;border-radius:14px;background:#FFF4DA;border:1px solid #F1D79A;color:#5A4210;font-size:14px;margin-bottom:14px}
+.note.bad{background:#FDECEA;border-color:#F3C2BC;color:#7A1C14}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar .in{flex:1;min-width:200px}
+.bar select.in{flex:0 1 230px}
+.count{color:var(--muted);font-size:14px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;width:100%}
+.row:hover{border-color:var(--gold)}
+.row img,.row .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#F1EBE3}
+.row b{display:block;font-size:15px}
+.row small{color:var(--muted);font-size:12.5px}
+.row .pr{font-weight:800;white-space:nowrap;text-align:right}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F1EBE3;color:var(--soft)}
+.chip.e{background:#FFF1CF;color:#7A5300}.chip.h{background:#EDE7F6;color:#4527A0}.chip.o{background:#FDECEA;color:var(--warn)}.chip.n{background:#E6F4EA;color:var(--ok)}.chip.d{background:var(--warn);color:#fff}
+/* editor */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,10,8,.55);display:flex;justify-content:flex-end}
+.sheet{width:min(560px,100%);height:100%;background:#fff;overflow:auto;padding:20px 20px 110px;display:grid;gap:14px;align-content:start;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:0}}
+.sheet h2{font-size:20px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.x{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;flex:none}
+.photo{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.photo img,.photo .ph{width:120px;height:120px;border-radius:14px;object-fit:cover;background:#F1EBE3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tog{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600}
+.tog input{width:20px;height:20px;accent-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+.foot{position:sticky;bottom:-110px;margin:0 -20px -110px;padding:14px 20px 24px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.foot .btn{flex:1}
+/* eventos */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.presets button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.ev{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1.5px solid var(--line);margin-bottom:8px;width:100%;background:#fff;text-align:left}
+.ev .em{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;color:#fff}
+.st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.st.live{background:#E6F4EA;color:var(--ok)}.st.soon{background:#FFF1CF;color:#7A5300}.st.end,.st.off{background:#F1EBE3;color:var(--muted)}
+.picker{border:1.5px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;padding:6px}
+.picker label{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;font-size:14px}
+.picker label:hover{background:#FAF6F0}
+.picker input{width:18px;height:18px;accent-color:var(--brand)}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:#1E1412;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);max-width:92vw}
+.pubbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);gap:10px}
+.pubbar.on{display:flex}.pubbar .btn{min-width:200px}
+.hist .row{grid-template-columns:1fr auto}
+@media (max-width:640px){.row{grid-template-columns:52px 1fr}.row img,.row .ph{width:52px;height:52px}.row .pr{grid-column:2;text-align:left;font-size:13.5px}.two{grid-template-columns:1fr}.photo{grid-template-columns:90px 1fr}.photo img,.photo .ph{width:90px;height:90px}header.top .who{display:none}nav.tabs{top:54px}}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form id="loginForm" autocomplete="on">
+    <img src="/assets/logo/site_logo_dark.svg" alt="Grupo DJ Morch">
+    <h1>Painel administrativo</h1>
+    <p>Entre para alterar produtos, preços, fotos, promoções e eventos do site.</p>
+    <div class="note bad hide" id="loginWarn"></div>
+    <label class="f">E-mail<input class="in" id="lgEmail" type="email" autocomplete="username" required></label>
+    <label class="f">Senha<input class="in" id="lgPass" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="lgErr" role="alert"></div>
+    <button class="btn" type="submit" id="lgBtn">Entrar</button>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header class="top">
+    <img src="/assets/logo/site_logo_light.svg" alt="Grupo DJ Morch">
+    <span class="sp"></span>
+    <span class="dirty" id="dirty">● Alterações não publicadas</span>
+    <span class="who" id="who"></span>
+    <a class="btn ghost sm" href="/" target="_blank" rel="noopener">Ver site</a>
+    <button class="btn ghost sm" id="logout">Sair</button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="prod">Produtos</button>
+    <button data-tab="novo">+ Novo produto</button>
+    <button data-tab="ev">Promoções e eventos</button>
+    <button data-tab="hist">Histórico</button>
+  </nav>
+  <main>
+    <div class="note bad hide" id="storeWarn">O armazenamento ainda não está ligado. No Vercel, abra o projeto → <b>Storage</b> → <b>Create</b> → <b>Blob</b> (acesso <b>Public</b>) e ligue a este projeto. Depois faça um novo deploy. Até lá, dá para navegar no painel, mas não dá para publicar.</div>
+
+    <div class="panel" data-p="prod">
+      <div class="bar">
+        <input class="in" id="q" type="search" placeholder="Buscar produto pelo nome…">
+        <select class="in" id="fcat"><option value="">Todas as categorias</option></select>
+        <select class="in" id="fst"><option value="">Todos</option><option value="edit">Só os alterados</option><option value="hid">Escondidos</option><option value="off">Esgotados</option><option value="new">Criados no painel</option><option value="deal">Em promoção</option></select>
+      </div>
+      <p class="count" id="cnt"></p>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div class="panel hide" data-p="novo">
+      <p class="hint" style="margin-bottom:12px">Preencha os dados e toque em <b>Criar produto</b>. Ele aparece no site depois que você publicar.</p>
+      <div id="novoForm"></div>
+    </div>
+
+    <div class="panel hide" data-p="ev">
+      <p style="font-weight:700;margin-bottom:8px">Criar a partir de um modelo:</p>
+      <div class="presets" id="presets"></div>
+      <div id="evList"></div>
+    </div>
+
+    <div class="panel hide hist" data-p="hist">
+      <p class="hint" style="margin-bottom:12px">Cada publicação fica guardada. Se algo der errado, restaure uma versão anterior.</p>
+      <div class="list" id="hist"></div>
+    </div>
+  </main>
+  <div class="pubbar" id="pubbar"><button class="btn ghost" id="discard">Descartar</button><button class="btn gold" id="publish">Publicar no site</button></div>
+</section>
+
+<div id="ovl"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+const api=async(url,opt={})=>{const r=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opt});let d={};try{d=await r.json()}catch(_){}if(!r.ok)throw Object.assign(new Error(d.error||('Erro '+r.status)),{status:r.status});return d};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
+
+let BASE=null,PUB=null,D=null,dirty=false,STORAGE=true;
+const TAGS=['','Lançamento','Mais vendido','Novo','Opção vegana','Promoção','Últimas unidades'];
+const isEss=p=>p.cat==='essencias';
+
+/* ---------- login ---------- */
+async function boot(){
+  try{const me=await api('/api/login');start(me)}catch(e){
+    if(e.status===401){
+      try{const r=await fetch('/api/login');const d=await r.json();if(d&&d.ready===false){$('#loginWarn').innerHTML='A senha do painel ainda não foi configurada. No Vercel: <b>Settings → Environment Variables</b> → adicione <b>ADMIN_PASSWORD</b> com a senha que quiser e faça um novo deploy.';$('#loginWarn').classList.remove('hide')}}catch(_){}
+      $('#login').classList.remove('hide');$('#lgEmail').focus()
+    }else{$('#loginWarn').textContent='Não consegui falar com o servidor ('+e.message+'). O painel só funciona no site publicado no Vercel.';$('#loginWarn').classList.remove('hide')}
+  }
+}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();$('#lgErr').textContent='';$('#lgBtn').disabled=true;
+  try{const me=await api('/api/login',{method:'POST',body:JSON.stringify({email:$('#lgEmail').value,password:$('#lgPass').value})});$('#lgPass').value='';start(me)}
+  catch(err){$('#lgErr').textContent=err.message}finally{$('#lgBtn').disabled=false}};
+$('#logout').onclick=async()=>{if(dirty&&!confirm('Há alterações não publicadas. Sair mesmo assim?'))return;await api('/api/login',{method:'DELETE'}).catch(()=>{});location.reload()};
+
+async function start(me){
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent=me.email||'';
+  STORAGE=me.storage!==false;$('#storeWarn').classList.toggle('hide',STORAGE);
+  const [b,p]=await Promise.all([fetch('/data/base.json',{cache:'no-cache'}).then(r=>r.json()),api('/api/catalog?fresh=1').catch(()=>({}))]);
+  BASE=b;PUB=norm(p);D=structuredClone(PUB);
+  $('#fcat').innerHTML+=Object.entries(BASE.cats).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+  renderList();renderNovo();renderPresets();renderEvents();loadHist();
+}
+const norm=d=>({products:d.products||{},added:d.added||[],promos:d.promos||[],events:(d.events||[]).concat(d.promos||[])});
+
+/* ---------- estado ---------- */
+function setDirty(v=true){dirty=v;$('#dirty').classList.toggle('on',v);$('#pubbar').classList.toggle('on',v)}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+$('#discard').onclick=()=>{if(!confirm('Descartar todas as alterações não publicadas?'))return;D=structuredClone(PUB);setDirty(false);renderList();renderEvents()};
+$('#publish').onclick=async()=>{const b=$('#publish');b.disabled=true;b.textContent='Publicando…';
+  try{const r=await api('/api/catalog',{method:'PUT',body:JSON.stringify({products:D.products,added:D.added,events:D.events,promos:[]})});PUB=norm(r.data);D=structuredClone(PUB);setDirty(false);toast('Publicado! O site atualiza em até 30 segundos.');loadHist();renderList();renderEvents()}
+  catch(e){toast('Não publicou: '+e.message);if(e.status===401)location.reload()}
+  finally{b.disabled=false;b.textContent='Publicar no site'}};
+
+/* ---------- produtos ---------- */
+function allProducts(){return BASE.products.concat(D.added.map(a=>({...a,_new:true})))}
+function view(p){const o=p._new?{}:(D.products[p.id]||{});return{...p,...o,img:o.img||p.img,_o:o}}
+function priceLabel(v){const o=v._new?v:v._o;if(isEss(v)){const a=o.prices||{};return `10ml ${brl(a['10']??o.price??BASE.price)} · 100ml ${brl(a['100']??o.price??BASE.price)}`}return brl(o.price??BASE.price)}
+function dealOf(p){const now=new Date();return D.events.filter(e=>e.on!==false&&e.pct&&(!e.end||new Date(e.end+'T23:59')>=now)&&(e.scope==='all'||(e.scope==='cats'&&(e.cats||[]).includes(p.cat))||(e.scope==='products'&&(e.ids||[]).includes(p.id)))).sort((a,b)=>b.pct-a.pct)[0]}
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),c=$('#fcat').value,f=$('#fst').value;
+  const items=allProducts().map(view).filter(v=>{
+    if(c&&v.cat!==c)return false;
+    if(q&&!v.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))return false;
+    if(f==='edit'&&!Object.keys(v._o).length)return false;if(f==='hid'&&!v.hidden)return false;if(f==='off'&&!v.off)return false;if(f==='new'&&!v._new)return false;if(f==='deal'&&!dealOf(v))return false;return true});
+  $('#cnt').textContent=items.length+(items.length===1?' produto':' produtos');
+  $('#list').innerHTML=items.slice(0,400).map(v=>{const d=dealOf(v);return `<button class="row" data-id="${esc(v.id)}">${v.img?`<img src="${esc(v.img)}" alt="" loading="lazy">`:'<span class="ph"></span>'}
+    <span><b>${esc(v.name)}</b><small>${esc(BASE.cats[v.cat]||v.cat)} · ${esc(BASE.marcas[v.marca]||v.marca||'')}</small>
+    <span class="chips">${v._new?'<span class="chip n">Novo no painel</span>':''}${Object.keys(v._o).length?'<span class="chip e">Alterado</span>':''}${v.hidden?'<span class="chip h">Escondido</span>':''}${v.off?'<span class="chip o">Esgotado</span>':''}${d?`<span class="chip d">${esc(d.emoji||'')} -${d.pct}%</span>`:''}${v.tag?`<span class="chip">${esc(v.tag)}</span>`:''}</span></span>
+    <span class="pr">${priceLabel(v)}</span></button>`}).join('')+(items.length>400?'<p class="hint">Mostrando os 400 primeiros. Use a busca.</p>':'');
+}
+['#q','#fcat','#fst'].forEach(s=>$(s).addEventListener('input',renderList));
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)openEditor(r.dataset.id)});
+
+/* foto: reduz no navegador e envia */
+async function pickPhoto(name){
+  const f=await new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>res(i.files[0]);i.click()});
+  if(!f)return null;
+  const img=await createImageBitmap(f);const k=Math.min(1,1400/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  let data=c.toDataURL('image/webp',.85);if(!data.startsWith('data:image/webp'))data=c.toDataURL('image/jpeg',.86);
+  toast('Enviando foto…');const r=await api('/api/upload',{method:'POST',body:JSON.stringify({name,data})});return r.url;
+}
+
+function fieldsHTML(v,isNew){
+  const ess=isEss(v);const o=isNew?v:(v._o||{});
+  return `
+  <div class="photo"><img id="eImg" src="${esc(v.img||'')}" alt="" ${v.img?'':'class="ph"'}><div style="display:grid;gap:8px"><button type="button" class="btn ghost sm" id="ePhoto">${v.img?'Trocar foto':'Enviar foto'}</button>${!isNew&&o.img?'<button type="button" class="btn ghost sm" id="eImgReset">Voltar à foto original</button>':''}<span class="hint">JPG, PNG ou WEBP. A foto é reduzida automaticamente.</span></div></div>
+  <label class="f">Nome<input class="in" id="eName" value="${esc(v.name||'')}" maxlength="120"></label>
+  ${isNew?`<div class="two"><label class="f">Categoria<select class="in" id="eCat">${Object.entries(BASE.cats).map(([k,n])=>`<option value="${k}" ${k===v.cat?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  <label class="f">Marca<select class="in" id="eMarca">${Object.entries(BASE.marcas).map(([k,n])=>`<option value="${k}" ${k===v.marca?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>`:''}
+  ${ess&&!isNew?`<div class="two"><label class="f">Preço 10 ml<input class="in" id="eP10" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${BASE.price}" value="${o.prices&&o.prices['10']!=null?o.prices['10']:''}"></label><label class="f">Preço 100 ml<input class="in" id="eP100" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${BASE.price}" value="${o.prices&&o.prices['100']!=null?o.prices['100']:''}"></label></div>`
+   :`<label class="f">Preço (R$)<input class="in" id="ePrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${BASE.price}" value="${o.price??''}"><span class="hint">Deixe vazio para usar o preço padrão (${brl(BASE.price)}).</span></label>`}
+  <label class="f">Etiqueta na foto<input class="in" id="eTag" list="tagList" value="${esc(v.tag||'')}" maxlength="40" placeholder="Nenhuma"><datalist id="tagList">${TAGS.filter(Boolean).map(t=>`<option value="${t}">`).join('')}</datalist></label>
+  <label class="f">Descrição<textarea class="in" id="eDesc" maxlength="1500">${esc(v.desc||'')}</textarea></label>
+  ${isNew?'':`<div class="two"><label class="tog"><input type="checkbox" id="eOn" ${v.off?'':'checked'}> Disponível para venda</label><label class="tog"><input type="checkbox" id="eShow" ${v.hidden?'':'checked'}> Mostrar no site</label></div>`}`;
+}
+function bindPhoto(state,q){
+  q('#ePhoto').onclick=async()=>{try{const u=await pickPhoto(q('#eName').value);if(u){state.img=u;q('#eImg').src=u;q('#eImg').classList.remove('ph');toast('Foto pronta. Lembre de aplicar e publicar.')}}catch(e){toast(e.message)}};
+  const r=q('#eImgReset');if(r)r.onclick=()=>{state.img=null;q('#eImg').src=state.orig;r.remove()};
+}
+const numv=(q,s)=>{const x=q(s);if(!x||x.value==='')return undefined;const n=Math.round(parseFloat(x.value.replace(',','.'))*100)/100;return isFinite(n)&&n>=0?n:undefined};
+
+function openEditor(id){const q=x=>document.querySelector('#ovl '+x);
+  const raw=allProducts().find(p=>p.id===id);if(!raw)return;const v=view(raw);
+  if(raw._new)return openNewEditor(raw);
+  const state={img:v._o.img||null,orig:raw.img};
+  $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="Editar produto"><h2>Editar produto <button class="x" id="eX" aria-label="Fechar">×</button></h2>
+    <p class="hint">${esc(BASE.cats[v.cat]||'')} · ${esc(BASE.marcas[v.marca]||'')} · código ${esc(v.id)}</p>
+    ${fieldsHTML(v,false)}
+    <div class="foot"><button class="btn red" id="eReset">Desfazer alterações</button><button class="btn" id="eOk">Aplicar</button></div></div></div>`;
+  bindPhoto(state,q);
+  const close=()=>{$('#ovl').innerHTML=''};q('#eX').onclick=close;$('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+  q('#eReset').onclick=()=>{delete D.products[id];setDirty();renderList();close();toast('Produto voltou ao original (publique para valer).')};
+  q('#eOk').onclick=()=>{
+    const o={};const nm=q('#eName').value.trim(),ds=q('#eDesc').value.trim(),tg=q('#eTag').value.trim();
+    if(nm&&nm!==raw.name)o.name=nm;if(ds!==raw.desc)o.desc=ds;if(tg!==(raw.tag||''))o.tag=tg;if(state.img)o.img=state.img;
+    if(isEss(raw)){const a=numv(q,'#eP10'),b=numv(q,'#eP100');if(a!==undefined||b!==undefined)o.prices={...(a!==undefined?{'10':a}:{}),...(b!==undefined?{'100':b}:{})}}
+    else{const p=numv(q,'#ePrice');if(p!==undefined)o.price=p}
+    if(!q('#eOn').checked)o.off=true;else if(raw.off)o.off=false;
+    if(!q('#eShow').checked)o.hidden=true;
+    if(Object.keys(o).length)D.products[id]=o;else delete D.products[id];
+    setDirty();renderList();close();toast('Alteração aplicada. Toque em “Publicar no site”.')};
+}
+
+/* ---------- novo produto ---------- */
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
+function renderNovo(){const q=x=>document.querySelector('#novoForm '+x);
+  const v={name:'',cat:'vidros',marca:'djmorch',desc:'',tag:'Novo',img:''};const state={img:null,orig:''};
+  $('#novoForm').innerHTML=`<div style="display:grid;gap:14px;max-width:620px">${fieldsHTML(v,true)}<button class="btn gold" id="nCreate">Criar produto</button></div>`;
+  bindPhoto(state,q);
+  q('#nCreate').onclick=()=>{const name=q('#eName').value.trim();if(!name)return toast('Dê um nome ao produto.');
+    const p={id:'n_'+slug(name)+'_'+Date.now().toString(36),name,cat:q('#eCat').value,marca:q('#eMarca').value,desc:q('#eDesc').value.trim(),tag:q('#eTag').value.trim(),img:state.img||'',price:numv(q,'#ePrice')};
+    if(!p.img&&!confirm('Criar sem foto?'))return;
+    D.added.push(p);setDirty();renderList();renderNovo();toast('Produto criado. Toque em “Publicar no site”.');tab('prod');$('#fst').value='new';renderList()};
+}
+function openNewEditor(raw){const q=x=>document.querySelector('#ovl '+x);
+  const state={img:null,orig:raw.img};
+  $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true"><h2>Produto criado no painel <button class="x" id="eX" aria-label="Fechar">×</button></h2>${fieldsHTML(raw,true)}
+    <div class="foot"><button class="btn red" id="eDel">Excluir produto</button><button class="btn" id="eOk">Aplicar</button></div></div></div>`;
+  bindPhoto(state,q);const close=()=>{$('#ovl').innerHTML=''};q('#eX').onclick=close;$('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+  q('#eDel').onclick=()=>{if(!confirm('Excluir este produto?'))return;D.added=D.added.filter(a=>a.id!==raw.id);setDirty();renderList();close()};
+  q('#eOk').onclick=()=>{const a=D.added.find(x=>x.id===raw.id);Object.assign(a,{name:q('#eName').value.trim()||a.name,cat:q('#eCat').value,marca:q('#eMarca').value,desc:q('#eDesc').value.trim(),tag:q('#eTag').value.trim(),price:numv(q,'#ePrice')});if(state.img)a.img=state.img;setDirty();renderList();close()};
+}
+
+/* ---------- promoções e eventos ---------- */
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function nextDate(m,d){const n=new Date();let x=new Date(n.getFullYear(),m,d);if(x<addD(n,-1))x=new Date(n.getFullYear()+1,m,d);return x}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function nthSun(y,m,n){const d=new Date(y,m,1);d.setDate(1+((7-d.getDay())%7)+7*(n-1));return d}
+function upcoming(fn){const y=new Date().getFullYear();let d=fn(y);if(d<addD(new Date(),-1))d=fn(y+1);return d}
+const PRESETS=[
+ {name:'Oferta de Natal',emoji:'🎄',color:'#B3261E',msg:'Presentes artesanais com desconto',pct:10,range:()=>{const e=nextDate(11,25);return[addD(e,-24),e]}},
+ {name:'Ano Novo',emoji:'✨',color:'#A27B12',msg:'Comece o ano criando',pct:10,range:()=>{const e=nextDate(0,1);return[addD(e,-6),addD(e,2)]}},
+ {name:'Oferta de Páscoa',emoji:'🐰',color:'#7B4FC4',msg:'Velas e sabonetes para presentear',pct:10,range:()=>{const e=upcoming(easter);return[addD(e,-14),e]}},
+ {name:'Dia das Mães',emoji:'💐',color:'#C2185B',msg:'Kits lavabo e aromas para ela',pct:10,range:()=>{const e=upcoming(y=>nthSun(y,4,2));return[addD(e,-12),e]}},
+ {name:'Dia dos Namorados',emoji:'❤️',color:'#C62828',msg:'Presentes feitos à mão',pct:10,range:()=>{const e=nextDate(5,12);return[addD(e,-11),e]}},
+ {name:'Dia dos Pais',emoji:'👔',color:'#2F5D8A',msg:'Aromas amadeirados e kits',pct:10,range:()=>{const e=upcoming(y=>nthSun(y,7,2));return[addD(e,-10),e]}},
+ {name:'Black Friday',emoji:'🖤',color:'#151515',msg:'Os maiores descontos do ano',pct:20,range:()=>{const f=upcoming(y=>{const d=new Date(y,10,30);d.setDate(30-((d.getDay()+2)%7));return d});return[addD(f,-4),addD(f,3)]}},
+ {name:'Promoção relâmpago',emoji:'⚡',color:'#E8590C',msg:'Só por pouco tempo',pct:15,range:()=>{const n=new Date();return[n,addD(n,2)]}},
+ {name:'Personalizado',emoji:'🏷️',color:'#4A1C1A',msg:'',pct:10,range:()=>{const n=new Date();return[n,addD(n,7)]}},
+];
+function renderPresets(){$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.emoji} ${esc(p.name)}</button>`).join('');
+  $('#presets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=PRESETS[+b.dataset.i],[s,f]=p.range();
+    openEvent({id:'ev_'+Date.now().toString(36),name:p.name,emoji:p.emoji,color:p.color,msg:p.msg,pct:p.pct,start:ymd(s),end:ymd(f),scope:'all',cats:[],ids:[],banner:true,on:true},true)}}
+function evStatus(e){const n=new Date();if(e.on===false)return['off','Desligado'];if(e.end&&new Date(e.end+'T23:59:59')<n)return['end','Encerrado'];if(e.start&&new Date(e.start+'T00:00')>n)return['soon','Agendado'];return['live','No ar agora']}
+const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+function renderEvents(){
+  $('#evList').innerHTML=D.events.length?D.events.map(e=>{const[k,t]=evStatus(e);return `<button class="ev" data-id="${esc(e.id)}"><span class="em" style="background:${esc(e.color||'#4A1C1A')}">${esc(e.emoji||'🏷️')}</span>
+   <span><b>${esc(e.name)}</b> <span class="st ${k}">${t}</span><br><small class="hint">${e.pct?'-'+e.pct+'% · ':''}${e.scope==='all'?'todos os produtos':e.scope==='cats'?(e.cats||[]).length+' categoria(s)':(e.ids||[]).length+' produto(s)'} · ${fmt(e.start)} a ${fmt(e.end)}</small></span><span class="hint">Editar ›</span></button>`}).join(''):'<p class="hint">Nenhuma promoção ainda. Escolha um modelo acima.</p>';
+}
+$('#evList').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)openEvent(structuredClone(D.events.find(x=>x.id===b.dataset.id)),false)});
+function openEvent(ev,isNew){
+  const prods=allProducts();
+  $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="Promoção"><h2>${isNew?'Nova promoção':'Editar promoção'} <button class="x" id="eX" aria-label="Fechar">×</button></h2>
+   <div class="two"><label class="f">Nome<input class="in" id="vName" value="${esc(ev.name)}" maxlength="80"></label><label class="f">Emoji<input class="in" id="vEmo" value="${esc(ev.emoji||'')}" maxlength="8"></label></div>
+   <label class="f">Frase da faixa no topo<input class="in" id="vMsg" value="${esc(ev.msg||'')}" maxlength="160" placeholder="Ex.: Presentes artesanais com desconto"></label>
+   <div class="two"><label class="f">Desconto (%)<input class="in" id="vPct" type="number" min="0" max="90" step="1" value="${ev.pct??''}"><span class="hint">0 = só destaque, sem desconto.</span></label><label class="f">Cor<input class="in" id="vColor" type="color" value="${esc(ev.color||'#4A1C1A')}" style="padding:4px"></label></div>
+   <div class="two"><label class="f">Começa em<input class="in" id="vStart" type="date" value="${esc(ev.start||'')}"></label><label class="f">Termina em<input class="in" id="vEnd" type="date" value="${esc(ev.end||'')}"></label></div>
+   <label class="f">Vale para<select class="in" id="vScope"><option value="all">Todos os produtos</option><option value="cats">Categorias escolhidas</option><option value="products">Produtos escolhidos</option></select></label>
+   <div id="vCats" class="cats hide">${Object.entries(BASE.cats).map(([k,n])=>`<label><input type="checkbox" value="${k}" ${(ev.cats||[]).includes(k)?'checked':''}> ${esc(n)}</label>`).join('')}</div>
+   <div id="vProds" class="hide"><input class="in" id="vQ" type="search" placeholder="Buscar produto…" style="margin-bottom:8px"><p class="hint" id="vN"></p><div class="picker" id="vPick">${prods.map(p=>`<label data-n="${esc(p.name.toLowerCase())}"><input type="checkbox" value="${esc(p.id)}" ${(ev.ids||[]).includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('')}</div></div>
+   <div class="two"><label class="tog"><input type="checkbox" id="vBanner" ${ev.banner!==false?'checked':''}> Mostrar faixa no topo</label><label class="tog"><input type="checkbox" id="vOn" ${ev.on!==false?'checked':''}> Ligada</label></div>
+   <p class="hint">A promoção liga e desliga sozinha nas datas escolhidas. No site aparece um cartão com o nome dela no catálogo, o desconto nas fotos e o preço antigo riscado.</p>
+   <div class="foot">${isNew?'':'<button class="btn red" id="vDel">Excluir</button>'}<button class="btn" id="vOk">${isNew?'Criar':'Aplicar'}</button></div></div></div>`;
+  const sc=$('#vScope');sc.value=ev.scope||'all';const upd=()=>{$('#vCats').classList.toggle('hide',sc.value!=='cats');$('#vProds').classList.toggle('hide',sc.value!=='products');$('#vN').textContent=$$('#vPick input:checked').length+' selecionado(s)'};sc.onchange=upd;upd();
+  $('#vPick').onchange=upd;
+  $('#vQ').oninput=()=>{const q=$('#vQ').value.toLowerCase();$$('#vPick label').forEach(l=>l.classList.toggle('hide',!!q&&!l.dataset.n.includes(q)))};
+  const close=()=>{$('#ovl').innerHTML=''};$('#eX').onclick=close;$('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+  if(!isNew)$('#vDel').onclick=()=>{if(!confirm('Excluir esta promoção?'))return;D.events=D.events.filter(x=>x.id!==ev.id);setDirty();renderEvents();renderList();close()};
+  $('#vOk').onclick=()=>{
+    const e={id:ev.id,name:$('#vName').value.trim()||'Promoção',emoji:$('#vEmo').value.trim(),msg:$('#vMsg').value.trim(),pct:Math.max(0,Math.min(90,parseInt($('#vPct').value||'0',10)||0)),color:$('#vColor').value,start:$('#vStart').value,end:$('#vEnd').value,scope:sc.value,cats:$$('#vCats input:checked').map(i=>i.value),ids:$$('#vPick input:checked').map(i=>i.value),banner:$('#vBanner').checked,on:$('#vOn').checked};
+    if(e.start&&e.end&&e.end<e.start)return toast('A data final é antes da inicial.');
+    if(e.scope==='cats'&&!e.cats.length)return toast('Escolha ao menos uma categoria.');
+    if(e.scope==='products'&&!e.ids.length)return toast('Escolha ao menos um produto.');
+    const i=D.events.findIndex(x=>x.id===e.id);if(i>=0)D.events[i]=e;else D.events.unshift(e);
+    setDirty();renderEvents();renderList();close();toast('Promoção pronta. Toque em “Publicar no site”.')};
+}
+
+/* ---------- histórico ---------- */
+async function loadHist(){try{const h=await api('/api/catalog?history=1');$('#hist').innerHTML=h.length?h.map((v,i)=>`<div class="row"><span><b>${new Date(v.at).toLocaleString('pt-BR')}</b><small>${i===0?'Versão no ar agora':'Versão anterior'}</small></span>${i?`<button class="btn ghost sm" data-r="${esc(v.name)}">Restaurar</button>`:''}</div>`).join(''):'<p class="hint">Ainda não há publicações.</p>'}catch(e){$('#hist').innerHTML='<p class="hint">'+esc(e.message)+'</p>'}}
+$('#hist').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;if(dirty&&!confirm('Há alterações não publicadas que serão perdidas. Continuar?'))return;if(!confirm('Restaurar esta versão no site?'))return;
+  try{const r=await api('/api/catalog',{method:'POST',body:JSON.stringify({restore:b.dataset.r})});PUB=norm(r.data);D=structuredClone(PUB);setDirty(false);renderList();renderEvents();loadHist();toast('Versão restaurada.')}catch(err){toast(err.message)}});
+
+/* ---------- abas ---------- */
+function tab(k){$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));$$('.panel').forEach(p=>p.classList.toggle('hide',p.dataset.p!==k));scrollTo(0,0)}
+$$('nav.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ovl').innerHTML=''});
+boot();
+</script>
+</body>
+</html>
